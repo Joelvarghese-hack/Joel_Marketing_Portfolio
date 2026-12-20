@@ -134,3 +134,7 @@
 @media (max-width:640px){.nt-grid{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:14px}.nt-feature,.nt-tall{grid-area:auto}.nt-card{height:auto}.nt-art{aspect-ratio:16/10;flex:none}.nt-feature .nt-card{min-height:min(118vw,520px)}.nt-feature .nt-art{aspect-ratio:auto}.nt-feature .nt-body{padding-right:84px}.nt-tall .nt-title{font-size:19px}.nt-title{-webkit-line-clamp:4;line-clamp:4}}
 @media (prefers-reduced-motion:reduce){.wk-c,.wk-shot-in,.nt-t,.nt-chip,.nt-go,.nt-art-in{opacity:1!important;transition:none!important;transform:none!important}}
 .no-motion .wk-c,.no-motion .wk-shot-in,.no-motion .nt-t,.no-motion .nt-chip,.no-motion .nt-go,.no-motion .nt-art-in{opacity:1!important;transition:none!important;transform:none!important}
+
+/* home card with a looping video and a logo badge */
+.wk-shot .wk-logo{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:radial-gradient(62% 70% at 50% 52%,#0e0b0973,#0e0b09c7);pointer-events:none}
+.wk-shot .wk-logo img{position:static;inset:auto;width:52%;height:auto;object-fit:contain;filter:drop-shadow(0 6px 24px #0009)}

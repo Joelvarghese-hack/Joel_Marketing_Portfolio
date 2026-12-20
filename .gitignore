@@ -2,3 +2,7 @@ __pycache__/
 .wrangler/
 node_modules/
 .DS_Store
+
+# thumbnail render outputs (sources live in _build/thumbs/src)
+_build/thumbs/*.html
+_build/thumbs/*.png

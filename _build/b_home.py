@@ -3,12 +3,12 @@ import json
 from b_core import E, mark, eb, img, sk, faq, ARROW, page
 
 WHEEL = [
-    dict(title='Aura Films', ind='Creative studios', res='Live client · ads, website & content', href='case-aura-films.html', img='media/work/aura-gallery.webp'),
-    dict(title='City of Kingston grants portal', ind='Civic & transit', res='UX research · college project', href='case-city-of-kingston.html', img='media/work/city-of-kingston.webp'),
-    dict(title='Kasador × North Roast Coffee', ind='Food & drink', res='Brand partnership · college project', href='case-kasador.html', img='media/work/kasador.webp'),
-    dict(title='Sandy Pines Wildlife Centre', ind='Nonprofits', res='Spring campaign · college project', href='case-sandy-pines.html', img='media/work/sandy-pines.webp'),
-    dict(title='Kingston Transit', ind='Civic & transit', res='Site map & user flows · college project', href='case-kingston-transit.html', img='media/work/kingston-transit.webp'),
-    dict(title='Alchemist Marketing', ind='Agencies', res='Influencer & paid campaigns · Mumbai', href='case-alchemist.html', img='media/work/alchemist.webp'),
+    dict(title='Aura Films', ind='Small businesses', res='Live client · ads, website & content', href='case-aura-films.html', img='media/cases/aura/thumb.webp'),
+    dict(title='Bitlane Relocations', ind='Small businesses', res='Client website · design & build', href='case-bitlane.html', img='media/cases/bitlane/thumb.webp'),
+    dict(title='City of Kingston grants portal', ind='Civic & transit', res='UX research & prototype · college project', href='case-city-of-kingston.html', img='media/cases/kingston/thumb.webp'),
+    dict(title='Alchemist · Au-ntourage', ind='Music & arts', res='Sponsorship decks & brand pitches · Mumbai', href='case-alchemist.html', img='media/cases/alchemist/thumb.webp'),
+    dict(title='Sandy Pines Wildlife Centre', ind='Nonprofits', res='Spring fundraiser plan · college project', href='case-sandy-pines.html', img='media/cases/sandy-pines/thumb.webp'),
+    dict(title='Kasador', ind='Music & arts', res='Band marketing plan · college project', href='case-kasador.html', img='media/cases/kasador/thumb.webp'),
 ]
 
 DECK = [
@@ -35,14 +35,14 @@ DECK = [
 ]
 
 WORK = [  # home "recent work" chrome-tab cards
-    dict(href='case-aura-films.html', url='itsaurafilms.com', img='media/work/aura-gallery.webp', alt='Aura Films website gallery of wedding and portrait photos',
+    dict(href='case-aura-films.html', url='itsaurafilms.com', img='media/cases/aura/hero.webp', vid='media/cases/aura/hero.mp4', logo='media/cases/aura/logo-white.webp', alt='The Aura Films photo reel with the studio logo',
          tag='Live client', title='Aura Films', desc='Ads, website and social for a Kingston photography studio, run on a fixed budget with a daily spend check.'),
-    dict(href='case-city-of-kingston.html', url='case file · grants portal', img='media/work/city-of-kingston.webp', alt='Meeting table with a user journey map, sticky notes and a tablet wireframe',
-         tag='UX research · college', title='City of Kingston', desc='Interviews, focus groups and journey maps for a grants portal that was really Excel, email and Drive.'),
-    dict(href='case-sandy-pines.html', url='case file · spring campaign', img='media/work/sandy-pines.webp', alt='Sandy Pines Wildlife Centre campaign visuals',
-         tag='Campaign · college', title='Sandy Pines Wildlife', desc='“Spring Into Action”, a three-platform campaign built around a $10,000 fundraising goal.'),
-    dict(href='case-kasador.html', url='case file · co-brand', img='media/work/kasador.webp', alt='Kasador and North Roast Coffee co-branded campaign visuals',
-         tag='Partnership · college', title='Kasador × North Roast', desc='A co-brand pitch with fan research, a profit-sharing framework and a launch plan.'),
+    dict(href='case-bitlane.html', url='bitlane · preview', img='media/cases/bitlane/thumb.webp', alt='The Bitlane Relocations website on a laptop and a phone',
+         tag='Client website', title='Bitlane Relocations', desc='A dark, premium website for a Kingston moving company, designed and built with AI-assisted coding.'),
+    dict(href='case-city-of-kingston.html', url='student concept · grants portal', img='media/cases/kingston/thumb.webp', alt='Kingston City Hall with the City crest and the grants portal prototype',
+         tag='UX research · college', title='City of Kingston', desc='A focus group, an 11-phase journey map and a 10-screen prototype for a grants process spread across five tools.'),
+    dict(href='case-alchemist.html', url='case file · agency work', img='media/cases/alchemist/thumb.webp', alt='Alchemist and Au-ntourage logos with sponsorship proposal covers',
+         tag='Agency · Mumbai', title='Alchemist · Au-ntourage', desc='Sponsorship decks for the Anoushka Shankar India Tour 2024 and the Delhi Theatre Festival, plus brand pitches.'),
 ]
 
 ART = {
@@ -80,7 +80,7 @@ FERRY = '<svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width
 
 HOME_FAQ = [
     ('Are you freelance, or looking for a full-time role?', 'Both are open. I take on project work for small businesses, and I’m open to full-time marketing, UX and business development roles in Ontario.'),
-    ('Which of these projects were for paying clients?', 'Aura Films is a live client. The City of Kingston, Kingston Transit, Sandy Pines and Kasador projects were done in my St. Lawrence College programs, and Alchemist Marketing was my agency role in Mumbai. Every case study says which is which.'),
+    ('Which of these projects were for paying clients?', 'Aura Films is a live client, and Bitlane Relocations is a client website still in preview. The City of Kingston, Kingston Transit, Sandy Pines and Kasador projects were done in my St. Lawrence College programs. The sponsorship decks and brand pitches come from my agency role at Alchemist in Mumbai, and IMPACT 2K26 was design work for a church camp. Every case study says which is which.'),
     ('What does a small project look like?', 'Usually one problem with one number attached: more booking enquiries, a clearer path through a website, or a month of posts. I scope it in writing before anything starts.'),
     ('How do you handle ad budgets?', 'Every campaign gets a hard cap and a daily spend check, and nothing is spent without your sign-off. You see where each dollar went.'),
     ('Do you work outside Kingston?', 'Yes. I’m based in Kingston and work remotely with people across Ontario.'),
@@ -162,11 +162,18 @@ def deck():
 <span class="dk-cap">Five skills,<br>one system</span><ul class="dk-rail">{rail}</ul></div><div class="dk-bar"><i></i></div></div></div></section>'''
 
 
-def work_cards(items, title='Shipped, live, <em>working.</em>', lead='One live client and three projects worth a closer look. The rest are filed in the archive.', eyebrow='Recent work', all_link=True):
+def wk_media(w):
+    if w.get('vid'):
+        return (f'{img(w["img"], w["alt"], 960, 600)}<video muted loop playsinline preload="none" poster="{w["img"]}" aria-hidden="true"><source data-src="{w["vid"]}" type="video/mp4"></video>'
+                f'<span class="wk-logo" aria-hidden="true"><img src="{w["logo"]}" alt="" width="900" height="900" loading="lazy" decoding="async"></span>')
+    return img(w["img"], w["alt"], 1600, 1000)
+
+
+def work_cards(items, title='Shipped, live, <em>working.</em>', lead='A live client, a client website, a City research project and agency work from Mumbai. The rest are filed in the archive.', eyebrow='Recent work', all_link=True):
     lis = []
     for i, w in enumerate(items):
         lis.append(f'<li class="wk-c wk-c{i%4}"><a class="wk-card" href="{w["href"]}"><span class="wk-frame"><span class="wk-bar" aria-hidden="true"><i></i><i></i><i></i><span class="wk-url">{E(w["url"])}</span></span>'
-                   f'<span class="wk-shot"><span class="wk-ph" aria-hidden="true"><span class="wk-ph-t">{E(w["title"])}</span></span><span class="wk-shot-in">{img(w["img"], w["alt"], 1600, 1000)}</span></span></span>'
+                   f'<span class="wk-shot"><span class="wk-ph" aria-hidden="true"><span class="wk-ph-t">{E(w["title"])}</span></span><span class="wk-shot-in">{wk_media(w)}</span></span></span>'
                    f'<span class="wk-body"><span class="wk-tag">{E(w["tag"])}</span><span class="wk-title">{E(w["title"])}</span><span class="wk-desc">{E(w["desc"])}</span>'
                    f'<span class="wk-go">Read the case study{ARROW}</span></span></a></li>')
     link = '<a class="pill-link" href="portfolio.html" data-rv><span>See all work</span><span class="ar">→</span></a>' if all_link else ''

@@ -46,13 +46,15 @@ SKILLS = [  # (slug, name, short)
     ('brand-partnerships', 'Partnerships', 'Brand partnerships'),
     ('ai-automation', 'AI & automation', 'AI & automation'),
 ]
-CASES = [  # (slug, short name) — order used in menus and "next" links
+CASES = [  # (slug, short name): order used in menus, "next" links and the footer
     ('aura-films', 'Aura Films'),
+    ('bitlane', 'Bitlane Relocations'),
     ('city-of-kingston', 'City of Kingston'),
+    ('alchemist', 'Alchemist · Au-ntourage'),
     ('sandy-pines', 'Sandy Pines Wildlife'),
-    ('kasador', 'Kasador × North Roast'),
+    ('kasador', 'Kasador'),
+    ('impact-2k26', 'IMPACT 2K26'),
     ('kingston-transit', 'Kingston Transit'),
-    ('alchemist', 'Alchemist Marketing'),
 ]
 TOOLS = ['Figma', 'Miro', 'Photoshop', 'Premiere Pro', 'Canva', 'CapCut', 'Meta Ads', 'Google Ads', 'Google Business Profile', 'Claude', 'Gemini', 'Hootsuite']
 
