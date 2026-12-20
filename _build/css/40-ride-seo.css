@@ -42,7 +42,7 @@
 .rd-mk svg{width:100%;height:100%;overflow:visible}
 .rd-hint{z-index:4;font:700 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#161513a6;position:absolute;top:clamp(96px,13vh,132px);right:clamp(16px,5vw,72px)}
 .rd-list{display:none}
-@media (max-width:760px){.rd-card{width:min(270px,72vw);bottom:100px;left:16px}.rd-card.r{left:auto;right:16px}.rd-card.r .rd-frame,.rd-frame{transform:none}.rd-frame{border-radius:12px;padding:8px}.rd-base{display:none}.rd-paper{padding:14px}.rd-paper h3{margin-top:8px;font-size:32px}.rd-note{margin-top:8px}.rd-desc{margin-top:10px;font-size:14px}.rd-get{margin-top:10px;padding-top:8px;font-size:13px}.rd-art{display:none}.rd-map{padding:12px 16px 26px;bottom:20px;left:16px;right:16px}.rd-dot em{display:none}.rd-dot.on:last-of-type em{display:block}.rd-hint{display:none}}
+@media (max-width:760px){.rd-card{width:min(270px,72vw);bottom:100px;left:16px}.rd-card.r{left:auto;right:16px}.rd-card.r .rd-frame,.rd-frame{transform:none}.rd-frame{border-radius:12px;padding:8px}.rd-base{display:none}.rd-paper{padding:14px}.rd-paper h3{margin-top:8px;font-size:32px}.rd-note{margin-top:8px}.rd-desc{margin-top:10px;font-size:16px}.rd-get{margin-top:10px;padding-top:8px;font-size:14.5px}.rd-art{display:none}.rd-map{padding:12px 16px 26px;bottom:20px;left:16px;right:16px}.rd-dot em{display:none}.rd-dot.on:last-of-type em{display:block}.rd-hint{display:none}}
 .rd.reduce{height:auto}
 .rd.reduce .rd-stage{display:none}
 .rd.reduce .rd-list{background:var(--cream);grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:0;padding:96px clamp(16px,5vw,72px);display:grid}
@@ -50,7 +50,7 @@
 .rd-list img{aspect-ratio:16/9;object-fit:cover;width:100%;display:block}
 .rd-list small{font:700 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--orange-ink);margin:14px 16px 0;display:block}
 .rd-list b{font:700 22px/1.1 var(--sans);margin:8px 16px 0;display:block}
-.rd-list p{color:#161513bf;margin:8px 16px 16px;font-size:14.5px;line-height:1.5}
+.rd-list p{color:#161513bf;margin:8px 16px 16px;font-size:16px;line-height:1.5}
 @media (prefers-reduced-motion:reduce){.rd{height:auto}.rd-stage{display:none}.rd-list{display:grid}}
 
 /* ===== Shop scene: the whole city -> your door -> their screen ===== */

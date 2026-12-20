@@ -1,6 +1,6 @@
 """About (Kingston scene that draws itself), Insights + three notes, Contact, Privacy."""
 import re
-from b_core import E, eb, img, sk, page, mark, wordmark, LOON, EMAIL, PHONE, TEL, LINKEDIN, ARROW
+from b_core import E, eb, img, sk, page, mark, wordmark, room, EMAIL, PHONE, TEL, LINKEDIN, ARROW
 
 # ---------------------------------------------------------------- notes
 NOTES = [
@@ -100,7 +100,7 @@ def note_page(n):
     i = NOTES.index(n)
     nxt = NOTES[(i + 1) % len(NOTES)]
     plain = n['title'].replace('<em>', '').replace('</em>', '')
-    body = f'''<header class="ar-head" data-theme="light"><p class="eb" data-rv><i aria-hidden="true"></i><a href="insights.html">Insights</a>&nbsp;/&nbsp;{n["chip"]}</p>
+    body = f'''<header class="ar-head" data-theme="light"><a class="ar-back" href="insights.html" data-rv>← All insights</a>
 <h1 data-split>{n["title"]}</h1><p class="lede" data-rv>{E(n["lede"])}</p><div data-rv><p class="in-meta"><span class="k">{n["chip"]}</span><span>Dec 2026</span></p>{byline(n["rt"])}</div></header>
 <figure class="ar-fig" data-rv>{sk(n["img"], n["alt"], 1200, 800, lazy=False)}<figcaption>Illustration</figcaption></figure>
 <article class="ar-body">{"".join(parts)}<div class="ar-end"><a class="arrow-link" href="insights.html">← All notes</a><a class="arrow-link" href="note-{nxt["slug"]}.html">Next: {nxt["title"].replace("<em>", "").replace("</em>", "")} →</a></div></article>'''
@@ -150,7 +150,7 @@ def build_about():
 <section class="hats" data-theme="light" aria-labelledby="hats-h"><div class="ab-in"><div class="hats-head"><div>{eb("Four hats")}<h2 class="h-m" id="hats-h" data-split>One person, <em>four jobs.</em></h2></div>
 <p class="lede" data-rv>Small businesses rarely need four agencies. They need one person who can switch hats without dropping the thread.</p></div><div class="hats-grid">{hats}</div></div></section>
 <section class="tab" data-theme="light" aria-labelledby="tab-h"><small data-rv>The mark, in motion</small><h2 class="h-l" id="tab-h" data-split>Watch it <em>move.</em></h2>
-<div class="tab-dev"><div class="tab-scr"><span class="tab-orb a"><i></i></span><span class="tab-orb b"><i></i></span><span class="tab-logo" aria-label="joel">{wordmark()}</span><a class="tab-pill" href="work.html">See the work →</a></div></div></section>
+<div class="tab-dev"><div class="tab-scr"><span class="tab-orb a"><i></i></span><span class="tab-orb b"><i></i></span><span class="tab-logo" aria-label="joel">{wordmark()}</span><a class="tab-pill" href="portfolio.html">See the work →</a></div></div></section>
 <section class="vals dark" data-theme="dark" aria-labelledby="vals-h"><div class="ab-in"><div class="vals-head"><div>{eb("Values")}<h2 class="h-l" id="vals-h" data-split>What I <em>work by.</em></h2></div><span>06 VALUES</span></div><ol>{vals}</ol></div></section>
 <section class="mis" data-theme="light"><div class="ab-in"><div data-rv>{sk("media/about/ferry.webp", "Illustration of the Wolfe Island ferry crossing in front of Kingston’s waterfront", 1920, 1072)}</div>
 <div>{eb("Why I do this")}<h2 class="h-l" data-split>Marketing that <em>listens</em> before it <em>talks.</em></h2>
@@ -167,7 +167,7 @@ def build_contact():
     chips = ''.join(f'<label><input type="checkbox" name="need" value="{E(n)}"><i aria-hidden="true"></i>{E(n)}</label>' for n in NEEDS)
     body = f'''<section class="ct" data-theme="light" aria-labelledby="ct-h"><div>{eb("Contact")}<h1 class="h-xl ct-h1" id="ct-h" data-split>Let’s build <em>momentum.</em></h1>
 <p class="lede" data-rv>Tell me what you’re working on, or the role you’re hiring for. I read every message myself.</p>
-<div class="ct-art" data-rv data-theme="dark">{LOON()}<span class="glow" aria-hidden="true"></span><span class="microtag">Loonie · awaiting your brief</span></div>
+<div class="ct-art" data-rv data-theme="dark">{room(lazy=False, sizes="(max-width: 860px) 92vw, 46vw")}</div>
 <p class="ct-lines" data-rv><a href="mailto:{EMAIL}">{EMAIL}</a><a href="tel:{TEL}">{PHONE}</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></p></div>
 <form class="ct-form" data-mailto="{EMAIL}" data-rv><div class="ct-form-top"><h2>Tell me about it</h2><span>Replies in 1 business day</span></div>
 <div class="ct-grid"><div class="ct-f"><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" required></div>

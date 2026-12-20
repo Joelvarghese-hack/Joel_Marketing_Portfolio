@@ -360,7 +360,7 @@ def build_work():
 <ul class="wa-grid">{"".join(cards)}</ul><p class="wa-empty" hidden>Nothing matches that yet. Try another word or tab.</p></div></div></section>
 <section class="dd" data-theme="dark" aria-labelledby="dd-h"><div class="dd-in">{eb("Deep dives")}<h2 class="h-l dd-h2" id="dd-h" data-split>Read how it <em>actually</em> went.</h2>
 <ul class="dd-grid">{"".join(dd)}</ul></div></section>'''
-    return page('work.html', 'Work · Joel Varghese', 'Live client work, college projects and an agency role: ads, UX research, partnerships and campaigns.', body)
+    return page('portfolio.html', 'Portfolio · Joel Varghese', 'Live client work, college projects and an agency role: ads, UX research, partnerships and campaigns.', body)
 
 
 def strip_em(s):
@@ -390,7 +390,7 @@ def case_page(slug):
     hcards = ''.join(f'<article class="cs-card"><i>{k+1:02d}</i><h3>{E(t)}</h3><p>{E(d)}</p></article>' for k, (t, d) in enumerate(c['hcards']))
     tl, th, ext = c['tbtn']
     tb = f'<a class="btn btn-ghost" href="{th}"{" target=\"_blank\" rel=\"noopener\"" if ext else ""}><span class="lbl">{E(tl)}</span></a>'
-    body = f'''<header class="cs-head" data-theme="light"><div class="cs-top"><p class="eb" data-rv><i aria-hidden="true"></i>Case study — {E(c["kind"])}</p><a class="cs-back" href="work.html">← All work</a></div>
+    body = f'''<header class="cs-head" data-theme="light"><div class="cs-top"><p class="eb" data-rv><i aria-hidden="true"></i>Case study — {E(c["kind"])}</p><a class="cs-back" href="portfolio.html">← All work</a></div>
 <p class="cs-client" data-rv>{E(c["client"])}</p><h1 class="cs-h1" data-split>{c["h1"]}</h1><dl class="cs-meta" data-rv>{meta}</dl></header>
 <section class="cs-shot" data-theme="light" aria-label="Project view"><div class="cs-win"><div class="cs-win-bar" aria-hidden="true"><i></i><i></i><i></i><span>{E(c["url"])}</span></div>{sk(src, alt, w, h, lazy=False)}</div>
 <p class="cs-cap"><span>{E(c["cap"])}</span>{link}</p></section>

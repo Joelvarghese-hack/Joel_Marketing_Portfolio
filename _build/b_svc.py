@@ -121,7 +121,7 @@ def hero(slug):
     rows = ''.join(f'<div class="row"><i></i><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in s['ui'][1])
     return f'''<section class="sh" data-theme="light"><div class="sh-in"><div>
 <p class="sh-kick" data-rv>Skill {i+1:02d} · {E(d["name"])}</p><h1 class="sh-h1" data-split>{s["h1"]}</h1><p class="lede" data-rv>{E(s["lede"])}</p>
-<div class="sh-ctas" data-rv><a class="btn" href="#start" data-mag><span class="lbl">Start a project →</span></a><a class="btn btn-ghost" href="work.html"><span class="lbl">See the work</span></a></div>
+<div class="sh-ctas" data-rv><a class="btn" href="#start" data-mag><span class="lbl">Start a project →</span></a><a class="btn btn-ghost" href="portfolio.html"><span class="lbl">See the work</span></a></div>
 <p class="sh-pill" data-rv><b>Honest note</b>{E(s["pill"])}</p></div>
 <div class="sh-fig" data-rv="scale"><div class="sh-art">{img(d["img"], d["alt"], 800, 1000, lazy=False)}<span class="sh-cap">Illustration</span></div>
 <div class="sh-ui" aria-hidden="true"><small>{E(s["ui"][0])}</small>{rows}</div></div></div></section>'''

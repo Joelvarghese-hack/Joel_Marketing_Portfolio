@@ -22,7 +22,7 @@ def refs(html_text):
 
 
 def main():
-    pages = {'index.html': b_home.build_home(b_misc.NOTES), 'work.html': b_work.build_work()}
+    pages = {'index.html': b_home.build_home(b_misc.NOTES), 'portfolio.html': b_work.build_work()}
     # search summary for the preview host (ignored by browsers and search engines)
     pages['index.html'] = pages['index.html'].replace('</title>', '</title>\n<meta name="claude:search" content="A personal portfolio website for a marketer and UX designer. Scroll scenes: a window that flies over a harbour, a fanned deck of skill cards, a ferry that stops at five steps, plus a work archive, case studies and service pages. Like an agency site or an illustrated scrolling portfolio.">', 1)
     pages.update(b_work.build_cases())
@@ -59,10 +59,19 @@ def main():
         for u in re.findall(r'href="([a-z0-9-]+\.html)', h):
             if u not in names:
                 missing.append((name, u))
+    # house rule: no em or en dashes anywhere a visitor can read them
+    dashes = []
+    for name, h in pages.items():
+        for m in re.finditer('[\u2014\u2013]', h):
+            dashes.append((name, h[max(0, m.start() - 40):m.end() + 40].replace('\n', ' ')))
+    for m in re.finditer('[\u2014\u2013]', js):
+        dashes.append(('site.js', js[max(0, m.start() - 40):m.end() + 40].replace('\n', ' ')))
     print(f'{len(pages)} pages, css {len(css)//1024} KB, js {len(js)//1024} KB')
     for m in sorted(set(missing)):
         print('MISSING', *m)
-    return 1 if missing else 0
+    for name, ctx in dashes:
+        print('DASH', name, '...' + ctx + '...')
+    return 1 if missing or dashes else 0
 
 
 if __name__ == '__main__':

@@ -88,6 +88,18 @@ HOME_FAQ = [
 ]
 
 
+
+GLINTS = [(6, 80, 3), (14, 86, 4), (23, 92, 3.5), (31, 83, 2.5), (9, 95, 4), (36, 90, 3), (44, 96, 3.5), (55, 78.5, 2.5), (58, 84, 3), (27, 77.5, 2), (48, 87, 2.5), (18, 99, 3)]
+
+
+def live():
+    gl = ''.join(f'<i style="left:{x}%;top:{y}%;width:{w}%;--d:{(k * 0.83) % 5:.2f}s"></i>' for k, (x, y, w) in enumerate(GLINTS))
+    return ('<div class="hx-live" data-hx="live" aria-hidden="true"><i class="hx-sun"></i>'
+            f'<div class="hx-glints">{gl}</div>'
+            '<div class="hx-lane"><div class="hx-boat"><div class="hx-bob"><i class="hx-wake"></i><i class="hx-foam"></i>'
+            '<img src="media/hero/ferry.webp" alt="" width="520" height="221" decoding="async" draggable="false"></div></div></div></div>')
+
+
 def hero():
     cards = ''.join(f'<div class="hx-card" data-hx-card role="button" tabindex="-1" aria-label="{E(w["title"])}"><div class="hx-bar"><i></i><i></i><i></i></div>'
                     f'<img src="{w["img"]}" alt="" draggable="false" loading="lazy" decoding="async"></div>' for w in WHEEL)
@@ -100,27 +112,26 @@ def hero():
     beats = [('01 · Listen', 'Good marketing starts with one honest <em>question.</em>'),
              ('02 · Make', 'Then I build the page, the post and the ad that <em>answer</em> it.'),
              ('03 · Measure', 'Every number teaches the next round. Nothing is <em>guesswork.</em>')]
-    bt = ''.join(f'<div class="hx-beat" data-hx="b{i}" aria-hidden="true"><div class="hx-lbl">{a}</div><p>{b}</p></div>' for i, (a, b) in enumerate(beats))
+    bt = ''.join(f'<div class="hx-beat" data-hx="b{i}" aria-hidden="true"><p>{b}</p></div>' for i, (a, b) in enumerate(beats))
     dots = '<i></i>' * len(WHEEL)
     return f'''<section class="hx" data-theme="light" aria-label="Introduction">
 <div class="hx-stage" data-hx="stage">
 <div class="hx-ext" data-hx="ext"><img class="hx-poster" src="media/hero/poster.webp" srcset="media/hero/poster-1280.webp 1280w, media/hero/poster.webp 1920w" sizes="100vw" alt="" fetchpriority="high" decoding="async">
-<video data-hx="idle" muted loop playsinline preload="none" poster="media/hero/poster.webp" aria-hidden="true"><source data-src="media/hero/idle.mp4" type="video/mp4"></video>
+{live()}
 <video class="hx-flyv" data-hx="flyv" muted playsinline preload="none" aria-hidden="true"><source data-src="media/hero/fly.mp4" data-small="media/hero/fly-720.mp4" type="video/mp4"></video></div>
 <img class="hx-win" data-hx="win" src="media/window.webp" srcset="media/window-1200.webp 1200w, media/window.webp 1876w" sizes="100vw" alt="A limestone window looking out over Kingston harbour" decoding="async">
-<canvas class="hx-ink" data-hx="ink" data-street="media/hero/ink-street.webp" data-window="media/hero/ink-window.webp" aria-hidden="true"></canvas>
 <div class="hx-shade" data-hx="shade"></div><div class="hx-grain" data-hx="grain"></div><div class="hx-flat" data-hx="flat"></div>
 <div class="hx-fly" data-hx="fly">{bt}
-<div class="hx-head" data-hx="head"><div class="hx-lbl">Selected work</div><h2>Spin the <em>wheel.</em></h2><div class="hx-inds" data-hx="inds" role="group" aria-label="Filter by industry">{ib}</div></div>
+<div class="hx-head" data-hx="head"><h2>Spin the <em>wheel.</em></h2><div class="hx-inds" data-hx="inds" role="group" aria-label="Filter by industry">{ib}</div></div>
 <div class="hx-center" data-hx="center"><i class="hx-hub" data-hx="hub"></i><span class="hx-wl" data-hx="wl" aria-hidden="true">j</span><span class="hx-wr" data-hx="wr" aria-hidden="true">el</span>{cards}<span class="hx-mini" data-hx="mini" aria-hidden="true">{mark()}</span></div>
 <div class="hx-panel" data-hx="panel"><div class="hx-lbl" data-hx="pnum">01 / {len(WHEEL):02d}</div><h3 data-hx="pname">{E(WHEEL[0]["title"])}</h3><div class="hx-ind" data-hx="pind">{E(WHEEL[0]["ind"])}</div><div class="hx-res" data-hx="pres">{E(WHEEL[0]["res"])}</div>
-<div class="hx-btns"><a class="hx-btn" data-hx="pview" href="{WHEEL[0]["href"]}">View case study →</a><a class="hx-btn o" href="work.html">All work</a></div></div>
+<div class="hx-btns"><a class="hx-btn" data-hx="pview" href="{WHEEL[0]["href"]}">View case study →</a><a class="hx-btn o" href="portfolio.html">All work</a></div></div>
 <div class="hx-ctrl" data-hx="ctrl"><button type="button" data-hx="prev" aria-label="Previous project">←</button><div class="hx-dots" data-hx="dots" aria-hidden="true">{dots}</div><button type="button" data-hx="next" aria-label="Next project">→</button></div>
 </div>
-<div class="hx-copy" data-hx="copy"><div class="hx-eb">UX<span>·</span>Ads<span>·</span>Content<span>·</span>AI</div><h1>Marketing you can see <em>working.</em></h1>
+<div class="hx-copy" data-hx="copy"><h1>Marketing you can see <em>working.</em></h1>
 <p class="hx-sub">I’m Joel, a Kingston-based marketer and UX designer. I plan the ads, shape the website and write the posts, then check what actually moved.</p>
-<div class="hx-ctas"><a class="hx-go" href="#start" data-mag>Start a project →</a><a class="hx-ghost" href="work.html">See the work</a></div>
-<div class="hx-trust">Kingston, Ontario<span>·</span>Open to roles &amp; projects</div></div>
+<div class="hx-ctas"><a class="hx-go" href="#start" data-mag>Start a project →</a><a class="hx-ghost" href="portfolio.html">See the work</a></div>
+<p class="hx-trust"><i aria-hidden="true"></i>Based in Kingston, Ontario<span aria-hidden="true">·</span><b>Open to roles &amp; projects</b></p></div>
 <a class="hx-skip" data-hx="skip" href="#skills">Skip intro <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1v8M1.5 5.5 5 9l3.5-3.5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a>
 <div class="hx-cue" data-hx="cue" aria-hidden="true">Scroll<svg width="12" height="16" viewBox="0 0 12 16"><path d="M6 1v13M1.5 9.5 6 14l4.5-4.5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></div>
 </div>
@@ -158,7 +169,7 @@ def work_cards(items, title='Shipped, live, <em>working.</em>', lead='One live c
                    f'<span class="wk-shot"><span class="wk-ph" aria-hidden="true"><span class="wk-ph-t">{E(w["title"])}</span></span><span class="wk-shot-in">{img(w["img"], w["alt"], 1600, 1000)}</span></span></span>'
                    f'<span class="wk-body"><span class="wk-tag">{E(w["tag"])}</span><span class="wk-title">{E(w["title"])}</span><span class="wk-desc">{E(w["desc"])}</span>'
                    f'<span class="wk-go">Read the case study{ARROW}</span></span></a></li>')
-    link = '<a class="pill-link" href="work.html" data-rv><span>See all work</span><span class="ar">→</span></a>' if all_link else ''
+    link = '<a class="pill-link" href="portfolio.html" data-rv><span>See all work</span><span class="ar">→</span></a>' if all_link else ''
     return (f'<section class="wk" data-theme="light" aria-labelledby="wk-h"><div class="wrap"><header class="sh-head"><div class="sh-head-l">{eb(eyebrow)}'
             f'<h2 class="sh-h2" id="wk-h" data-split>{title}</h2><p class="sh-lead" data-rv>{lead}</p></div>{link}</header>'
             f'<ul class="wk-grid">{"".join(lis)}</ul></div></section>')
