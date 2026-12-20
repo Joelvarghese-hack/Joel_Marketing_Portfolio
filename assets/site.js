@@ -707,7 +707,7 @@ if(tg){const knob=tg.querySelector('i');tg.addEventListener('click',()=>{const l
 apply();
 });
 
-/* About: the vector Kingston scene draws itself frame by frame as you scroll, then the departures board appears */
+/* About: the vector Kingston scene draws itself frame by frame as you scroll, then the billboard lights up with Joel's poster */
 (window.__scenes=window.__scenes||[]).push(function(JV){
 'use strict';
 const root=document.querySelector('.ab-hero');if(!root)return;
@@ -731,6 +731,45 @@ load(0);load(N-1);let next=1;(function more(){let k=0;while(next<N-1&&k<6){load(
 let raf=0,on=false;const loop=()=>{raf=on?requestAnimationFrame(loop):0;frame()};
 new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on&&!raf)raf=requestAnimationFrame(loop)}).observe(root);
 addEventListener('resize',size);size();frame();
+});
+/* About: "Where I've been". The route line fills with scroll, each stop lights as the line reaches it,
+   and the big city name swaps from Mumbai to Kingston when the route crosses over. */
+(window.__scenes=window.__scenes||[]).push(function(JV){
+'use strict';
+const sec=document.querySelector('.rt');if(!sec)return;
+const line=sec.querySelector('.rt-line'),stops=[...sec.querySelectorAll('.rt-stop')],kgn=sec.querySelector('.rt-city[data-city="1"]');
+const {clamp}=JV;let raf=0,on=false,last=-1;
+function frame(){const mark=innerHeight*.62,r=line.getBoundingClientRect();
+  const p=clamp((mark-r.top)/Math.max(1,r.height-30),0,1);if(Math.abs(p-last)>.0004){line.style.setProperty('--p',p.toFixed(4));last=p}
+  for(const s of stops)s.classList.toggle('on',s.getBoundingClientRect().top+30<mark);
+  if(kgn)sec.classList.toggle('kgn',kgn.getBoundingClientRect().top<mark)}
+const loop=()=>{raf=on?requestAnimationFrame(loop):0;frame()};
+new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on&&!raf)raf=requestAnimationFrame(loop)},{rootMargin:'120px 0px'}).observe(sec);
+frame();
+});
+
+/* legal pages: the tab pill glides to the page you picked before it opens, and the contents list follows your reading position */
+(window.__scenes=window.__scenes||[]).push(function(JV){
+'use strict';
+const lg=document.querySelector('.lg');if(!lg)return;
+const tabs=lg.querySelector('.lg-tabs');
+if(tabs){const gl=JV.glider(tabs,'a','data-on');
+  tabs.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;
+    if(a.getAttribute('data-on')==='true'){e.preventDefault();return}
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
+    e.preventDefault();tabs.querySelectorAll('a').forEach(x=>x.setAttribute('data-on',String(x===a)));if(gl)gl.to(a);
+    setTimeout(()=>{location.href=a.href},JV.reduce?0:320)})}
+const links=[...lg.querySelectorAll('.lg-toc a')];if(!links.length)return;
+const secs=links.map(a=>document.getElementById(a.hash.slice(1)));
+links.forEach((a,i)=>a.addEventListener('click',e=>{const t=secs[i];if(!t)return;e.preventDefault();
+  JV.scrollToY(t.getBoundingClientRect().top+scrollY-110);try{history.replaceState(null,'',a.hash)}catch(err){}}));
+let cur=-1,raf=0;
+function frame(){raf=0;const mark=160;let k=0;
+  secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<mark)k=i});
+  if(k!==cur){cur=k;links.forEach((a,i)=>{a.classList.toggle('on',i===k);if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}}
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(frame)},{passive:true});
+addEventListener('resize',()=>{if(!raf)raf=requestAnimationFrame(frame)});
+frame();
 });
 
 /* Inner pages: pinned sideways sailings, split-flap boards, count-ups, filters, contact form, small scroll moments */

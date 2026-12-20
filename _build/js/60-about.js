@@ -1,4 +1,4 @@
-/* About: the vector Kingston scene draws itself frame by frame as you scroll, then the departures board appears */
+/* About: the vector Kingston scene draws itself frame by frame as you scroll, then the billboard lights up with Joel's poster */
 (window.__scenes=window.__scenes||[]).push(function(JV){
 'use strict';
 const root=document.querySelector('.ab-hero');if(!root)return;
@@ -22,4 +22,19 @@ load(0);load(N-1);let next=1;(function more(){let k=0;while(next<N-1&&k<6){load(
 let raf=0,on=false;const loop=()=>{raf=on?requestAnimationFrame(loop):0;frame()};
 new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on&&!raf)raf=requestAnimationFrame(loop)}).observe(root);
 addEventListener('resize',size);size();frame();
+});
+/* About: "Where I've been". The route line fills with scroll, each stop lights as the line reaches it,
+   and the big city name swaps from Mumbai to Kingston when the route crosses over. */
+(window.__scenes=window.__scenes||[]).push(function(JV){
+'use strict';
+const sec=document.querySelector('.rt');if(!sec)return;
+const line=sec.querySelector('.rt-line'),stops=[...sec.querySelectorAll('.rt-stop')],kgn=sec.querySelector('.rt-city[data-city="1"]');
+const {clamp}=JV;let raf=0,on=false,last=-1;
+function frame(){const mark=innerHeight*.62,r=line.getBoundingClientRect();
+  const p=clamp((mark-r.top)/Math.max(1,r.height-30),0,1);if(Math.abs(p-last)>.0004){line.style.setProperty('--p',p.toFixed(4));last=p}
+  for(const s of stops)s.classList.toggle('on',s.getBoundingClientRect().top+30<mark);
+  if(kgn)sec.classList.toggle('kgn',kgn.getBoundingClientRect().top<mark)}
+const loop=()=>{raf=on?requestAnimationFrame(loop):0;frame()};
+new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on&&!raf)raf=requestAnimationFrame(loop)},{rootMargin:'120px 0px'}).observe(sec);
+frame();
 });

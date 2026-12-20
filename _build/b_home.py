@@ -28,7 +28,7 @@ DECK = [
          q='You want to team up with another brand but don’t know how to pitch it.', hd='Two brands, one <em>story.</em>',
          d='Audience research, a fair deal framework and a pitch deck that shows both sides what they get.',
          chips=['Audience research', 'Pitch decks', 'Deal frameworks', 'Launch plans']),
-    dict(slug='ai-automation', name='AI & automation', img='media/svc/ai.webp', alt='Painted night desk with two monitors and a small clay loon beside the keyboard',
+    dict(slug='ai-automation', name='AI & automation', img='media/svc/ai.webp', alt='Painted night desk with two monitors and a small robot waving between them',
          q='The same small marketing tasks eat your week.', hd='Busywork that runs <em>itself.</em>',
          d='Prompt workflows, reports and spend alerts that turn hours of checking into minutes of review.',
          chips=['Prompt workflows', 'Reporting', 'Spend alerts', 'AI search setup']),
@@ -233,7 +233,7 @@ def notes_section(notes):
                      f'<div class="nt-body"><span class="nt-meta"><span class="nt-chip">{n["chip"]}</span><span class="nt-rt">{n["rt"]} min read</span></span><h3 class="nt-title">{n["title"]}</h3><p class="nt-ex">{E(n["ex"])}</p></div>'
                      f'<span class="nt-go" aria-hidden="true">{ARROW}</span></a></li>')
     return (f'<section class="nt" data-theme="light" aria-labelledby="nt-h"><div class="wrap"><header class="sh-head"><div class="sh-head-l">{eb("Insights")}'
-            f'<h2 class="sh-h2" id="nt-h" data-split>Notes from the <em>desk.</em></h2><p class="sh-lead" data-rv>Short, useful write-ups from live work and class projects.</p></div>'
+            f'<h2 class="sh-h2" id="nt-h" data-split>Notes from the <em>desk.</em></h2><p class="sh-lead" data-rv>Short, useful write-ups from live work, class projects and research.</p></div>'
             f'<a class="pill-link" href="insights.html" data-rv><span>All notes</span><span class="ar">→</span></a></header>'
             f'<ul class="nt-grid" style="--areas:\'a a b c\' \'a a b c\'">{"".join(tiles)}</ul></div></section>')
 
