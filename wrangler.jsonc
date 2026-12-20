@@ -1,9 +1,9 @@
 {
-  // Cloudflare Worker that serves the portfolio (the v3 folder) as static files.
+  // Cloudflare Worker that serves the portfolio (the repo root) as static files.
   "name": "joel-marketing-portfolio",
   "compatibility_date": "2025-12-01",
   "assets": {
-    "directory": "./v3"
+    "directory": "."
   },
   "workers_dev": true,
   "preview_urls": true
