@@ -6,6 +6,9 @@ from b_home import DECK
 AREAS = ['Kingston', 'Belleville', 'Napanee', 'Gananoque', 'Brockville', 'Ottawa', 'Toronto', 'Remote across Ontario']
 WHAT = {'ux-web': 'Sites that confuse', 'ads-local': 'Ads you can’t measure', 'social-content': 'Feeds that go quiet',
         'brand-partnerships': 'Partners to pitch', 'ai-automation': 'Weeks lost to busywork'}
+# what each sailing "calls at" on the departures board (deliverables, max 18 characters)
+CALLS = {'ux-web': 'Interviews · Figma', 'ads-local': 'Meta · Google ads', 'social-content': 'Calendars · reels',
+         'brand-partnerships': 'Research · pitches', 'ai-automation': 'Prompts · reports'}
 
 S = {}
 S['ux-web'] = dict(
@@ -183,10 +186,11 @@ def build_hub():
     n = len(DECK)
     rows = []
     for i, d in enumerate(DECK):
-        st = 'BOARDING' if i == 0 else 'ON TIME'
-        rows.append(f'<a class="sb-row" href="#sail-{d["slug"]}"><span class="no">{i+1:02d}</span><span class="flap" data-text="{E(d["name"].upper())}" data-delay="{i*120}"></span>'
-                    f'<span class="what">{E(WHAT[d["slug"]].upper())}</span><span class="st"><span class="flap" data-text="{st}" data-delay="{300 + i*120}"></span></span>'
-                    f'<span class="det">Details <i aria-hidden="true">+</i></span></a>')
+        st = 'Boarding' if i == 0 else 'On time'
+        fl = lambda t, pad, dl: f'<span class="flap" data-text="{E(t.upper())}" data-pad="{pad}" data-delay="{dl}"></span>'
+        rows.append(f'<a class="sb-row{" on" if i == 0 else ""}" href="#sail-{d["slug"]}"><span class="no">{fl(f"{i+1:02d}", 2, i*120)}</span>'
+                    f'<span class="nm">{fl(d["name"], 16, 60 + i*120)}</span><span class="what">{fl(CALLS[d["slug"]], 18, 140 + i*120)}</span>'
+                    f'<span class="st">{fl(st, 8, 260 + i*120)}</span><span class="det">Details <i aria-hidden="true">+</i></span></a>')
     cards = []
     for i, d in enumerate(DECK):
         tk = ''.join(f'<span><b>{k+1:02d}</b> {E(c)}</span>' for k, c in enumerate(d['chips']))
@@ -211,9 +215,9 @@ def build_hub():
     body = f'''<section class="sv-hero" data-theme="light" aria-labelledby="sv-h">{eb("Services")}<div class="sv-row"><div><h1 class="h-xl" id="sv-h" data-split>Five skills, <em>one loop.</em></h1>
 <p class="lede" data-rv>Each skill feeds the next: research shapes the pages, the pages carry the ads, and the ads and posts show what to fix next. Bring me in for one, or for the whole loop.</p></div>
 <p class="sv-pick" data-rv><b aria-hidden="true">↓</b>Pick a sailing, or scroll</p></div>
-<div class="sb" data-rv><div class="sb-top"><p class="sb-name"><i aria-hidden="true">{mark(' width="15" height="15"')}</i>Sailings</p><p class="sb-time"><span>Kingston<br>local time</span><b data-kclock>--:--</b></p></div>
-<div class="sb-cols" aria-hidden="true"><span>No.</span><span>Skill</span><span>Best for</span><span>Status</span><span></span></div>{"".join(rows)}
-<p class="sb-foot">All sailings depart Kingston, Ontario · Remote across Ontario</p></div></section>
+<div class="sb sb-big" data-rv><div class="sb-top"><p class="sb-name"><i aria-hidden="true">{mark(' width="15" height="15"')}</i>Sailings</p><p class="sb-time"><span>Kingston<br>local time</span><b data-kclock="tiles">--:--</b></p></div>
+<div class="sb-cols" aria-hidden="true"><span>Dock</span><span>Sailing to</span><span>Calling at</span><span>Status</span><span></span></div>{"".join(rows)}
+<p class="sb-foot"><span>All sailings run on <b>one loop</b></span><span>Departing Kingston, Ontario · or scroll, every skill is below ↓</span></p></div></section>
 <section class="hs" data-theme="light" aria-label="The five skills, one by one"><div class="hs-stage"><p class="hs-hint" aria-hidden="true">Keep scrolling →</p><div class="hs-track">{"".join(cards)}</div>
 <div class="hs-prog" aria-hidden="true"><i></i></div></div></section>
 <section class="pr dark" data-theme="dark" aria-labelledby="pr-h"><div class="pr-in"><div class="pr-head"><div>{eb("In the toolbox")}<h2 class="h-l" id="pr-h" data-split>Two tools I <em>ship</em> with.</h2></div>
