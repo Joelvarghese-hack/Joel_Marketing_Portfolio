@@ -274,6 +274,8 @@ const ROT=120, SPIN=120;                    // rotor turn while still a logo, sp
 const WIN_W=1876,WIN_H=1055,HOLE_X=938.5,HOLE_Y=474.5,HOLE_W=1239,HOLE_H=789;
 // billboard logo inside the fly video's last frame (fractions of the frame)
 const LX=.50344,LY=.44556,LW=.181875;
+// billboard panel edges in the fly video every 0.25 s (fractions of the frame width), so narrow screens can keep it in view
+const BB=[[.756,.907],[.755,.907],[.752,.905],[.745,.901],[.736,.897],[.725,.89],[.71,.883],[.693,.873],[.672,.861],[.648,.848],[.62,.832],[.588,.815],[.553,.796],[.515,.775],[.476,.754],[.438,.734],[.403,.715],[.374,.699],[.352,.687],[.339,.679],[.333,.676],[.333,.676],[.333,.676],[.333,.676],[.333,.676]];
 const WARP=[0,.859,1.235,1.521,1.778,1.993,2.197,2.383,2.551,2.711,2.86,3.013,3.168,3.318,3.47,3.628,3.79,3.961,4.167,4.444,5.958];
 const TY='-50.4%';
 if(RM)root.classList.add('reduce');
@@ -282,12 +284,12 @@ if(RM)root.classList.add('reduce');
 function set(el,k,v){if(!el)return;const c=el.__s||(el.__s={});if(c[k]===v)return;c[k]=v;if(k[0]==='-')el.style.setProperty(k,v);else el.style[k]=v}
 
 /* ---------- measure ---------- */
-let W=0,H=0,e8,e9,e6,tl,tt,ta,ti,tr,e7,te,eY,eZ,eU,eX,eQ,eK,eJ,e0,e1,e4,e2,e5,mu;const tn=new Float32Array(129);
+let W=0,H=0,e8,e9,e6,tl,tt,ta,ti,tr,e7,te,eY,eZ,eU,eX,eQ,eK,eJ,e0,e1,e4,e2,e5,mu;let PW=0;const tn=new Float32Array(129);
 function to(u){const m=P(1,tr,Math.pow(u,2.1)),x0=P(ti[0],W/2,C(u)),x1=P(ti[1],H/2,C(u));
   return Math.max(P(Math.max(1.12*tt/e7,1.12*ta/te),1,C(u)),Math.min(Math.max(tt*m*1.02/e7,ta*m*1.02/te),Math.max(2*Math.max(x0,W-x0)/e7,2*Math.max(x1,H-x1)/te)))}
 const mctx=D.createElement('canvas').getContext('2d');
 function measure(){
-  W=stage.clientWidth||innerWidth;H=stage.clientHeight||innerHeight;const portrait=W/H<.8;
+  W=stage.clientWidth||innerWidth;H=stage.clientHeight||innerHeight;const portrait=W/H<.8;PW=Math.min(1,Math.max(0,(1.05-W/H)/.25));
   e8=Math.max(W,WIN_W*H/WIN_H);e9=WIN_H*e8/WIN_W;e6=e8/WIN_W;win.style.width=e8+'px';win.style.height=e9+'px';
   const ts=[(W-e8)/2,(H-e9)/2];tl=[HOLE_X*e6,HOLE_Y*e6];tt=HOLE_W*e6;ta=HOLE_H*e6;ti=[ts[0]+tl[0],ts[1]+tl[1]];
   if(portrait)stage.style.setProperty('--cyc',Math.min(64,Math.max(40,ti[1]/H*100))+'%');
@@ -345,6 +347,8 @@ function frame(t){
   // the street behind it scales so the glass is always covered
   const a=128*u,i=Math.min(127,Math.floor(a));
   let b=Math.max(P(tn[i],tn[i+1],a-i),Math.min(tn[128],to(u))),g=x[0]-e7*b/2,G=x[1]-te*b/2;const T=C(V(n,.34,.38));
+  // narrow screens: steer towards the billboard so it stays in view for the whole flight
+  if(PW>0){const fe=20*V(n,.12,.34),fk=Math.min(19,Math.floor(fe)),ft=flyDur&&mediaOn&&!RM?P(WARP[fk],WARP[fk+1],fe-fk):0,f=Math.min(BB.length-1.001,ft*4),j=Math.floor(f),q=f-j,bl=g+P(BB[j][0],BB[j+1][0],q)*e7*b,br=g+P(BB[j][1],BB[j+1][1],q)*e7*b,mg=.07*W,dx=br-bl>W-2*mg?W/2-(bl+br)/2:bl<mg?mg-bl:br>W-mg?W-mg-br:0;g=Math.min(0,Math.max(W-e7*b,g+dx*PW*C(V(n,.03,.14))))}
   if(T>0){const e=LW*e7*b,cx=g+LX*e7*b,cy=G+LY*te*b,r=Math.exp(P(Math.log(e),Math.log(e4),T)),sx=P(cx,W/2+e2,T),sy=P(cy,eJ*H+e5,T);b=r/(LW*e7);g=sx-LX*e7*b;G=sy-LY*te*b}
   extR={x:g,y:G,w:e7*b,h:te*b};
   set(ext,'transform',`translate(${g}px,${G}px) scale(${b})`);
@@ -641,7 +645,10 @@ const {clamp:o,ramp:c,ss:d}=JV;
 const q=k=>root.querySelector(`[data-sc="${k}"]`);
 const fly=q('fly'),plate=q('plate'),cam=q('cam'),vid=q('video'),screen=q('screen'),ui=q('screen-ui'),typed=q('typed'),hit=q('hit'),copy=q('copy'),shade=q('shade'),hint=q('hint'),alt=q('alt'),cap=q('cap');
 const alts=Array.from(root.querySelectorAll('[data-sc-alt]'));
-const S=JSON.parse(root.dataset.screen),QUERY=root.dataset.query||'',DOOR=parseFloat(root.dataset.door)||5.9,PIN=parseFloat(root.dataset.pin)||.5;
+const SD=JSON.parse(root.dataset.screen),SP=root.dataset.screenP?JSON.parse(root.dataset.screenP):SD,PQ=root.dataset.pq||'',QUERY=root.dataset.query||'',DD=parseFloat(root.dataset.door)||5.9,DP=parseFloat(root.dataset.doorP)||DD,PIN=parseFloat(root.dataset.pin)||.5;
+// phones (PQ) get the tall 9:16 flight with its own laptop screen rect; the CSS swaps the plate ratio and poster with the same query
+const isP=()=>!!PQ&&matchMedia(PQ).matches;let P=isP(),S=P?SP:SD,DOOR=P?DP:DD;
+const srcs=Array.from(vid.querySelectorAll('source[data-src]')).map(s=>[s.dataset.src,s.media]);let vP=P;
 if(JV.reduce){root.classList.add('reduce');typed.textContent=QUERY;return}
 root.classList.add('live');vid.muted=true;
 let dur=0;const md=()=>{dur=vid.duration||0};vid.addEventListener('loadedmetadata',md);if(vid.readyState>=1)md();
@@ -654,7 +661,9 @@ function setTime(e){target=e;if(!dur)return;const a=e-vid.currentTime;
   if(performance.now()>=block&&!vid.seeking&&a>.0625&&a<1.2){const r=o(6*a,.5,6);if(Math.abs(vid.playbackRate-r)>.04)vid.playbackRate=r;lastF=-1;if(vid.paused&&!playing){playing=true;vid.play().catch(()=>{playing=false;block=performance.now()+4000})}return}
   if(Math.abs(a)<=.0625){if(playing||!vid.paused)pause();return}
   pause();const t=Math.max(0,Math.floor(24*e));if(t!==lastF){lastF=t;seek(Math.min(dur-.03,(t+.5)/24))}}
-let pw=0,ph=0,sw=0,sh=0;const measure=()=>{pw=plate.offsetWidth;ph=plate.offsetHeight;sw=root.clientWidth;sh=fly.querySelector('.sc-stage').clientHeight};
+let pw=0,ph=0,sw=0,sh=0;const measure=()=>{const p=isP();if(p!==P){P=p;S=P?SP:SD;DOOR=P?DP:DD;
+    if(asked&&vP!==P){vP=P;const u=(srcs.find(([,m])=>!m||matchMedia(m).matches)||[])[0];if(u){root.classList.remove('vid');pause();dur=0;lastF=-1;pend=-1;vid.src=u;vid.load()}}}
+  pw=plate.offsetWidth;ph=plate.offsetHeight;sw=root.clientWidth;sh=fly.querySelector('.sc-stage').clientHeight};
 function paint(e){
   const t=d(c(e,.02,.1));copy.style.opacity=(1-t).toFixed(3);copy.style.transform=`translate3d(0,${(-60*t).toFixed(1)}px,0)`;copy.style.visibility=t>=1?'hidden':'';
   shade.style.opacity=(1-d(c(e,.03,.14))).toFixed(3);hint.style.opacity=(1-d(c(e,0,.03))).toFixed(3);
@@ -672,7 +681,7 @@ function paint(e){
 const prog=()=>{const r=fly.getBoundingClientRect(),t=r.height-sh;return t>0?o(-r.top/t,0,1):0};
 let raf=0,on=false,last=-1,asked=false;
 function loop(){raf=on?requestAnimationFrame(loop):0;const e=prog();if(playing&&target>=0)setTime(target);if(e!==last){last=e;paint(e)}}
-new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on&&!asked){asked=true;JV.loadVideo(vid)}if(on&&!raf){measure();last=-1;raf=requestAnimationFrame(loop)}if(!on)pause()},{rootMargin:'300px 0px'}).observe(fly);
+new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on&&!asked){asked=true;vP=isP();JV.loadVideo(vid)}if(on&&!raf){measure();last=-1;raf=requestAnimationFrame(loop)}if(!on)pause()},{rootMargin:'300px 0px'}).observe(fly);
 addEventListener('resize',()=>{measure();last=-1});
 measure();paint(prog());
 });

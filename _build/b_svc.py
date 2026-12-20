@@ -138,17 +138,22 @@ def why(slug):
 
 
 def shop_scene():
-    scr = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'media', 'seo', 'screen.json')))
-    sty = ';'.join(f'{k}:{v}%' for k, v in scr.items())
+    seo = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'media', 'seo')
+    scr = json.load(open(os.path.join(seo, 'screen.json')))
+    # phones get a tall 9:16 version of the same flight (tablets and desktop keep the 16:9 one)
+    scp = json.load(open(os.path.join(seo, 'screen-p.json')))
+    ring, ring_p, DOOR_P = [48.6, 60], scp.pop('ring'), scp.pop('door')
+    PQ = '(max-width: 600px) and (max-aspect-ratio: 4/5)'
+    sty = ';'.join(f'--s{k[0]}:{v}%' for k, v in scr.items()) + ';' + ';'.join(f'--s{k[0]}-p:{v}%' for k, v in scp.items())
     alts = ''.join(f'<li data-sc-alt><i></i>{t}</li>' for t in ['The whole city', 'Your neighbourhood', 'Your front door', 'On their screen'])
     lev = ''.join(f'<span><b>{k+1}</b>{t}</span>' for k, t in enumerate(['Google Business Profile', 'Local landing page', 'Search ads']))
-    return f'''<section class="sc" data-theme="light" data-screen='{json.dumps(scr)}' data-query="coffee shop near me" data-door="5.9" data-pin=".5" aria-label="Ads and local search">
+    return f'''<section class="sc" data-theme="light" data-screen='{json.dumps(scr)}' data-screen-p='{json.dumps(scp)}' data-pq="{PQ}" data-query="coffee shop near me" data-door="5.9" data-door-p="{DOOR_P}" data-pin=".5" aria-label="Ads and local search">
 <div class="sc-fly" data-sc="fly"><div class="sc-stage">
-<div class="sc-cam" data-sc="cam"><div class="sc-plate" data-sc="plate" style="--ratio:1.7778;--pin:.5">
-<img class="sc-poster" src="media/seo/poster.webp" alt="" width="1280" height="720" decoding="async" fetchpriority="high">
-<img class="sc-still" src="media/seo/inside.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async">
-<video class="sc-video" data-sc="video" muted playsinline preload="none" poster="media/seo/poster.webp" aria-hidden="true"><source data-src="media/seo/fly-480.mp4" type="video/mp4" media="(max-width: 900px)"><source data-src="media/seo/fly.mp4" type="video/mp4"></video>
-<i class="sc-ring" style="left:48.6%;top:60%" aria-hidden="true"></i>
+<div class="sc-cam" data-sc="cam"><div class="sc-plate" data-sc="plate" style="--pin:.5">
+<picture><source media="{PQ}" srcset="media/seo/poster-p.webp" width="1080" height="1920"><img class="sc-poster" src="media/seo/poster.webp" alt="" width="1280" height="720" decoding="async" fetchpriority="high"></picture>
+<picture><source media="{PQ}" srcset="media/seo/inside-p.webp" width="1080" height="1920"><img class="sc-still" src="media/seo/inside.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async"></picture>
+<video class="sc-video" data-sc="video" muted playsinline preload="none" aria-hidden="true"><source data-src="media/seo/fly-p.mp4" type="video/mp4" media="{PQ}"><source data-src="media/seo/fly-480.mp4" type="video/mp4" media="(max-width: 900px) and (max-height: 500px)"><source data-src="media/seo/fly.mp4" type="video/mp4"></video>
+<i class="sc-ring" style="--rx:{ring[0]}%;--ry:{ring[1]}%;--rx-p:{ring_p[0]}%;--ry-p:{ring_p[1]}%" aria-hidden="true"></i>
 <div class="sc-screen" data-sc="screen" style="{sty}" aria-hidden="true"><div class="sc-screen-ui" data-sc="screen-ui">
 <p class="sc-q">{SEARCH}<span data-sc="typed"></span><i class="sc-caret"></i></p>
 <div class="sc-hit" data-sc="hit"><b>1</b><div><strong>Your café</strong><small>Open now · 2 min away</small></div></div>

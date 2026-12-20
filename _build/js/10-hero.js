@@ -18,6 +18,8 @@ const ROT=120, SPIN=120;                    // rotor turn while still a logo, sp
 const WIN_W=1876,WIN_H=1055,HOLE_X=938.5,HOLE_Y=474.5,HOLE_W=1239,HOLE_H=789;
 // billboard logo inside the fly video's last frame (fractions of the frame)
 const LX=.50344,LY=.44556,LW=.181875;
+// billboard panel edges in the fly video every 0.25 s (fractions of the frame width), so narrow screens can keep it in view
+const BB=[[.756,.907],[.755,.907],[.752,.905],[.745,.901],[.736,.897],[.725,.89],[.71,.883],[.693,.873],[.672,.861],[.648,.848],[.62,.832],[.588,.815],[.553,.796],[.515,.775],[.476,.754],[.438,.734],[.403,.715],[.374,.699],[.352,.687],[.339,.679],[.333,.676],[.333,.676],[.333,.676],[.333,.676],[.333,.676]];
 const WARP=[0,.859,1.235,1.521,1.778,1.993,2.197,2.383,2.551,2.711,2.86,3.013,3.168,3.318,3.47,3.628,3.79,3.961,4.167,4.444,5.958];
 const TY='-50.4%';
 if(RM)root.classList.add('reduce');
@@ -26,12 +28,12 @@ if(RM)root.classList.add('reduce');
 function set(el,k,v){if(!el)return;const c=el.__s||(el.__s={});if(c[k]===v)return;c[k]=v;if(k[0]==='-')el.style.setProperty(k,v);else el.style[k]=v}
 
 /* ---------- measure ---------- */
-let W=0,H=0,e8,e9,e6,tl,tt,ta,ti,tr,e7,te,eY,eZ,eU,eX,eQ,eK,eJ,e0,e1,e4,e2,e5,mu;const tn=new Float32Array(129);
+let W=0,H=0,e8,e9,e6,tl,tt,ta,ti,tr,e7,te,eY,eZ,eU,eX,eQ,eK,eJ,e0,e1,e4,e2,e5,mu;let PW=0;const tn=new Float32Array(129);
 function to(u){const m=P(1,tr,Math.pow(u,2.1)),x0=P(ti[0],W/2,C(u)),x1=P(ti[1],H/2,C(u));
   return Math.max(P(Math.max(1.12*tt/e7,1.12*ta/te),1,C(u)),Math.min(Math.max(tt*m*1.02/e7,ta*m*1.02/te),Math.max(2*Math.max(x0,W-x0)/e7,2*Math.max(x1,H-x1)/te)))}
 const mctx=D.createElement('canvas').getContext('2d');
 function measure(){
-  W=stage.clientWidth||innerWidth;H=stage.clientHeight||innerHeight;const portrait=W/H<.8;
+  W=stage.clientWidth||innerWidth;H=stage.clientHeight||innerHeight;const portrait=W/H<.8;PW=Math.min(1,Math.max(0,(1.05-W/H)/.25));
   e8=Math.max(W,WIN_W*H/WIN_H);e9=WIN_H*e8/WIN_W;e6=e8/WIN_W;win.style.width=e8+'px';win.style.height=e9+'px';
   const ts=[(W-e8)/2,(H-e9)/2];tl=[HOLE_X*e6,HOLE_Y*e6];tt=HOLE_W*e6;ta=HOLE_H*e6;ti=[ts[0]+tl[0],ts[1]+tl[1]];
   if(portrait)stage.style.setProperty('--cyc',Math.min(64,Math.max(40,ti[1]/H*100))+'%');
@@ -89,6 +91,8 @@ function frame(t){
   // the street behind it scales so the glass is always covered
   const a=128*u,i=Math.min(127,Math.floor(a));
   let b=Math.max(P(tn[i],tn[i+1],a-i),Math.min(tn[128],to(u))),g=x[0]-e7*b/2,G=x[1]-te*b/2;const T=C(V(n,.34,.38));
+  // narrow screens: steer towards the billboard so it stays in view for the whole flight
+  if(PW>0){const fe=20*V(n,.12,.34),fk=Math.min(19,Math.floor(fe)),ft=flyDur&&mediaOn&&!RM?P(WARP[fk],WARP[fk+1],fe-fk):0,f=Math.min(BB.length-1.001,ft*4),j=Math.floor(f),q=f-j,bl=g+P(BB[j][0],BB[j+1][0],q)*e7*b,br=g+P(BB[j][1],BB[j+1][1],q)*e7*b,mg=.07*W,dx=br-bl>W-2*mg?W/2-(bl+br)/2:bl<mg?mg-bl:br>W-mg?W-mg-br:0;g=Math.min(0,Math.max(W-e7*b,g+dx*PW*C(V(n,.03,.14))))}
   if(T>0){const e=LW*e7*b,cx=g+LX*e7*b,cy=G+LY*te*b,r=Math.exp(P(Math.log(e),Math.log(e4),T)),sx=P(cx,W/2+e2,T),sy=P(cy,eJ*H+e5,T);b=r/(LW*e7);g=sx-LX*e7*b;G=sy-LY*te*b}
   extR={x:g,y:G,w:e7*b,h:te*b};
   set(ext,'transform',`translate(${g}px,${G}px) scale(${b})`);
