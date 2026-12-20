@@ -59,19 +59,19 @@ def art(k):
 
 
 STOPS = [
-    dict(t=0, title='Discover', note='Week 1', art='discover', right=True,
+    dict(title='Discover', note='Week 1', art='discover', pier='stop-1', w=1882,
          desc='I learn your audience, your numbers and what’s already working before I touch a single page or ad.',
          get='A one-page brief: the audience, the goal and the number we’ll track.'),
-    dict(t=5.94, title='Design', note='Week 2', art='design', right=True,
+    dict(title='Design', note='Week 2', art='design', pier='stop-2', w=1795,
          desc='Journey maps and wireframes for the path people actually take, with the real copy roughed in.',
          get='Wireframes and a content plan you can react to.'),
-    dict(t=11.81, title='Build', note='Weeks 3–4', art='build', right=True,
+    dict(title='Build', note='Weeks 3 and 4', art='build', pier='stop-3', w=1822,
          desc='Pages, posters, reels and ad sets get made and tracked, so every piece has a job and a number.',
          get='Live pages and campaigns, tracked from day one.'),
-    dict(t=17.69, title='Launch', note='Week 5', art='launch', right=True,
+    dict(title='Launch', note='Week 5', art='launch', pier='stop-4', w=1489,
          desc='A fixed budget with a daily spend check. Nothing is spent without your OK.',
          get='A launch checklist and a daily budget check.'),
-    dict(t=23.58, title='Grow', note='Ongoing', art='grow', right=False,
+    dict(title='Grow', note='Ongoing', art='grow', pier='stop-5', w=1617,
          desc='A plain monthly read-out: what moved, what didn’t, and what we try next.',
          get='A monthly read-out and clear next steps.'),
 ]
@@ -175,18 +175,42 @@ def work_cards(items, title='Shipped, live, <em>working.</em>', lead='One live c
             f'<ul class="wk-grid">{"".join(lis)}</ul></div></section>')
 
 
+CLOUD = '<svg viewBox="0 0 160 66" aria-hidden="true"><path fill="url(#rdcl)" d="M16 64C3 64 2 45 17 45C15 30 33 24 43 32C47 13 76 9 84 28C94 17 115 22 115 38C129 33 143 44 137 56C144 58 144 64 136 64Z"/></svg>'
+CLOUD_DEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rdcl" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#deebf3"/></linearGradient></defs></svg>'
+GULL = '<svg viewBox="0 0 24 10" aria-hidden="true"><path d="M1 7Q6 1 12 6Q18 1 23 7" fill="none" stroke="#33414e" stroke-width="1.7" stroke-linecap="round"/></svg>'
+VWAKE = ('<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="rdvw" x1="0" y1="0" x2="0" y2="1">'
+         '<stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".55" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'
+         '<path d="M48.8 0h2.4L59 100H41z" fill="url(#rdvw)" opacity=".75"/><path d="M49.7 0h.6L9 100H6z" fill="url(#rdvw)" opacity=".55"/><path d="M49.7 0h.6L94 100h-3z" fill="url(#rdvw)" opacity=".55"/></svg>')
+
+
 def ride():
+    n = len(STOPS)
     rows = ''.join(f'<span class="rd-dot{" on" if i == 0 else ""}"><em>{s["title"]}</em></span>' for i, s in enumerate(STOPS))
-    data = json.dumps([dict(t=s['t'], title=s['title'], note=s['note'], desc=s['desc'], get=s['get'], art=art(s['art']), right=s['right']) for s in STOPS], ensure_ascii=False)
+    data = json.dumps([dict(title=s['title'], note=s['note'], desc=s['desc'], get=s['get'], art=art(s['art'])) for s in STOPS], ensure_ascii=False)
     s0 = STOPS[0]
-    lst = ''.join(f'<li>{img(f"media/ride/stop{i}.webp", "", 1280, 720)}<div><small>{E(s["note"])}</small><b>{i+1:02d} · {E(s["title"])}</b><p>{E(s["desc"])}</p><p><b>You get:</b> {E(s["get"])}</p></div></li>' for i, s in enumerate(STOPS))
-    return f'''<header class="rd-intro" data-theme="light"><div class="rd-intro-in"><div class="rd-intro-l"><p class="rd-eb"><i aria-hidden="true"></i>How I work</p><h2 class="rd-intro-h" data-split>One crossing, <em>five</em> stops.</h2></div>
+    piers = ''.join(f'<div class="rd-pier" style="--i:{i};--a:{s["w"] / 720:.4f}"><img src="media/ride/{s["pier"]}.webp" alt="" width="{s["w"]}" height="720" loading="lazy" decoding="async" draggable="false"><i></i></div>'
+                    for i, s in enumerate(STOPS))
+    clouds = ''.join(f'<i class="rd-cloud" style="left:{x}%;top:{y}%;width:{w}%;--d:{dur}s">{CLOUD}</i>'
+                     for x, y, w, dur in ((4, 6, 11, 70), (29, 2.5, 7, 90), (52, 8, 9, 80), (78, 3.5, 12, 100), (104, 7, 8, 75), (128, 3, 10, 95)))
+    gulls = ''.join(f'<i class="rd-gull" style="left:{x}%;top:{y}%;--d:{d}s;--f:{f}s">{GULL}</i>' for x, y, d, f in ((18, 17, 46, .9), (23, 14, 52, 1.1), (64, 21, 60, 1)))
+    lst = ''.join(f'<li><div class="rd-li-art">{img(f"media/ride/{s['pier']}.webp", "", s["w"], 720)}</div><div><small>{E(s["note"])}</small><b>{i+1:02d} · {E(s["title"])}</b><p>{E(s["desc"])}</p><p><b>You get:</b> {E(s["get"])}</p></div></li>' for i, s in enumerate(STOPS))
+    pic = lambda m, d, w, h, k: (f'<picture><source media="(max-width: 760px)" srcset="media/ride/{m}"><img src="media/ride/{d}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async" draggable="false"{k}></picture>')
+    return f'''<header class="rd-intro" data-theme="light"><div class="rd-intro-in"><div class="rd-intro-l"><h2 class="rd-intro-h" data-split>One crossing, <em>five</em> stops.</h2></div>
 <p class="rd-intro-sub" data-rv>Like the Wolfe Island ferry: same route every time, no surprises. Keep scrolling and the boat makes every stop.</p></div></header>
-<section class="rd" style="--stops:{len(STOPS)}" data-theme="light" aria-label="How I work, step by step"><div class="rd-stage" data-rd="stage">
-<video class="rd-video" data-rd="video" muted playsinline preload="none" poster="media/ride/stop0.webp" aria-hidden="true"><source data-src="media/ride/ride-480.mp4" type="video/mp4" media="(max-width: 900px)"><source data-src="media/ride/ride.mp4" type="video/mp4"></video>
-<article class="rd-card{" r" if s0["right"] else ""}" data-rd="card" aria-live="polite"><div class="rd-frame"><div class="rd-paper"><span class="rd-bul" data-rd="bul">01</span><h3 data-rd="title">{s0["title"]}</h3><span class="rd-note" data-rd="note">{s0["note"]}</span>
+<section class="rd" style="--stops:{n}" data-theme="light" aria-label="How I work, step by step"><div class="rd-stage" data-rd="stage">
+<div class="rd-scene" aria-hidden="true"><i class="rd-sky"></i><div class="rd-clouds" data-rd="clouds">{CLOUD_DEFS}{clouds}</div>
+<div class="rd-shore" data-rd="shore">{pic("shore-m.webp", "shore.webp", 6000, 750, "")}</div>
+<i class="rd-water"></i><div class="rd-gulls">{gulls}</div><div class="rd-rip rd-rip-mid" data-rd="rip1"></div>
+<div class="rd-world" data-rd="world">{piers}</div>
+<div class="rd-ferry" data-rd="ferry"><div class="rd-fb"><div class="rd-fp" data-rd="pitch"><img src="media/ride/ferry.webp" alt="" width="1200" height="511" loading="lazy" decoding="async" draggable="false"></div></div></div>
+<i class="rd-near"></i><div class="rd-rip rd-rip-near" data-rd="rip2"></div>
+<div class="rd-wake" data-rd="wake"><i class="rd-trail" data-rd="trail"></i><i class="rd-bow" data-rd="bow"></i><i class="rd-lap"></i></div>
+<i class="rd-warm" data-rd="warm"></i>
+<div class="rd-end" data-rd="end"><div class="rd-end-bg" data-rd="endbg">{pic("end-m.webp", "end.webp", 1920, 1080, "")}</div><div class="rd-vw" data-rd="vw">{VWAKE}</div>
+<div class="rd-stern" data-rd="stern"><div class="rd-sb"><img src="media/ride/stern.webp" alt="" width="617" height="700" loading="lazy" decoding="async" draggable="false"></div></div></div></div>
+<article class="rd-card" data-rd="card" aria-live="polite"><div class="rd-frame"><div class="rd-paper"><span class="rd-bul" data-rd="bul">01</span><h3 data-rd="title">{s0["title"]}</h3><span class="rd-note" data-rd="note">{s0["note"]}</span>
 <p class="rd-desc" data-rd="desc">{E(s0["desc"])}</p><p class="rd-get" data-rd="get"><b>You get</b><span>{E(s0["get"])}</span></p><div class="rd-art" data-rd="art">{art(s0["art"])}</div></div></div><i class="rd-base" aria-hidden="true"></i></article>
-<div class="rd-map" aria-hidden="true"><div class="rd-track"><i class="rd-fill" data-rd="fill"></i>{rows}<b class="rd-mk" data-rd="mk">{FERRY}</b></div></div>
+<div class="rd-map" data-rd="map" aria-hidden="true"><div class="rd-track"><i class="rd-fill" data-rd="fill"></i>{rows}<b class="rd-mk" data-rd="mk">{FERRY}</b></div></div>
 <div class="rd-hint" data-rd="hint" aria-hidden="true">Scroll to sail <span>↓</span></div></div>
 <ol class="rd-list">{lst}</ol>
 <script type="application/json" data-rd="data">{data}</script></section>'''
