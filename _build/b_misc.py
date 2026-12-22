@@ -230,7 +230,7 @@ VALUES = [('Plain numbers', 'Every project starts with one number we agree on, r
           ('Keep learning', 'New tools get tested on my own work before they touch yours.')]
 
 
-def offices(title='Kingston × <em>anywhere.</em>'):
+def offices(title='Based in Kingston, working across <em>Ontario.</em>'):
     return f'''<section class="ofc dark" data-theme="dark" aria-labelledby="ofc-h"><div class="ab-in">{eb("Where I work")}<h2 class="h-l" id="ofc-h" data-split>{title}</h2>
 <div class="ofc-grid"><article class="ofc-card" data-rv><small>Based in</small><b>Kingston</b><p>Limestone, lake and a lot of small businesses worth knowing. Local time <span class="tm" data-kclock>--:--</span></p></article>
 <article class="ofc-card" data-rv style="transition-delay:110ms"><small>Working with</small><b>All of Ontario</b><p>Belleville, Napanee, Ottawa, Toronto and everywhere in between, remotely or in person.</p></article></div>
@@ -265,8 +265,8 @@ def build_about():
 <p>Day to day, I run marketing for <strong>Aura Films</strong>, a Kingston photography studio, and work the front desk at the <strong>Donald Gordon Hotel</strong>, which is a daily lesson in listening to people.</p></div></div></div></section>
 <section class="hats" data-theme="light" aria-labelledby="hats-h"><div class="ab-in"><div class="hats-head"><div>{eb("Four hats")}<h2 class="h-m" id="hats-h" data-split>One person, <em>four jobs.</em></h2></div>
 <p class="lede" data-rv>Small businesses rarely need four agencies. They need one person who can switch hats without dropping the thread.</p></div><div class="hats-grid">{hats}</div></div></section>
-<section class="tab" data-theme="light" aria-labelledby="tab-h"><small data-rv>The work, in motion</small><h2 class="h-l" id="tab-h" data-split>Watch it <em>move.</em></h2>
-<div class="tab-dev reel"><div class="tab-scr"><video class="tab-vid" muted loop playsinline preload="none" poster="media/about/showreel.webp" aria-label="Showreel of my project work: Aura Films, Sandy Pines Wildlife Centre, Bitlane Relocations, City of Kingston, Kasador, IMPACT 2K26, Kingston Transit, Coolberg and Alchemist"><source data-src="media/about/showreel-640.mp4" type="video/mp4" media="(max-width: 760px)"><source data-src="media/about/showreel.mp4" type="video/mp4"></video><a class="tab-pill" href="portfolio.html">See the work →</a></div></div></section>
+<section class="tab" data-theme="light" aria-labelledby="tab-h"><small data-rv>My portfolio, in motion</small><h2 class="h-l" id="tab-h" data-split>Watch it <em>move.</em></h2>
+<div class="tab-dev reel"><div class="tab-scr"><video class="tab-vid" muted loop playsinline preload="none" poster="media/about/showreel.webp" aria-label="Showreel of my project work: Aura Films, Sandy Pines Wildlife Centre, Bitlane Relocations, City of Kingston, Kasador, IMPACT 2K26, Kingston Transit, Coolberg and Alchemist"><source data-src="media/about/showreel-640.mp4" type="video/mp4" media="(max-width: 760px)"><source data-src="media/about/showreel.mp4" type="video/mp4"></video><a class="tab-pill" href="portfolio.html">See my portfolio →</a></div></div></section>
 <section class="vals dark" data-theme="dark" aria-labelledby="vals-h"><div class="ab-in"><div class="vals-head"><div>{eb("Values")}<h2 class="h-l" id="vals-h" data-split>What I <em>work by.</em></h2></div><span>06 VALUES</span></div><ol>{vals}</ol></div></section>
 <section class="mis" data-theme="light"><div class="ab-in"><div data-rv>{sk("media/about/ferry.webp", "Illustration of the Wolfe Island ferry crossing in front of Kingston’s waterfront", 1920, 1072)}</div>
 <div>{eb("Why I do this")}<h2 class="h-l" data-split>Marketing that <em>listens</em> before it <em>talks.</em></h2>
@@ -281,7 +281,7 @@ NEEDS = ['UX & web', 'Ads & local', 'Social & content', 'Partnerships', 'AI & au
 
 def build_contact():
     chips = ''.join(f'<label><input type="checkbox" name="need" value="{E(n)}"><i aria-hidden="true"></i>{E(n)}</label>' for n in NEEDS)
-    body = f'''<section class="ct" data-theme="light" aria-labelledby="ct-h"><div>{eb("Contact")}<h1 class="h-xl ct-h1" id="ct-h" data-split>Let’s build <em>momentum.</em></h1>
+    body = f'''<section class="ct" data-theme="light" aria-labelledby="ct-h"><div>{eb("Contact")}<h1 class="h-xl ct-h1" id="ct-h" data-split>Start with a <em>hello.</em></h1>
 <p class="lede" data-rv>Tell me what you’re working on, or the role you’re hiring for. I read every message myself.</p>
 <div class="ct-art" data-rv data-theme="dark">{room(lazy=False, sizes="(max-width: 860px) 92vw, 46vw")}</div>
 <p class="ct-lines" data-rv><a href="mailto:{EMAIL}">{EMAIL}</a><a href="tel:{TEL}">{PHONE}</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></p></div>
@@ -290,19 +290,19 @@ def build_contact():
 <div class="ct-f"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
 <div class="ct-f"><label for="cf-co">Company <small>(optional)</small></label><input id="cf-co" name="company" autocomplete="organization"></div>
 <div class="ct-f"><label for="cf-about">What’s this about?</label><select id="cf-about" name="about"><option>A project</option><option>A job opening</option><option>Just saying hi</option></select></div>
-<fieldset class="ct-f w"><legend>What do you need? <small>(pick any)</small></legend><div class="ct-chips">{chips}</div></fieldset>
+<fieldset class="ct-f w"><legend>What do you need? <small>(choose any)</small></legend><div class="ct-chips">{chips}</div></fieldset>
 <div class="ct-f w"><label for="cf-msg">Message</label><textarea id="cf-msg" name="message" rows="5" placeholder="The goal, the timing, what isn’t working today."></textarea></div></div>
 <div class="ct-send"><p>This opens your email app. Nothing is stored on this site. <a href="privacy.html">Privacy</a></p>
 <button class="btn" type="submit" data-busy="Opening your email…" data-done="Draft ready ✳"><span class="lbl">Send it →</span></button></div>
 <p class="ct-ok" role="status">Your email app should open with the message filled in. If it didn’t, write to {EMAIL}.</p></form></section>
-{offices("Kingston × <em>anywhere.</em>")}'''
-    return page('contact.html', 'Contact · Joel Varghese', 'Start a project or talk about a role with Joel Varghese, a marketer and UX designer in Kingston, Ontario.', body)
+{offices("Based in Kingston, working across <em>Ontario.</em>")}'''
+    return page('contact.html', 'Contact · Joel Varghese', 'Work with Joel or talk about a role with Joel Varghese, a marketer and UX designer in Kingston, Ontario.', body)
 
 
 # ---------------------------------------------------------------- legal (privacy, terms, cookies)
 # Written for how this site actually works: mailto forms only, two browser-storage keys, no analytics
 # unless a Cloudflare token is added in js/00-core.js. Have a lawyer review before relying on it.
-LEGAL_DATE = ('2026-12-20', 'December 20, 2026')
+LEGAL_DATE = ('2026-12-22', 'December 22, 2026')
 LEGAL_TABS = (('privacy.html', 'Privacy'), ('terms.html', 'Terms'), ('cookies.html', 'Cookies'))
 MAIL = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 
@@ -334,7 +334,7 @@ WHO = 'the portfolio of Joel Varghese, an independent marketer and UX designer b
 PRIVACY = [
     ('collect', 'What I collect',
      '<p>This site has no accounts, no sign up and no forms that send information to a server. I only receive personal information when you choose to contact me:</p>'
-     + _ul(['<b>By email.</b> The contact form and the Start a project window open your own email app with a draft message. Nothing is sent until you press send there. When you do, I receive your name, email address, message and anything else you include, such as attachments or a signature.',
+     + _ul(['<b>By email.</b> The contact form and the Work with me window open your own email app with a draft message. Nothing is sent until you press send there. When you do, I receive your name, email address, message and anything else you include, such as attachments or a signature.',
             '<b>By phone or text.</b> If you call or text me, I receive your phone number and whatever you share.',
             '<b>Through LinkedIn or another platform.</b> Messages you send me there are also handled by that platform under its own privacy policy.'])
      + '<p>Like every website, the services that deliver this one receive basic technical details with each visit, such as your IP address, browser type and the page you asked for. I don’t use these details to identify you.</p>'),
@@ -368,6 +368,8 @@ PRIVACY = [
     ('changes', 'Children and changes',
      '<p>This site is meant for employers, clients and collaborators. It isn’t directed at children, and I don’t knowingly collect their personal information. If you believe a child has sent me personal information, email me and I’ll delete it.</p>'
      '<p>If I change how this site handles personal information, I’ll update this page and the date at the top.</p>'),
+    ('copying', 'Copying this site',
+     '<p>This policy covers your information. The rules for reusing mine, including this site’s words, design, code, artwork and animation, are in the <a href="terms.html#copying">No copying</a> section of the Terms.</p>'),
 ]
 
 TERMS = [
@@ -390,6 +392,9 @@ TERMS = [
      '<p>Links to other websites are there for convenience. I don’t control those sites, and I’m not responsible for their content, products or privacy practices.</p>'),
     ('law', 'Governing law and changes',
      '<p>These terms are governed by the laws of the Province of Ontario and the federal laws of Canada that apply there, and the courts of Ontario will handle any dispute. I may update these terms from time to time; the date at the top shows when they last changed. How I handle personal information is explained in the <a href="privacy.html">Privacy policy</a>.</p>'),
+    ('copying', 'No copying',
+     '<p>All content, design, code, artwork and animation on this site belong to Joel Varghese unless stated otherwise. You may not copy, reproduce or republish the site, or any part of its design, without written permission.</p>'
+     '<p>That covers the layout, the scroll scenes, the compass mark, Kip the robot and the illustrated harbour views. Sharing a link is always fine, and short quotes with credit are welcome, as set out above. If you’d like to use anything else, email me first.</p>'),
 ]
 
 COOKIES = [

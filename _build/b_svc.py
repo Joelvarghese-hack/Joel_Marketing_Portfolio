@@ -77,14 +77,14 @@ S['ai-automation'] = dict(
     lede='I turn the small, repeating marketing jobs into prompt workflows, reports and alerts, so you spend minutes reviewing instead of hours doing.',
     pill='Automation supports judgement, it doesn’t replace it. Anything that spends money or posts publicly still waits for a person.',
     ui=('Example · morning check', [('Ad spend vs cap', 'ON TRACK'), ('New enquiries', '2 NEW'), ('Posts due today', '1 READY')]),
-    why_h='Hours back, <em>every week.</em>', why_l='Small teams lose hours to checking, copying and reporting. A few small automations give that time back.',
+    why_h='Less copy and paste, <em>more marketing.</em>', why_l='Small teams lose hours to checking, copying and reporting. A few small automations give that time back.',
     why=[('Checks', 'Spend alerts', 'A daily look at ad spend against the cap, before it becomes a surprise.'),
          ('Reports', 'Read-outs that write themselves', 'The same monthly numbers, pulled together and summarised in plain words.'),
          ('Search', 'Ready for AI search', 'Schema, FAQ markup and an llms.txt file, so AI assistants can describe you correctly.')],
     dlv=[('Prompt workflows', 'Reusable prompts for captions, briefs and replies, written for your voice.'), ('Reporting', 'Monthly numbers pulled together and explained.'),
          ('Spend alerts', 'A daily check of ad spend against your cap.'), ('AI search setup', 'Schema, FAQ markup and llms.txt for AI assistants and search.')],
     turns=[('Spot', 'Find the jobs you repeat every week.'), ('Build', 'Small workflows, with a person checking the output.'), ('Hand over', 'Notes and training, so it keeps running without me.')],
-    faq=[('Which AI tools do you use?', 'Mostly Claude and Gemini, plus the reporting built into the ad platforms. I pick the simplest tool that does the job.'),
+    faq=[('What AI do you actually use?', 'Mostly Claude and Gemini, plus the reporting built into the ad platforms. I pick the simplest tool that does the job.'),
          ('Is my data safe?', 'I keep automations inside tools you already use and control, and I don’t paste private customer data into public AI tools.'),
          ('Will AI post for me?', 'Not without you. Drafts can be automatic. Publishing and spending stay a human decision.')],
     mq='PROMPT WORKFLOWS ✳ REPORTING ✳ SPEND ALERTS ✳ SCHEMA ✳ LLMS.TXT ✳ CLAUDE ✳ GEMINI ✳ ',
@@ -106,16 +106,16 @@ def svb(slug):
     ar = ''.join(f'<span>{E(a)}</span>' for a in AREAS)
     return (f'<section class="svb" data-theme="dark" aria-label="Details"><div class="svb-mq" aria-hidden="true"><div class="mq" style="--dur:40s"><span>{s["mq"]*3}</span><span>{s["mq"]*3}</span></div></div>'
             f'<div class="svb-in">{svn(slug)}'
-            f'<div class="svb-sec"><p class="svb-kick">What you get</p><h2 data-split>The <em>deliverables.</em></h2><ul class="dlv" data-rv>{dl}</ul></div>'
-            f'<div class="svb-sec"><p class="svb-kick">How it runs</p><h2 data-split>Three turns of <em>the loop.</em></h2><ol class="turns" data-rv>{tu}</ol></div>'
+            f'<div class="svb-sec"><h2 data-split>What you <em>walk away with.</em></h2><ul class="dlv" data-rv>{dl}</ul></div>'
+            f'<div class="svb-sec"><h2 data-split>How it runs, in <em>three steps.</em></h2><ol class="turns" data-rv>{tu}</ol></div>'
             f'{faq(s["faq"])}'
-            f'<div class="svb-sec"><p class="svb-kick">Where I work</p><div class="areas" data-rv>{ar}</div></div></div></section>')
+            f'<div class="svb-sec"><h2 data-split>Where I <em>work.</em></h2><div class="areas" data-rv>{ar}</div></div></div></section>')
 
 
 def nx(slug):
     i = SLUGS.index(slug)
     n = SKILLS[(i + 1) % len(SKILLS)]
-    return f'<a class="nx" href="service-{n[0]}.html" data-theme="dark"><span class="nx-in"><small>Next skill →</small><b>{E(n[1])} <em>next.</em></b></span></a>'
+    return f'<a class="nx" href="service-{n[0]}.html" data-theme="dark"><span class="nx-in"><small>Next up</small><b>{E(n[1])} <em>→</em></b></span></a>'
 
 
 def hero(slug):
@@ -124,7 +124,7 @@ def hero(slug):
     rows = ''.join(f'<div class="row"><i></i><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in s['ui'][1])
     return f'''<section class="sh" data-theme="light"><div class="sh-in"><div>
 <p class="sh-kick" data-rv>Skill {i+1:02d} · {E(d["name"])}</p><h1 class="sh-h1" data-split>{s["h1"]}</h1><p class="lede" data-rv>{E(s["lede"])}</p>
-<div class="sh-ctas" data-rv><a class="btn" href="#start" data-mag><span class="lbl">Start a project →</span></a><a class="btn btn-ghost" href="portfolio.html"><span class="lbl">See the work</span></a></div>
+<div class="sh-ctas" data-rv><a class="btn" href="#start" data-mag><span class="lbl">Work with me →</span></a><a class="btn btn-ghost" href="portfolio.html"><span class="lbl">See my portfolio</span></a></div>
 <p class="sh-pill" data-rv><b>Honest note</b>{E(s["pill"])}</p></div>
 <div class="sh-fig" data-rv="scale"><div class="sh-art">{img(d["img"], d["alt"], 800, 1000, lazy=False)}<span class="sh-cap">Illustration</span></div>
 <div class="sh-ui" aria-hidden="true"><small>{E(s["ui"][0])}</small>{rows}</div></div></div></section>'''
@@ -145,7 +145,7 @@ def shop_scene():
     ring, ring_p, DOOR_P = [48.6, 60], scp.pop('ring'), scp.pop('door')
     PQ = '(max-width: 600px) and (max-aspect-ratio: 4/5)'
     sty = ';'.join(f'--s{k[0]}:{v}%' for k, v in scr.items()) + ';' + ';'.join(f'--s{k[0]}-p:{v}%' for k, v in scp.items())
-    alts = ''.join(f'<li data-sc-alt><i></i>{t}</li>' for t in ['The whole city', 'Your neighbourhood', 'Your front door', 'On their screen'])
+    alts = ''.join(f'<li data-sc-alt><i></i>{t}</li>' for t in ['Kingston', 'Your street', 'Your storefront', 'Their phone'])
     lev = ''.join(f'<span><b>{k+1}</b>{t}</span>' for k, t in enumerate(['Google Business Profile', 'Local landing page', 'Search ads']))
     return f'''<section class="sc" data-theme="light" data-screen='{json.dumps(scr)}' data-screen-p='{json.dumps(scp)}' data-pq="{PQ}" data-query="coffee shop near me" data-door="5.9" data-door-p="{DOOR_P}" data-pin=".5" aria-label="Ads and local search">
 <div class="sc-fly" data-sc="fly"><div class="sc-stage">
@@ -159,15 +159,15 @@ def shop_scene():
 <div class="sc-hit" data-sc="hit"><b>1</b><div><strong>Your café</strong><small>Open now · 2 min away</small></div></div>
 <div class="sc-levers">{lev}</div></div></div></div></div>
 <div class="sc-shade" data-sc="shade"></div>
-<div class="sc-copy" data-sc="copy"><div class="wrap"><p class="kick">Skill 02 · Ads &amp; local search</p><h1>Be the one they <em>find.</em></h1>
+<div class="sc-copy" data-sc="copy"><div class="wrap"><h1>Be the one they <em>find.</em></h1>
 <p class="lead">When someone nearby searches for what you do, your name should be one of the first they tap. I set up the profile, the page and the ads that make that happen.</p>
-<div class="ctas"><a class="btn" href="#start" data-mag><span class="lbl">Start a project →</span></a><a class="btn btn-ghost" href="#why"><span class="lbl">How it works</span></a></div>
+<div class="ctas"><a class="btn" href="#start" data-mag><span class="lbl">Work with me →</span></a><a class="btn btn-ghost" href="#why"><span class="lbl">How it works</span></a></div>
 <p class="sc-pill"><b>Honest note</b>I don’t promise rankings. I set things up properly, check them daily and report what moved.</p></div></div>
 <div class="sc-alt" data-sc="alt" aria-hidden="true"><small>Where they’re searching</small><ol>{alts}</ol></div>
-<p class="sc-cap" data-sc="cap">Illustration, not a client result</p>
+<p class="sc-cap" data-sc="cap">Example only, not client data</p>
 <p class="sc-hint" data-sc="hint" aria-hidden="true">Scroll to zoom in<span>↓</span></p>
 </div></div></section>
-<section class="sc-why" id="why" data-theme="light"><div class="wrap">{eb("Why it matters")}<h2 data-split>Search is a <em>map</em> now.</h2>
+<section class="sc-why" id="why" data-theme="light"><div class="wrap">{eb("Why it matters")}<h2 data-split>Your next customer is a few blocks <em>away.</em></h2>
 <p class="lead" data-rv>People don’t just search for a business. They search for one near them, open right now. Three things decide whether that’s you.</p>
 <ol data-rv>{"".join(f'<li><figure>{sk(f"media/seo/{f}.webp", "", 1920, 1080)}</figure><div class="tx"><small>{k+1:02d} · {a}</small><b>{b}</b><p>{c}</p></div></li>' for k, (f, a, b, c) in enumerate([
         ("aerial", "The profile", "Google Business Profile", "Hours, photos, services and reviews, kept current so the map shows you at your best."),
@@ -217,7 +217,7 @@ def build_hub():
     tc = ''.join(f'<article class="pr-card{t["cls"]}" data-rv style="transition-delay:{k*110}ms"><div class="pr-top"><span class="pr-badge" aria-hidden="true">{"".join(f"<span>{ch}</span>" for ch in t["badge"])}</span>'
                  f'<span class="tagpill{" " + t["tag"][1] if t["tag"][1] else ""}">{E(t["tag"][0])}</span></div><h3>{t["h"]}</h3><p>{E(t["p"])}</p>'
                  f'<ul class="pr-list">{"".join(f"<li>{E(x)}</li>" for x in t["li"])}</ul><a class="arrow-link" href="{t["link"][1]}">{E(t["link"][0])}</a></article>' for k, t in enumerate(tools))
-    body = f'''<section class="sv-hero" data-theme="light" aria-labelledby="sv-h">{eb("Services")}<div class="sv-row"><div><h1 class="h-xl" id="sv-h" data-split>Five skills, <em>one loop.</em></h1>
+    body = f'''<section class="sv-hero" data-theme="light" aria-labelledby="sv-h">{eb("Services")}<div class="sv-row"><div><h1 class="h-xl" id="sv-h" data-split>Five ways I can <em>help.</em></h1>
 <p class="lede" data-rv>Each skill feeds the next: research shapes the pages, the pages carry the ads, and the ads and posts show what to fix next. Bring me in for one, or for the whole loop.</p></div>
 <p class="sv-pick" data-rv><b aria-hidden="true">↓</b>Pick a sailing, or scroll</p></div>
 <div class="sb sb-big" data-rv><div class="sb-top"><p class="sb-name"><i aria-hidden="true">{mark(' width="15" height="15"')}</i>Sailings</p><p class="sb-time"><span>Kingston<br>local time</span><b data-kclock="tiles">--:--</b></p></div>
@@ -225,7 +225,7 @@ def build_hub():
 <p class="sb-foot"><span>All sailings run on <b>one loop</b></span><span>Departing Kingston, Ontario · or scroll, every skill is below ↓</span></p></div></section>
 <section class="hs" data-theme="light" aria-label="The five skills, one by one"><div class="hs-stage"><p class="hs-hint" aria-hidden="true">Keep scrolling →</p><div class="hs-track">{"".join(cards)}</div>
 <div class="hs-prog" aria-hidden="true"><i></i></div></div></section>
-<section class="pr dark" data-theme="dark" aria-labelledby="pr-h"><div class="pr-in"><div class="pr-head"><div>{eb("In the toolbox")}<h2 class="h-l" id="pr-h" data-split>Two tools I <em>ship</em> with.</h2></div>
+<section class="pr dark" data-theme="dark" aria-labelledby="pr-h"><div class="pr-in"><div class="pr-head"><div>{eb("In the toolbox")}<h2 class="h-l" id="pr-h" data-split>Two tools in every <em>project.</em></h2></div>
 <p class="lede" data-rv>Small, practical systems I built for my own client work. They come along on every project.</p></div><div class="pr-grid">{tc}</div></div></section>'''
     return page('services.html', 'Services · Joel Varghese', 'UX and web, ads and local search, social content, brand partnerships and AI automation, from Kingston, Ontario.', body)
 

@@ -1,4 +1,4 @@
-"""Home page: harbour window hero -> five-skill deck -> recent work -> ferry ride -> FAQ -> notes."""
+"""Home page: ferry-window hero with a departures board -> five-skill deck -> recent work -> ferry ride -> FAQ -> notes."""
 import json
 from b_core import E, mark, eb, img, sk, faq, ARROW, page
 
@@ -66,7 +66,7 @@ STOPS = [
          desc='Journey maps and wireframes for the path people actually take, with the real copy roughed in.',
          get='Wireframes and a content plan you can react to.'),
     dict(title='Build', note='Weeks 3 and 4', art='build', pier='stop-3', w=1822,
-         desc='Pages, posters, reels and ad sets get made and tracked, so every piece has a job and a number.',
+         desc='Pages, posters, reels and ad sets get made and tracked, and each piece is tracked from the first day.',
          get='Live pages and campaigns, tracked from day one.'),
     dict(title='Launch', note='Week 5', art='launch', pier='stop-4', w=1489,
          desc='A fixed budget with a daily spend check. Nothing is spent without your OK.',
@@ -76,7 +76,7 @@ STOPS = [
          get='A monthly read-out and clear next steps.'),
 ]
 
-FERRY = '<svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h34l-5 6H8z" fill="#e85526" stroke="#e85526"/><rect x="11" y="7" width="18" height="8" rx="1.5" fill="#f6f3ec"/><path d="M24 7V2"/></svg>'
+FERRY = '<svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h34l-5 6H8z" fill="#ea5f27" stroke="#ea5f27"/><rect x="11" y="7" width="18" height="8" rx="1.5" fill="#f4f0e7"/><path d="M24 7V2"/></svg>'
 
 HOME_FAQ = [
     ('Are you freelance, or looking for a full-time role?', 'Both are open. I take on project work for small businesses, and I’m open to full-time marketing, UX and business development roles in Ontario.'),
@@ -100,41 +100,93 @@ def live():
             '<img src="media/hero/ferry.webp" alt="" width="520" height="221" decoding="async" draggable="false"></div></div></div></div>')
 
 
+def _rivets():
+    """Rivet heads along the board frame (board-local units)."""
+    pts = [(x, 60.5) for x in range(96, 430, 47)] + [(x, 283.5) for x in range(96, 430, 47)]
+    pts += [(57, y) for y in (112, 170, 228)] + [(451, y) for y in (112, 170, 228)]
+    return ''.join(f'<circle cx="{x}" cy="{y}" r="2.3"/>' for x, y in pts)
+
+
+def board():
+    """The ferry-terminal departures board on the pier, drawn as vectors so it stays sharp during the push-in.
+    Board-local units: 480 x 680, placed over the 1920 x 1080 harbour scene at (1000, 230)."""
+    ticks = ''.join(f'<line x1="0" y1="-{40 if k % 3 == 0 else 38.5}" x2="0" y2="-34" transform="rotate({k * 30})" '
+                    f'stroke-width="{3.2 if k % 3 == 0 else 1.6}"/>' for k in range(12))
+    return f'''<svg class="hx-board" data-hx="board" viewBox="0 0 480 680" aria-hidden="true" focusable="false">
+<defs><linearGradient id="hxb-leg" x1="0" x2="1"><stop offset="0" stop-color="#47604f"/><stop offset=".4" stop-color="#2f4438"/><stop offset="1" stop-color="#1c2a22"/></linearGradient>
+<linearGradient id="hxb-fr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a6f62"/><stop offset=".55" stop-color="#455a4e"/><stop offset="1" stop-color="#33463c"/></linearGradient>
+<radialGradient id="hxb-dial" cx=".42" cy=".36" r=".75"><stop offset="0" stop-color="#fdfbf6"/><stop offset="1" stop-color="#e7e0d1"/></radialGradient>
+<radialGradient id="hxb-sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="130" cy="652" rx="34" ry="7" fill="url(#hxb-sh)"/><ellipse cx="383" cy="672" rx="34" ry="7" fill="url(#hxb-sh)"/>
+<rect x="121" y="288" width="18" height="361" fill="url(#hxb-leg)"/><rect x="374" y="288" width="18" height="381" fill="url(#hxb-leg)"/>
+<rect x="115" y="642" width="30" height="9" rx="2" fill="#1a251f"/><rect x="368" y="662" width="30" height="9" rx="2" fill="#1a251f"/>
+<rect x="117" y="300" width="26" height="7" rx="1.5" fill="#22322a"/><rect x="370" y="300" width="26" height="7" rx="1.5" fill="#22322a"/>
+<path d="M465 54 474 60V290L465 296Z" fill="#26362e"/>
+<rect x="48" y="51" width="417" height="245" rx="7" fill="url(#hxb-fr)"/>
+<rect x="48.75" y="51.75" width="415.5" height="243.5" rx="6.5" fill="none" stroke="#7d9283" stroke-opacity=".35" stroke-width="1.5"/>
+<rect x="62" y="66" width="379" height="208" rx="3" fill="#1a2420"/>
+<rect x="66" y="70" width="371" height="200" rx="2" fill="#13171a"/>
+<path d="M38 53 44 41H470L476 53Z" fill="#2c3d35"/><path d="M44 41H470L471 43H43Z" fill="#7d9283" fill-opacity=".45"/>
+<g fill="#7f9486" fill-opacity=".8">{_rivets()}</g>
+<g class="hx-clk" transform="translate(54 58)">
+<circle r="51" fill="#3a4f45"/><circle r="51" fill="none" stroke="#7d9283" stroke-opacity=".4" stroke-width="1.5"/><circle r="46.5" fill="#1d2924"/><circle r="43" fill="url(#hxb-dial)"/>
+<g stroke="#13171a">{ticks}</g>
+<line class="hx-hh" x1="0" y1="5" x2="0" y2="-21" stroke="#13171a" stroke-width="4.6" stroke-linecap="round"/>
+<line class="hx-mh" x1="0" y1="6" x2="0" y2="-32" stroke="#13171a" stroke-width="3" stroke-linecap="round"/>
+<line class="hx-sh" x1="0" y1="9" x2="0" y2="-35" stroke="#e1531e" stroke-width="1.3" stroke-linecap="round"/>
+<circle r="3.6" fill="#13171a"/><circle r="1.4" fill="#e1531e"/></g>
+</svg>'''
+
+
+def _tile():
+    half = '<div class="hx-h {c}"><span class="g"><span class="gl"></span></span></div>'
+    return ('<div class="hx-t">' + ''.join(half.format(c=c) for c in ('ht', 'hb', 'lt', 'lb'))
+            + '<i class="hx-hinge"></i><span class="g gw"><span class="gl"></span></span></div>')
+
+
 def hero():
-    cards = ''.join(f'<div class="hx-card" data-hx-card role="button" tabindex="-1" aria-label="{E(w["title"])}"><div class="hx-bar"><i></i><i></i><i></i></div>'
-                    f'<img src="{w["img"]}" alt="" draggable="false" loading="lazy" decoding="async"></div>' for w in WHEEL)
     inds = {}
     for w in WHEEL:
         inds[w['ind']] = inds.get(w['ind'], 0) + 1
-    ib = '<button type="button" aria-pressed="true">All</button>' + ''.join(
-        f'<button type="button" data-ind="{E(k)}" aria-pressed="false">{E(k)}<span>{v}</span></button>' for k, v in inds.items())
+    chips = ('<button type="button" aria-pressed="true">All<span>{n}</span></button>'.format(n=len(WHEEL))
+             + ''.join(f'<button type="button" data-ind="{E(k)}" aria-pressed="false">{E(k)}<span>{v}</span></button>' for k, v in inds.items()))
+    cards = ''.join(
+        f'<div class="hx-cd" data-i="{i}"><div class="hx-fp"><div class="hx-fc hx-back"><div class="hx-bar"><i></i><i></i><i></i><b></b></div></div>'
+        f'<div class="hx-fc hx-front"><div class="hx-bar"><i></i><i></i><i></i><b></b></div>'
+        f'<img data-src="{w["img"]}" alt="" width="1600" height="1000" decoding="async" draggable="false"></div></div></div>'
+        for i, w in enumerate(WHEEL))
     data = json.dumps([dict(title=w['title'], ind=w['ind'], res=w['res'], href=w['href']) for w in WHEEL], ensure_ascii=False)
-    beats = [('01 · Listen', 'Good marketing starts with one honest <em>question.</em>'),
-             ('02 · Make', 'Then I build the page, the post and the ad that <em>answer</em> it.'),
-             ('03 · Measure', 'Every number teaches the next round. Nothing is <em>guesswork.</em>')]
-    bt = ''.join(f'<div class="hx-beat" data-hx="b{i}" aria-hidden="true"><p>{b}</p></div>' for i, (a, b) in enumerate(beats))
+    w0 = WHEEL[0]
     dots = '<i></i>' * len(WHEEL)
-    return f'''<section class="hx" data-theme="light" aria-label="Introduction">
+    morph = ''.join('<polygon/>' for _ in range(8))
+    return f'''<section class="hx" id="top" data-theme="light" aria-label="Introduction">
 <div class="hx-stage" data-hx="stage">
-<div class="hx-ext" data-hx="ext"><img class="hx-poster" src="media/hero/poster.webp" srcset="media/hero/poster-1280.webp 1280w, media/hero/poster.webp 1920w" sizes="100vw" alt="" fetchpriority="high" decoding="async">
-{live()}
-<video class="hx-flyv" data-hx="flyv" muted playsinline preload="none" aria-hidden="true"><source data-src="media/hero/fly.mp4" data-small="media/hero/fly-720.mp4" type="video/mp4"></video></div>
-<img class="hx-win" data-hx="win" src="media/window.webp" srcset="media/window-1200.webp 1200w, media/window.webp 1876w" sizes="100vw" alt="A limestone window looking out over Kingston harbour" decoding="async">
-<div class="hx-shade" data-hx="shade"></div><div class="hx-grain" data-hx="grain"></div><div class="hx-flat" data-hx="flat"></div>
-<div class="hx-fly" data-hx="fly">{bt}
-<div class="hx-head" data-hx="head"><h2>Spin the <em>wheel.</em></h2><div class="hx-inds" data-hx="inds" role="group" aria-label="Filter by industry">{ib}</div></div>
-<div class="hx-center" data-hx="center"><i class="hx-hub" data-hx="hub"></i><span class="hx-wl" data-hx="wl" aria-hidden="true">j</span><span class="hx-wr" data-hx="wr" aria-hidden="true">el</span>{cards}<span class="hx-mini" data-hx="mini" aria-hidden="true">{mark()}</span></div>
-<div class="hx-panel" data-hx="panel"><div class="hx-lbl" data-hx="pnum">01 / {len(WHEEL):02d}</div><h3 data-hx="pname">{E(WHEEL[0]["title"])}</h3><div class="hx-ind" data-hx="pind">{E(WHEEL[0]["ind"])}</div><div class="hx-res" data-hx="pres">{E(WHEEL[0]["res"])}</div>
-<div class="hx-btns"><a class="hx-btn" data-hx="pview" href="{WHEEL[0]["href"]}">View case study →</a><a class="hx-btn o" href="portfolio.html">All work</a></div></div>
-<div class="hx-ctrl" data-hx="ctrl"><button type="button" data-hx="prev" aria-label="Previous project">←</button><div class="hx-dots" data-hx="dots" aria-hidden="true">{dots}</div><button type="button" data-hx="next" aria-label="Next project">→</button></div>
-</div>
+<div class="hx-cv" data-hx="cv">
+<div class="hx-scene" data-hx="scene"><img class="hx-img" src="media/hero/scene.webp" srcset="media/hero/scene-1280.webp 1280w, media/hero/scene.webp 1920w" sizes="(min-aspect-ratio:1/1) 100vw, 180vh" alt="" fetchpriority="high" decoding="async">
+{live()}</div>
+{board()}
+<div class="hx-dark" data-hx="dark"></div>
+<div class="hx-face" data-hx="face" aria-hidden="true"><div class="hx-fh"><span>Now boarding</span><span>Dock 1</span></div>{_tile() * 4}</div>
+<div class="hx-haze" data-hx="haze"></div>
+<img class="hx-win" data-hx="win" src="media/hero/cabin.webp" srcset="media/hero/cabin-1280.webp 1280w, media/hero/cabin.webp 1920w" sizes="(min-aspect-ratio:1/1) 100vw, 180vh" alt="A ferry cabin window looking out at a departures board on a Kingston pier" decoding="async">
 <div class="hx-copy" data-hx="copy"><h1>Marketing you can see <em>working.</em></h1>
 <p class="hx-sub">I’m Joel, a Kingston-based marketer and UX designer. I plan the ads, shape the website and write the posts, then check what actually moved.</p>
-<div class="hx-ctas"><a class="hx-go" href="#start" data-mag>Start a project →</a><a class="hx-ghost" href="portfolio.html">See the work</a></div>
-<p class="hx-trust"><i aria-hidden="true"></i>Based in Kingston, Ontario<span aria-hidden="true">·</span><b>Open to roles &amp; projects</b></p></div>
-<a class="hx-skip" data-hx="skip" href="#skills">Skip intro <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1v8M1.5 5.5 5 9l3.5-3.5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a>
-<div class="hx-cue" data-hx="cue" aria-hidden="true">Scroll<svg width="12" height="16" viewBox="0 0 12 16"><path d="M6 1v13M1.5 9.5 6 14l4.5-4.5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></div>
+<div class="hx-ctas"><a class="hx-go" href="#start" data-mag><span class="lbl">Work with me →</span></a><a class="hx-ghost" href="portfolio.html">See my portfolio</a></div>
+<p class="hx-loc"><i aria-hidden="true"></i><b>Kingston, Ontario</b><span aria-hidden="true">·</span>Open to roles and projects</p></div>
 </div>
+<p class="hx-beat" data-hx="beat" aria-hidden="true"></p>
+<div class="hx-big" data-hx="big" aria-hidden="true">{mark(big=True)}</div>
+<svg class="hx-morph" data-hx="morph" aria-hidden="true" focusable="false">{morph}</svg>
+<div class="hx-cards" data-hx="cards" aria-hidden="true">{cards}</div>
+<div class="hx-ui" data-hx="ui" role="region" aria-labelledby="hx-h2">
+<div class="hx-head"><h2 id="hx-h2">Projects, on <em>rotation.</em></h2><div class="hx-chips" data-hx="chips" role="group" aria-label="Filter projects by industry">{chips}</div></div>
+<div class="hx-panel" data-hx="panel" aria-live="polite"><p class="hx-num" data-hx="num">01 / {len(WHEEL):02d} · {E(w0["ind"])}</p><h3 data-hx="name">{E(w0["title"])}</h3><p class="hx-res" data-hx="res">{E(w0["res"])}</p>
+<div class="hx-btns"><a class="hx-btn" data-hx="view" href="{w0["href"]}">View case study →</a><a class="hx-btn o" href="portfolio.html">Full portfolio</a></div></div>
+<div class="hx-ctl"><button type="button" data-hx="prev" aria-label="Previous project">←</button><div class="hx-dots" data-hx="dots" aria-hidden="true">{dots}</div><button type="button" data-hx="next" aria-label="Next project">→</button></div>
+</div>
+<a class="hx-skip" data-hx="skip" href="#skills">Skip the intro <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1v8M1.5 5.5 5 9l3.5-3.5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a>
+</div>
+<template data-hx="cmp">{mark(big=True)}</template>
 <script type="application/json" data-hx="data">{data}</script>
 </section>'''
 
@@ -169,14 +221,14 @@ def wk_media(w):
     return img(w["img"], w["alt"], 1600, 1000)
 
 
-def work_cards(items, title='Shipped, live, <em>working.</em>', lead='A live client, a client website, a City research project and agency work from Mumbai. The rest are filed in the archive.', eyebrow='Recent work', all_link=True):
+def work_cards(items, title='Four projects, told <em>straight.</em>', lead='A live client, a client website, a City research project and agency work from Mumbai. The rest are filed in the archive.', eyebrow='From the portfolio', all_link=True):
     lis = []
     for i, w in enumerate(items):
         lis.append(f'<li class="wk-c wk-c{i%4}"><a class="wk-card" href="{w["href"]}"><span class="wk-frame"><span class="wk-bar" aria-hidden="true"><i></i><i></i><i></i><span class="wk-url">{E(w["url"])}</span></span>'
                    f'<span class="wk-shot"><span class="wk-ph" aria-hidden="true"><span class="wk-ph-t">{E(w["title"])}</span></span><span class="wk-shot-in">{wk_media(w)}</span></span></span>'
                    f'<span class="wk-body"><span class="wk-tag">{E(w["tag"])}</span><span class="wk-title">{E(w["title"])}</span><span class="wk-desc">{E(w["desc"])}</span>'
                    f'<span class="wk-go">Read the case study{ARROW}</span></span></a></li>')
-    link = '<a class="pill-link" href="portfolio.html" data-rv><span>See all work</span><span class="ar">→</span></a>' if all_link else ''
+    link = '<a class="pill-link" href="portfolio.html" data-rv><span>See the full portfolio</span><span class="ar">→</span></a>' if all_link else ''
     return (f'<section class="wk" data-theme="light" aria-labelledby="wk-h"><div class="wrap"><header class="sh-head"><div class="sh-head-l">{eb(eyebrow)}'
             f'<h2 class="sh-h2" id="wk-h" data-split>{title}</h2><p class="sh-lead" data-rv>{lead}</p></div>{link}</header>'
             f'<ul class="wk-grid">{"".join(lis)}</ul></div></section>')
@@ -218,7 +270,7 @@ def ride():
 <article class="rd-card" data-rd="card" aria-live="polite"><div class="rd-frame"><div class="rd-paper"><span class="rd-bul" data-rd="bul">01</span><h3 data-rd="title">{s0["title"]}</h3><span class="rd-note" data-rd="note">{s0["note"]}</span>
 <p class="rd-desc" data-rd="desc">{E(s0["desc"])}</p><p class="rd-get" data-rd="get"><b>You get</b><span>{E(s0["get"])}</span></p><div class="rd-art" data-rd="art">{art(s0["art"])}</div></div></div><i class="rd-base" aria-hidden="true"></i></article>
 <div class="rd-map" data-rd="map" aria-hidden="true"><div class="rd-track"><i class="rd-fill" data-rd="fill"></i>{rows}<b class="rd-mk" data-rd="mk">{FERRY}</b></div></div>
-<div class="rd-hint" data-rd="hint" aria-hidden="true">Scroll to sail <span>↓</span></div></div>
+<div class="rd-hint" data-rd="hint" aria-hidden="true">All aboard <span>↓</span></div></div>
 <ol class="rd-list">{lst}</ol>
 <script type="application/json" data-rd="data">{data}</script></section>'''
 

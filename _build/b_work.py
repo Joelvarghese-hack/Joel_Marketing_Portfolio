@@ -86,8 +86,8 @@ def dg_sandy():
     b = []
     for i, (x, big, lab) in enumerate(items):
         r = 104
-        b.append(g(i, f'<circle cx="{x}" cy="150" r="{r}" fill="none" stroke="#f3ede11f" stroke-width="10"/>'
-                      f'<circle cx="{x}" cy="150" r="{r}" fill="none" stroke="#e85526" stroke-width="10" stroke-dasharray="2 14" stroke-linecap="round"/>'
+        b.append(g(i, f'<circle cx="{x}" cy="150" r="{r}" fill="none" stroke="#f1ece11f" stroke-width="10"/>'
+                      f'<circle cx="{x}" cy="150" r="{r}" fill="none" stroke="#ea5f27" stroke-width="10" stroke-dasharray="2 14" stroke-linecap="round"/>'
                       f'<text class="big" x="{x}" y="160" text-anchor="middle">{big}</text><text x="{x}" y="190" text-anchor="middle">{lab}</text>'
                       f'<text class="k" x="{x}" y="{150 - r - 20}" text-anchor="middle">TARGET</text>'))
     s = ''
@@ -520,16 +520,16 @@ def build_work():
         dd.append(f'<li data-rv style="transition-delay:{(i % 3) * 90}ms"><a class="dd-card" href="case-{slug}.html">{sk(c["thumb"], "", 1600, 1000)}<span class="dd-b"><span class="dd-tag">{E(c["kind"])}</span>'
                   f'<span class="dd-name">{E(c["name"])}</span><p>{strip_em(c["h1"])}</p><span class="dd-go">Read the case study →</span></span></a></li>')
     body = f'''<section class="pf" data-theme="dark" aria-labelledby="pf-h"><div class="pf-hero">
-<div class="pf-row"><h1 class="pf-h1" id="pf-h" data-split>{len(FILES)} files. <em>Take your pick.</em></h1>
+<div class="pf-row"><h1 class="pf-h1" id="pf-h" data-split>The full <em>archive.</em></h1>
 <div class="pf-r" data-rv><p>Live client work, a client website, college projects, agency work from Mumbai and community design, filed by the kind of organisation they were for.</p></div></div>
 <p class="pf-note" data-rv>College projects are marked <span class="tagpill">College project</span> and cover graphics say so in their captions. Nothing here is passed off as paid client work.</p></div></section>
-<section class="wa" data-theme="dark" aria-label="All work"><div class="wa-folder">
+<section class="wa" data-theme="dark" aria-label="Full portfolio"><div class="wa-folder">
 <div class="wa-chips" role="group" aria-label="Filter by kind of organisation">{"".join(chips)}</div>
 <div class="wa-sheet" data-theme="light"><div class="wa-tools"><div class="wa-tools-l"><span><b data-wa-count>{len(FILES)}</b> files</span><span>Updated Dec 2026</span></div>
 <div class="wa-tools-r"><div class="wa-search"><button type="button" aria-expanded="false" aria-label="Search the files">{SEARCH}</button><input type="search" placeholder="Search files" aria-label="Search files" autocomplete="off"></div>
 <button class="wa-toggle" type="button" role="switch" aria-checked="false" aria-label="Show as a list"><i aria-hidden="true"></i><span>Grid</span><span>List</span></button></div></div>
-<ul class="wa-grid">{"".join(cards)}</ul><p class="wa-empty" hidden>Nothing matches that yet. Try another word or tab.</p></div></div></section>
-<section class="dd" data-theme="dark" aria-labelledby="dd-h"><div class="dd-in"><h2 class="h-l dd-h2" id="dd-h" data-split>Read how it <em>actually</em> went.</h2>
+<ul class="wa-grid">{"".join(cards)}</ul><p class="wa-empty" hidden>No projects match that. Clear the search to see all twelve.</p></div></div></section>
+<section class="dd" data-theme="dark" aria-labelledby="dd-h"><div class="dd-in"><h2 class="h-l dd-h2" id="dd-h" data-split>Inside each <em>project.</em></h2>
 <ul class="dd-grid">{"".join(dd)}</ul></div></section>'''
     return page('portfolio.html', 'Portfolio · Joel Varghese', 'Live client work, a client website, college projects and agency work: ads, websites, UX research, sponsorship decks and campaigns.', body)
 
@@ -569,7 +569,7 @@ def case_page(slug):
     hcards = ''.join(f'<article class="cs-card"><i>{k+1:02d}</i><h3>{E(t)}</h3><p>{E(d)}</p></article>' for k, (t, d) in enumerate(c['hcards']))
     tl, th, ext = c['tbtn']
     tb = f'<a class="btn btn-ghost" href="{th}"{" target=\"_blank\" rel=\"noopener\"" if ext else ""}><span class="lbl">{E(tl)}</span></a>'
-    body = f'''<header class="cs-head" data-theme="light"><div class="cs-top"><a class="cs-back" href="portfolio.html">← All work</a></div>
+    body = f'''<header class="cs-head" data-theme="light"><div class="cs-top"><a class="cs-back" href="portfolio.html">← Portfolio</a></div>
 <p class="cs-client" data-rv>{E(c["client"])}</p><h1 class="cs-h1" data-split>{c["h1"]}</h1><dl class="cs-meta" data-rv>{meta}</dl></header>
 <section class="cs-shot" data-theme="light" aria-label="Project view"><div class="cs-win"><div class="cs-win-bar" aria-hidden="true"><i></i><i></i><i></i><span>{E(c["url"])}</span></div>{hero}</div>
 <p class="cs-cap"><span>{E(c["cap"])}</span><span class="cs-links">{links}</span></p></section>
@@ -581,7 +581,7 @@ def case_page(slug):
 <section class="cs-ch cs-light" data-theme="light"><div class="cs-ch-in"><div class="duo"><h2 class="h-m" data-split>{c["hard_h"]}</h2><div class="body" data-rv><p>{c["hard"]}</p></div></div>
 <div class="cs-cards four" data-rv>{hcards}</div></div></section>
 <section class="cs-ch cs-paper cs-take" data-theme="light"><div class="cs-ch-in"><div class="duo"><h2 class="h-m" data-split>{c["take_h"]}</h2><div class="body" data-rv>{ps(c["take"])}{tb}</div></div></div></section>
-<a class="cs-next" href="case-{nslug}.html" data-theme="dark"><span class="cs-next-in"><span><small>More work →</small><b>{E(nname)} <em>next.</em></b></span><span class="go">{ARROW_UR}</span></span></a>'''
+<a class="cs-next" href="case-{nslug}.html" data-theme="dark"><span class="cs-next-in"><span><small>Next project</small><b>{E(nname)} <em>→</em></b></span><span class="go">{ARROW_UR}</span></span></a>'''
     return page(f'case-{slug}.html', f'{c["name"]} · Case study · Joel Varghese', strip_em(c['h1']), body)
 
 

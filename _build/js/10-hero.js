@@ -1,193 +1,240 @@
-/* Home hero: limestone window -> fly over the harbour -> billboard logo -> project wheel */
+/* Home opening, one sticky stage driven by scroll (time below is in scroll units, not seconds):
+   0 to push1   the view pushes through the cabin window into the departures board on the pier
+   push1 to dw1 the board goes dark and its four tiles close up into the wordmark
+   wind, rel    the compass winds one full turn, then lets go of its four points
+   mor          each point unfolds into a small browser card
+   flip         the cards turn over and show projects
+   wh           the cards join the wheel: Projects, on rotation. */
 (window.__scenes=window.__scenes||[]).push(function(JV){
-'use strict';
-const root=document.querySelector('.hx');if(!root)return;
-const {clamp,lerp:P,ramp:V,io:C,Smooth,Scrub,whenMedia,loadVideo,scrollToY,glider}=JV;
-const RM=JV.reduce, D=document;
-const q=k=>root.querySelector(`[data-hx="${k}"]`);
-const stage=q('stage'),ext=q('ext'),live=q('live'),flyv=q('flyv'),win=q('win'),shade=q('shade'),grain=q('grain'),flat=q('flat'),fly=q('fly'),
-  copy=q('copy'),cue=q('cue'),skip=q('skip'),center=q('center'),hub=q('hub'),mini=q('mini'),wl=q('wl'),wr=q('wr'),head=q('head'),
-  panel=q('panel'),ctrl=q('ctrl'),dots=q('dots'),inds=q('inds'),pnum=q('pnum'),pname=q('pname'),pind=q('pind'),pres=q('pres'),pview=q('pview');
-const beats=[0,1,2].map(i=>q('b'+i));
-const cards=Array.from(root.querySelectorAll('[data-hx-card]'));
-const dotEls=Array.from(dots.children);
-const data=JSON.parse(q('data').textContent);
-const N=cards.length, STEP=360/N;           // 6 petals -> 6 cards, 60deg apart
-const ROT=120, SPIN=120;                    // rotor turn while still a logo, spin while it becomes the wheel
-// window art: 1876x1055, glass opening centred at (938.5,474.5), 1239x789
-const WIN_W=1876,WIN_H=1055,HOLE_X=938.5,HOLE_Y=474.5,HOLE_W=1239,HOLE_H=789;
-// billboard logo inside the fly video's last frame (fractions of the frame)
-const LX=.50344,LY=.44556,LW=.181875;
-// billboard panel edges in the fly video every 0.25 s (fractions of the frame width), so narrow screens can keep it in view
-const BB=[[.756,.907],[.755,.907],[.752,.905],[.745,.901],[.736,.897],[.725,.89],[.71,.883],[.693,.873],[.672,.861],[.648,.848],[.62,.832],[.588,.815],[.553,.796],[.515,.775],[.476,.754],[.438,.734],[.403,.715],[.374,.699],[.352,.687],[.339,.679],[.333,.676],[.333,.676],[.333,.676],[.333,.676],[.333,.676]];
-const WARP=[0,.859,1.235,1.521,1.778,1.993,2.197,2.383,2.551,2.711,2.86,3.013,3.168,3.318,3.47,3.628,3.79,3.961,4.167,4.444,5.958];
-const TY='-50.4%';
-if(RM)root.classList.add('reduce');
+  const {clamp,lerp,ramp,io,oc,$,$$,reduce}=JV,W=window,D=document;
+  const sec=$('.hx');if(!sec)return;
+  const q=n=>$(`[data-hx="${n}"]`,sec);
+  const stage=q('stage'),scene=q('scene'),board=q('board'),dark=q('dark'),face=q('face'),haze=q('haze'),win=q('win'),copy=q('copy'),
+    beat=q('beat'),big=q('big'),morph=q('morph'),cardsEl=q('cards'),ui=q('ui'),panel=q('panel'),chipsEl=q('chips'),skip=q('skip');
+  const live=$('.hx-live',sec),fh=$('.hx-fh',face),tiles=$$('.hx-t',face),cards=$$('.hx-cd',cardsEl),polys=$$('polygon',morph);
+  const elNum=q('num'),elName=q('name'),elRes=q('res'),elView=q('view'),dots=$$('i',q('dots'));
+  const DATA=JSON.parse(q('data').textContent),N=DATA.length,CMP=q('cmp').innerHTML;
+  const T={push1:2.8,dw1:3.7,wind0:3.9,wind1:4.7,rel0:4.75,rel1:5.45,mor0:5.45,mor1:6.3,flip0:6.35,wh0:7.7,wh1:8.9,end:10.4};
+  const FORMED=T.wh1+.2;
+  if(reduce)sec.classList.add('rm');
 
-/* cached style writes */
-function set(el,k,v){if(!el)return;const c=el.__s||(el.__s={});if(c[k]===v)return;c[k]=v;if(k[0]==='-')el.style.setProperty(k,v);else el.style[k]=v}
+  /* write a style only when it changes */
+  const put=(el,k,v)=>{const c=el.__s||(el.__s={});if(c[k]!==v){c[k]=v;if(k.charCodeAt(0)===45)el.style.setProperty(k,v);else el.style[k]=v}};
+  const f2=x=>x.toFixed(2),f4=x=>x.toFixed(4);
 
-/* ---------- measure ---------- */
-let W=0,H=0,e8,e9,e6,tl,tt,ta,ti,tr,e7,te,eY,eZ,eU,eX,eQ,eK,eJ,e0,e1,e4,e2,e5,mu;let PW=0;const tn=new Float32Array(129);
-function to(u){const m=P(1,tr,Math.pow(u,2.1)),x0=P(ti[0],W/2,C(u)),x1=P(ti[1],H/2,C(u));
-  return Math.max(P(Math.max(1.12*tt/e7,1.12*ta/te),1,C(u)),Math.min(Math.max(tt*m*1.02/e7,ta*m*1.02/te),Math.max(2*Math.max(x0,W-x0)/e7,2*Math.max(x1,H-x1)/te)))}
-const mctx=D.createElement('canvas').getContext('2d');
-function measure(){
-  W=stage.clientWidth||innerWidth;H=stage.clientHeight||innerHeight;const portrait=W/H<.8;PW=Math.min(1,Math.max(0,(1.05-W/H)/.25));
-  e8=Math.max(W,WIN_W*H/WIN_H);e9=WIN_H*e8/WIN_W;e6=e8/WIN_W;win.style.width=e8+'px';win.style.height=e9+'px';
-  const ts=[(W-e8)/2,(H-e9)/2];tl=[HOLE_X*e6,HOLE_Y*e6];tt=HOLE_W*e6;ta=HOLE_H*e6;ti=[ts[0]+tl[0],ts[1]+tl[1]];
-  if(portrait)stage.style.setProperty('--cyc',Math.min(64,Math.max(40,ti[1]/H*100))+'%');
-  else{const e=copy.offsetHeight/2,t=Math.min(H-e-24,Math.max(e+88,ti[1]-.12*ta));stage.style.setProperty('--cyc',(t/H*100).toFixed(2)+'%')}
-  tr=1.5*Math.max(W/tt,H/ta);e7=Math.max(W,16*H/9);te=9*e7/16;ext.style.width=e7+'px';ext.style.height=te+'px';
-  for(let i=0,t=0;i<=128;i++){t=Math.max(t,to(i/128));tn[i]=t}
-  shade.style.setProperty('--bw',copy.offsetWidth+'px');shade.style.setProperty('--bh',copy.offsetHeight+'px');
-  eY=Math.min(.095*W,.2*H);eU=Math.min(.36*W,500);eX=Math.min(.15*H,140);eQ=Math.min(230,.28*W);eJ=.54;
-  if(W<700){eY=Math.min(eY,.1*W);eU=.34*W;eX=.09*H;eQ=.3*W;eJ=.46}
-  eZ=1.05*eY/88;eK=.66*eQ;mu=.86*eY/100;
-  stage.style.setProperty('--cy',100*eJ+'%');center.style.setProperty('--wsz',eY+'px');
-  e0=wl.offsetWidth;e1=wr.offsetWidth;
-  const sT=center.style.transform,lT=wl.style.transform,rT=wr.style.transform;
-  center.style.transform='none';wl.style.transform=wr.style.transform=`translate(0px,${TY})`;
-  const sr=stage.getBoundingClientRect(),n=wl.getBoundingClientRect(),o=wr.getBoundingClientRect();
-  center.style.transform=sT;wl.style.transform=lT;wr.style.transform=rT;
-  // ink extents of "j" and "el", so the page wordmark lands exactly on the billboard logo
-  const ff=getComputedStyle(wl).fontFamily;mctx.font=`800 ${eY}px ${ff}`;const mj=mctx.measureText('j'),me=mctx.measureText('el');
-  const fa=mj.fontBoundingBoxAscent||.88*eY,fd=mj.fontBoundingBoxDescent||.21*eY,base=n.top+(n.height-(fa+fd))/2+fa;
-  const d=(e0-e1)/2,c=n.left-(mj.actualBoundingBoxLeft||0),u=o.left+(me.actualBoundingBoxRight||o.width),m=base-(mj.actualBoundingBoxAscent||.73*eY),p=base+(mj.actualBoundingBoxDescent||.2*eY);
-  e4=Math.max(1,u-c);e2=(c+u)/2-sr.left-W/2+d;e5=(m+p)/2-sr.top-eJ*H;
-}
+  /* ---- geometry ---- */
+  const FACE={l:.555208,t:.277778,w:.193229,h:.185185};
+  const mqTall=W.matchMedia('(max-aspect-ratio: 1/1)');
+  let Wd=0,Ht=0,fcx=0,fcy=0,fW=1,fH=1,S=5,tall=false,TX=[0,0,0,0],cbox=null,FR={l:0,t:0,r:0,b:0},CK={x:0,y:0,rd:0,rr:0},LPS=[];
+  let CWb=300,CHb=188,slot=[],wc=300,ws=200,cw=230,R=900,stepPx=260,stepDeg=17;
+  function measure(){
+    Wd=stage.clientWidth;Ht=stage.clientHeight;tall=mqTall.matches;
+    const ar=16/9,bw=Math.max(Wd,Ht*ar),bh=Math.max(Ht,Wd/ar),bx=(Wd-bw)/2,by=(Ht-bh)/2;
+    const fw=FACE.w*bw,fhh=FACE.h*bh;fW=fw;fH=fhh;fcx=bx+FACE.l*bw+fw/2;fcy=by+FACE.t*bh+fhh/2;
+    /* the board's frame and hood around the face centre, so the nav can turn light-on-dark once the frame sits behind the logo */
+    const ox=.651823,oy=.37037;FR={l:(1048/1920-ox)*bw,t:(266/1080-oy)*bh,r:(1465/1920-ox)*bw,b:(526/1080-oy)*bh};
+    CK={x:(1054/1920-ox)*bw,y:(288/1080-oy)*bh,rd:43/1920*bw,rr:51/1920*bw};
+    const lg=$('.nav .brand');if(lg){const r=lg.getBoundingClientRect(),y=r.top+r.height/2;LPS=[[r.left+6,y],[r.left+r.width/2,y],[r.right-6,y]]}
+    S=Math.min(Math.max(Wd/fw,Ht/fhh)*1.02,(.72*Ht)/(.66*fhh));
+    /* where each tile has to slide so the four glyphs sit like the wordmark (the compass tile grows 1.22x) */
+    const th=tiles[0].offsetHeight,F=th*.7;
+    let ms=$('.hx-ms',face);
+    if(!ms){ms=D.createElement('span');ms.className='wm hx-ms';ms.innerHTML='<span>j</span><span class="wm-o">'+CMP+'</span><span>e</span><span>l</span>';face.appendChild(ms)}
+    ms.style.fontSize=F+'px';
+    const k=Array.from(ms.children),mw=ms.offsetWidth,fl=face.clientWidth,ow=k[1].offsetWidth+.075*F,spread=.11*ow;
+    TX=k.map((c,i)=>{const tgt=fl/2-mw/2+c.offsetLeft+c.offsetWidth/2+(i===0?-spread:i===1?0:spread);
+      const cur=tiles[i].offsetLeft+tiles[i].offsetWidth/2+(i===1?.0075*F:0);return tgt-cur});
+    /* cards */
+    if(!tall){wc=Math.min(.25*Wd,.42*Ht/.625);ws=wc*.68;cw=wc*.76;R=Ht*1.05;stepDeg=17;
+      slot=[[.5,.25],[.765,.52],[.5,.79],[.235,.52]];stepPx=R*Math.sin(stepDeg*Math.PI/180)}
+    else{wc=Math.min(.74*Wd,.36*Ht/.625);ws=wc*.86;cw=Math.min(.4*Wd,.2*Ht/.625);R=0;
+      slot=[[.29,.33],[.71,.33],[.71,.55],[.29,.55]];stepPx=Wd*.8}
+    CWb=wc;CHb=wc*.625;
+    put(cardsEl,'--cw',f2(CWb)+'px');put(cardsEl,'--ch',f2(CHb)+'px');put(cardsEl,'--cr',f2(Math.max(8,CWb*.035))+'px');
+    morph.setAttribute('viewBox',`0 0 ${Wd} ${Ht}`);
+    cbox=null}
 
-/* ---------- state ---------- */
-let filt=null,th=0,tu=0,tm=0,tp=-1,tx=0,tb=0,last=-1,dirty=true,prog=0,inView=false,raf=0,flyT=0,flyDur=0,mediaOn=false;
-let extR={x:0,y:0,w:0,h:0},winR={x:0,y:0,w:0,h:0},tiltV=0,tilt=0,dragVX=0;
-const smooth=new Smooth(10);
-const snap=e=>STEP+STEP*Math.round((e-STEP)/STEP);
-const CUT=.3257; // share of the (now taller) section spent on the fly; the rest is the logo -> wheel
-const remap=p=>p<CUT?p/CUT*.385:.385+(p-CUT)/(1-CUT)*.615;
-function rawProg(){const r=root.getBoundingClientRect(),a=root.offsetHeight-H;const p=a>0?clamp(-r.top/a,0,1):0;return RM?(p<.5?0:1):p}
-function mid(){const r=root.getBoundingClientRect();return r.top<.5*H&&r.bottom>.5*H}
-function setPanel(i){const a=data[i];if(!a)return;
-  pnum.textContent=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');pname.textContent=a.title;pind.textContent=a.ind;
-  pres.textContent=a.res||'';pres.hidden=!a.res;pview.hidden=!a.href;if(a.href){pview.href=a.href;pview.setAttribute('aria-label','Open the case study: '+a.title)}
-  dotEls.forEach((t,k)=>t.classList.toggle('on',k===i))}
-function step(dir){tu=snap(tu-STEP*dir);tm=performance.now();dirty=true}
-const flyS=new Scrub(flyv,{fps:60,lo:1.5/60,hi:.75,rate:a=>clamp(8*a,.5,6)});
-flyv.addEventListener('loadedmetadata',()=>{flyDur=flyv.duration||0;dirty=true});
-flyv.addEventListener('seeked',()=>{dirty=true});
-flyv.addEventListener('canplay',()=>{mediaOn=true;dirty=true},{once:true});
+  /* ---- split-flap tiles ---- */
+  const CH='ABCDEFGHJKLMNPRSTUVWXYZ0123456789',FIN=['j','*','e','l'],STEP=.072;
+  tiles.forEach((tl,i)=>{const h=n=>$('.'+n,tl);tl.__gw=$('.gw .gl',tl);tl.__g={ht:$('.gl',h('ht')),hb:$('.gl',h('hb')),lt:$('.gl',h('lt')),lb:$('.gl',h('lb'))};tl.__lt=h('lt');tl.__lb=h('lb');
+    const s=[' '];for(let k=0;k<8+i*3;k++)s.push(CH[(k*7+i*13+5)%CH.length]);s.push(FIN[i]);tl.__seq=s});
+  const setG=(gl,c)=>{if(gl.__c===c)return;gl.__c=c;if(c==='*')gl.innerHTML='<span class="wm-o">'+CMP+'</span>';else gl.textContent=c===' '?'':c};
+  tiles.forEach((tl,i)=>setG(tl.__gw,FIN[i]));
+  let flapT0=-1,flaps=false,hdIn=0;
+  function finishFlaps(){tiles.forEach((tl,i)=>{const g=tl.__g;setG(g.ht,FIN[i]);setG(g.hb,FIN[i]);put(tl.__lt,'visibility','hidden');put(tl.__lb,'visibility','hidden')});flaps=false;hdIn=1}
+  function startFlaps(){if(flapT0>=0)return;if(reduce||tCur>1){flapT0=0;finishFlaps();kick();return}flapT0=performance.now()+150;flaps=true;kick()}
+  function flapsTick(now){
+    if(!flaps)return false;let busy=false;
+    tiles.forEach((tl,i)=>{const g=tl.__g,sq=tl.__seq,u=(now-flapT0-i*85)/1000/STEP;
+      if(u<0){busy=true;return}
+      const k=Math.floor(u),f=u-k;
+      if(k>=sq.length-1){const c=sq[sq.length-1];setG(g.ht,c);setG(g.hb,c);put(tl.__lt,'visibility','hidden');put(tl.__lb,'visibility','hidden');return}
+      busy=true;const a=sq[k],b=sq[k+1];setG(g.ht,b);setG(g.hb,a);setG(g.lt,a);setG(g.lb,b);
+      if(f<.5){const e=f*2;put(tl.__lt,'visibility','visible');put(tl.__lb,'visibility','hidden');
+        put(tl.__lt,'transform',`rotateX(${f2(-90*e*e)}deg)`);put(tl.__lt,'--sh',f2(e*.45))}
+      else{const e=(f-.5)*2,o=1-(1-e)*(1-e);put(tl.__lt,'visibility','hidden');put(tl.__lb,'visibility','visible');
+        put(tl.__lb,'transform',`rotateX(${f2(90*(1-o))}deg)`);put(tl.__lb,'--sh',f2((1-o)*.35))}});
+    const el=(now-flapT0)/1000;hdIn=ramp(el,1.25,1.6);
+    if(!busy&&hdIn>=1)flaps=false;else busy=true;
+    return busy}
 
-/* ---------- frame ---------- */
-function frame(t){
-  const n=t??prog;last=n;dirty=false;
-  const d=V(n,0,.05);
-  set(copy,'opacity',String(1-d));set(copy,'transform',`translate(-50%,calc(-50% - ${30*d}px))`);set(copy,'pointerEvents',d>.5?'none':'');set(copy,'visibility',d>=1?'hidden':'');
-  set(cue,'opacity',String(1-V(n,0,.04)));
-  const c=1-V(n,.74,.78);set(skip,'opacity',String(c));set(skip,'visibility',c<=0?'hidden':'');
-  set(shade,'opacity',String(1-d));if(shade.classList.contains('gone')!==(d>=1))shade.classList.toggle('gone',d>=1);
-  // the window flies towards you
-  const u=V(n,.02,.17),m=P(1,tr,Math.pow(u,2.1)),x=[P(ti[0],W/2,C(u)),P(ti[1],H/2,C(u))];
-  winR={x:x[0]-tl[0]*m,y:x[1]-tl[1]*m,w:e8*m,h:e9*m};
-  set(win,'transform',`translate(${winR.x}px,${winR.y}px) scale(${m})`);set(win,'opacity',String(1-V(n,.15,.175)));set(win,'visibility',n>.18?'hidden':'visible');
-  // the street behind it scales so the glass is always covered
-  const a=128*u,i=Math.min(127,Math.floor(a));
-  let b=Math.max(P(tn[i],tn[i+1],a-i),Math.min(tn[128],to(u))),g=x[0]-e7*b/2,G=x[1]-te*b/2;const T=C(V(n,.34,.38));
-  // narrow screens: steer towards the billboard so it stays in view for the whole flight
-  if(PW>0){const fe=20*V(n,.12,.34),fk=Math.min(19,Math.floor(fe)),ft=flyDur&&mediaOn&&!RM?P(WARP[fk],WARP[fk+1],fe-fk):0,f=Math.min(BB.length-1.001,ft*4),j=Math.floor(f),q=f-j,bl=g+P(BB[j][0],BB[j+1][0],q)*e7*b,br=g+P(BB[j][1],BB[j+1][1],q)*e7*b,mg=.07*W,dx=br-bl>W-2*mg?W/2-(bl+br)/2:bl<mg?mg-bl:br>W-mg?W-mg-br:0;g=Math.min(0,Math.max(W-e7*b,g+dx*PW*C(V(n,.03,.14))))}
-  if(T>0){const e=LW*e7*b,cx=g+LX*e7*b,cy=G+LY*te*b,r=Math.exp(P(Math.log(e),Math.log(e4),T)),sx=P(cx,W/2+e2,T),sy=P(cy,eJ*H+e5,T);b=r/(LW*e7);g=sx-LX*e7*b;G=sy-LY*te*b}
-  extR={x:g,y:G,w:e7*b,h:te*b};
-  set(ext,'transform',`translate(${g}px,${G}px) scale(${b})`);
-  const fw=V(n,.096,.12);set(flyv,'opacity',String(fw));
-  if(flyDur&&!RM&&mediaOn){const e=20*V(n,.12,.34),k=Math.min(19,Math.floor(e));flyT=Math.min(flyDur-.03,P(WARP[k],WARP[k+1],e-k));flyS.set(flyT)}
-  // the live harbour (ferry, glints, sun) settles out of the way once the window starts to move
-  const lo=1-V(n,.004,.05);set(live,'opacity',String(lo));set(live,'visibility',lo<=0?'hidden':'');if(live.classList.contains('still')!==(lo<=0))live.classList.toggle('still',lo<=0);
-  // the flat ink layer closes in around the billboard logo
-  const R={x:g+LX*e7*b,y:G+LY*te*b,w:LW*e7*b};
-  const qf=C(V(n,.338,.356)),B=V(n,.352,.362),hc=1-tx*(1-B),O=qf>0&&hc<.999;
-  if(flat.classList.contains('hole')!==O)flat.classList.toggle('hole',O);
-  if(O){set(flat,'--hx',R.x.toFixed(1)+'px');set(flat,'--hy',R.y.toFixed(1)+'px');set(flat,'--hrx',(.9*R.w).toFixed(1)+'px');set(flat,'--hry',(.55*R.w).toFixed(1)+'px');set(flat,'--hc',hc.toFixed(3))}
-  set(flat,'opacity',String(qf));
-  const z=1-V(n,.09,.15);set(grain,'opacity',String(z));set(grain,'visibility',z<=0?'hidden':'');set(grain,'animationPlayState',z<=0?'paused':'');
-  set(ext,'visibility',qf>=1&&hc>=.999?'hidden':'visible');set(fly,'opacity',String(B));fly.classList.toggle('live',n>.385);
-  const theme=qf>.5||(u>=1&&G>52)?'dark':'light';if(root.getAttribute('data-theme')!==theme){root.setAttribute('data-theme',theme);window.__navTheme&&window.__navTheme()}
-  // logo -> wheel
-  const X=V(n,.385,1),K=ROT*C(clamp(X/.14,0,1)),ea=C(clamp((X-.14)/.38,0,1)),er=C(clamp((X-.52)/.4,0,1)),el=1-clamp((X-.06)/.1,0,1),ei=(e0-e1)/2*(1-C(clamp((X-.04)/.14,0,1)));
-  const tf=n<.38?R:null,en=tf?tf.w/e4:1,eo=tf?tf.x-W/2-en*e2:0,ed=tf?tf.y-eJ*H-en*e5:0;
-  set(center,'transform',`translate(${eo}px,${ed}px) scale(${en}) translateX(${ei}px)`);
-  set(wl,'opacity',String(el));set(wr,'opacity',String(el));
-  set(wl,'transform',`translate(${-(40*(1-el))}px,${TY})`);set(wr,'transform',`translate(${(1-el)*40}px,${TY})`);
-  const wins=[[.02,.06,.12,.18],[.2,.26,.38,.44],[.46,.52,.6,.66]];
-  beats.forEach((e,k)=>{if(!e)return;const w=wins[k],o=Math.min(clamp((X-w[0])/(w[1]-w[0]),0,1),1-clamp((X-w[2])/(w[3]-w[2]),0,1));set(e,'opacity',String(o));set(e,'transform',`translateY(${(1-o)*14}px)`)});
-  const em=clamp((X-.66)/.08,0,1);set(head,'opacity',String(em));set(head,'transform',`translateY(${(1-em)*14}px)`);set(head,'pointerEvents',em>.5?'auto':'none');set(head,'visibility',em>0?'':'hidden');
-  const ep=SPIN*er+th;
-  const hk=1-.4*ea,hs=22.4*mu*hk;set(hub,'width',hs+'px');set(hub,'height',hs+'px');set(hub,'borderWidth',(5.6*mu*hk)+'px');set(hub,'opacity',String(1-ea));
-  const ms=P(.2,1,ea)*Math.min(W,H)*.075;set(mini,'width',ms+'px');set(mini,'height',ms+'px');set(mini,'opacity',String(clamp((ea-.6)/.4,0,1)));set(mini,'transform',`translate(-50%,-50%) rotate(${-.5*ep}deg)`);
-  let best=-2,front=0;const tl2=tilt*clamp((ea-.9)/.1,0,1);
-  for(let e=0;e<N;e++){
-    const ang=STEP*e,rad=(ang+K)*Math.PI/180,dist=31*mu,pw=18*mu,ph=34*mu,pr=9*mu;
-    const px=Math.sin(rad)*dist,py=-Math.cos(rad)*dist,o=ang+K,dd=(ang+ep)*Math.PI/180,cc=(1-Math.cos(dd))/2,sc=.62+.5*cc+.5*Math.pow(cc,24);
-    const ux=Math.sin(dd)*eU,uy=-Math.cos(dd)*eX,w=P(pw,eQ,ea),h=P(ph,eK,ea),xx=P(px,ux,ea),yy=P(py,uy,ea),rr=P(o,360*Math.round(o/360),ea)+tl2*(.35+.65*cc),s=P(1,sc,ea),v=cards[e];
-    set(v,'width',w+'px');set(v,'height',h+'px');set(v,'borderRadius',P(pr,12,ea)+'px');
-    set(v,'transform',`translate(${xx-w/2}px,${yy-h/2}px) rotate(${rr}deg) scale(${s})`);
-    set(v,'zIndex',String(Math.round(P(10,40*cc,ea))));set(v,'opacity',String(P(1,.4+.6*cc,ea)));set(v,'background',e===2&&ea<.5?'#e85526':'#f6f3ec');
-    const f=String(clamp((ea-.45)/.4,0,1));set(v.firstElementChild,'opacity',f);set(v.lastElementChild,'opacity',f);
-    v.classList.toggle('dim',ea>.98&&!!filt&&data[e].ind!==filt);
-    if(cc>best){best=cc;front=e}}
-  const lit=ea>.98;cards.forEach((v,k)=>{const on=lit&&k===front&&(!filt||data[k].ind===filt);v.classList.toggle('front',on);v.setAttribute('aria-current',on?'true':'false')});
-  const ej=clamp((X-.7)/.12,0,1);for(const e of[panel,ctrl]){set(e,'opacity',String(ej));set(e,'pointerEvents',ej>.5?'auto':'none');set(e,'visibility',ej>0?'':'hidden')}
-  if(front!==tp){tp=front;setPanel(front)}
-}
+  /* ---- station clock: Kingston time ---- */
+  const hh=$('.hx-hh',board),mh=$('.hx-mh',board),sh=$('.hx-sh',board);
+  let fmt=null;try{fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'})}catch(e){}
+  function clock(){let h,m,s;const d=new Date();
+    if(fmt){const p=fmt.formatToParts(d),g=k=>+((p.find(x=>x.type===k)||{}).value||0);h=g('hour');m=g('minute');s=g('second')}else{h=d.getHours();m=d.getMinutes();s=d.getSeconds()}
+    hh.setAttribute('transform',`rotate(${(h%12)*30+m*.5})`);mh.setAttribute('transform',`rotate(${m*6+s*.1})`);sh.setAttribute('transform',`rotate(${s*6})`)}
 
-/* ---------- loop ---------- */
-function loop(t){
-  raf=0;if(!inView)return;
-  const a=rawProg(),dt=tb?Math.min(.1,(t-tb)/1000):1/60;tb=t;
-  const s=remap(RM?a:smooth.step(a,dt));prog=s;
-  if(a>0)goMedia();
-  if(!RM&&s>=.999&&!filt&&t-tm>4200&&mid()&&!drag){tu-=STEP;tm=t}
-  if(flyDur&&mediaOn&&s>.1&&s<.37)flyS.set(flyT);
-  const endT=flyDur?Math.min(flyDur-.03,WARP[20]):-1,nn=flyDur>0&&!flyv.seeking&&Math.abs(flyv.currentTime-endT)<2/60?1:0;
-  if(tx!==nn){tx+=(nn-tx)*(1-Math.exp(-dt/.06));if(Math.abs(nn-tx)<.01)tx=nn;if(s>.338&&s<.362)dirty=true}
-  // velocity tilt: cards swing with how fast you drag, then settle
-  const tgt=drag?clamp(-dragVX*.011,-16,16):0;tiltV+=(tgt-tilt)*.2;tiltV*=.72;tilt+=tiltV;if(Math.abs(tilt)<.01&&!drag)tilt=0;
-  const dd=tu-th,mv=Math.abs(dd)>.001;th=mv?th+dd*(RM?1:.09):tu;
-  if(dirty||mv||s!==last||Math.abs(tilt)>.01)frame(s);
-  raf=requestAnimationFrame(loop)}
-function kick(){if(!raf&&inView){tb=0;raf=requestAnimationFrame(loop)}}
-new IntersectionObserver(([e])=>{inView=e.isIntersecting;dirty=true;root.classList.toggle('off',!inView);if(inView)kick();else{flyS.pause();smooth.x=-1}},{rootMargin:'120px 0px'}).observe(root);
+  /* ---- the four compass points, in compass units (see mark() in b_core.py) ---- */
+  const L=32.2,PTS=[{d:0,len:49.4,hw:9.5,c1:[225,83,30],c2:[169,58,20]},{d:90,len:L*.7,hw:7,c1:[201,194,180],c2:[244,240,231]},
+    {d:180,len:L,hw:9.5,c1:[201,194,180],c2:[244,240,231]},{d:270,len:L*.7,hw:7,c1:[201,194,180],c2:[244,240,231]}];
+  const CARD=[38,44,49],SLOT_OF=[0,1,2,-1,-1,3];  /* N Aura, E Bitlane, S Kingston, W Kasador; the other two join on the wheel */
+  const bigSvg=$('svg',big),bigCn=$('.cn',bigSvg),bigPts=['n','e','s','w'].map(n=>$('.cn-'+n,bigSvg)),bigFade=$$('.rg,.hb,.cd,.hi',bigSvg);
+  function measureCompass(){const sv=$('svg',tiles[1].__gw);if(!sv)return false;
+    const r=sv.getBoundingClientRect(),sr=stage.getBoundingClientRect();if(!r.width)return false;
+    cbox={x:r.left-sr.left,y:r.top-sr.top,w:r.width,cx:r.left-sr.left+r.width/2,cy:r.top-sr.top+r.width/2};
+    big.style.left=f2(cbox.x)+'px';big.style.top=f2(cbox.y)+'px';big.style.width=big.style.height=f2(cbox.w)+'px';return true}
 
-/* ---------- media ---------- */
-let mediaAsked=false;
-function goMedia(){if(mediaAsked||RM)return;mediaAsked=true;
-  const big=innerWidth>1100&&!(navigator.connection&&navigator.connection.saveData);
-  const fs=flyv.querySelector('source');if(fs&&fs.dataset[big?'src':'small']){fs.dataset.src=fs.dataset[big?'src':'small']}
-  flyv.addEventListener('canplay',()=>{mediaOn=true;dirty=true;kick()},{once:true});loadVideo(flyv)}
-whenMedia(goMedia);
+  /* ---- wheel ---- */
+  let pos=0,posT=0,posV=0,dragging=false,ai=-1,cur=null,imgs=false;
+  const wrap=d=>{d=((d%N)+N)%N;return d>=N/2?d-N:d};
+  const match=i=>!cur||DATA[i].ind===cur;
+  function wheelAt(i,p){const off=wrap(i-p),a=Math.abs(off);
+    if(!tall){const r=off*stepDeg*Math.PI/180;
+      return {x:Wd/2+Math.sin(r)*R,y:Ht*1.5-Math.cos(r)*R,w:lerp(wc,ws,Math.min(1,a)),rot:off*stepDeg*.55,op:a<=2?1:clamp(3-a,0,1),z:100-Math.round(a*10)}}
+    return {x:Wd/2+off*Wd*.8,y:Ht*.42,w:lerp(wc,ws,Math.min(1,a)),rot:off*2.5,op:a<=1?1:clamp(2-a,0,1),z:100-Math.round(a*10)}}
+  function slotAt(s){return {x:slot[s][0]*Wd,y:slot[s][1]*Ht,w:cw,rot:0,op:1,z:60}}
+  function setActive(i){if(i===ai)return;ai=i;const d=DATA[i];
+    elNum.textContent=`${String(i+1).padStart(2,'0')} / ${String(N).padStart(2,'0')} · ${d.ind}`;elName.textContent=d.title;elRes.textContent=d.res;elView.href=d.href;
+    panel.classList.remove('swap');void panel.offsetWidth;panel.classList.add('swap');
+    dots.forEach((x,k)=>x.classList.toggle('on',k===i));cards.forEach((c,k)=>c.classList.toggle('on',k===i))}
+  function wheelTick(dt){if(dragging)return false;const d=posT-pos;posV+=(d*150-posV*24)*dt;pos+=posV*dt;
+    if(Math.abs(d)<.0008&&Math.abs(posV)<.002){pos=posT;posV=0;return false}return true}
+  const base=()=>Math.round(posT),idx=p=>((Math.round(p)%N)+N)%N;
+  function step(dir){const b=base(),i0=idx(b);for(let k=1;k<=N;k++){if(match(((i0+dir*k)%N+N)%N)){posT=b+dir*k;break}}kick()}
+  function nearestMatch(){const b=base(),i0=idx(b);if(match(i0))return;for(let k=1;k<=N/2;k++){
+    if(match((i0+k)%N)){posT=b+k;return}if(match(((i0-k)%N+N)%N)){posT=b-k;return}}}
 
-/* ---------- controls ---------- */
-skip.addEventListener('click',e=>{e.preventDefault();let a=root;while(a&&!a.nextElementSibling)a=a.parentElement;const nx=a?a.nextElementSibling:null;
-  scrollToY(root.getBoundingClientRect().bottom+scrollY,true);if(nx){if(!nx.hasAttribute('tabindex'))nx.setAttribute('tabindex','-1');nx.focus({preventScroll:true})}});
-q('prev').addEventListener('click',()=>step(-1));q('next').addEventListener('click',()=>step(1));
-addEventListener('keydown',e=>{if((e.key!=='ArrowRight'&&e.key!=='ArrowLeft')||remap(rawProg())<.85||!mid())return;const t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable],[role=tab],[role=slider]'))return;step(e.key==='ArrowRight'?1:-1)});
-let drag=null,moved=0;
-stage.addEventListener('pointerdown',e=>{if(remap(rawProg())<.85||e.target.closest('a,button'))return;drag={x:e.clientX,y:e.clientY,o:tu,px:e.clientX,pt:performance.now(),on:e.pointerType==='mouse',id:e.pointerId,type:e.pointerType};moved=0;dragVX=0;if(drag.on)stage.setPointerCapture(e.pointerId)});
-stage.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-  if(!drag.on){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.2){drag.on=true;try{stage.setPointerCapture(e.pointerId)}catch(_){}}else return}
-  moved=Math.max(moved,Math.abs(dx));const now=performance.now(),dtp=Math.max(8,now-drag.pt);dragVX=P(dragVX,(e.clientX-drag.px)/dtp*1000,.35);drag.px=e.clientX;drag.pt=now;
-  tu=drag.o+dx*.35;tm=now;dirty=true});
-const endDrag=e=>{if(!drag||(e&&e.pointerId!==drag.id))return;if(drag.on)tu=snap(tu);drag=null;dragVX=0};
-stage.addEventListener('pointerup',endDrag);stage.addEventListener('pointercancel',endDrag);
-cards.forEach((v,k)=>v.addEventListener('click',()=>{if(moved>6||remap(rawProg())<.85)return;if(v.classList.contains('front')){const h=data[k].href;if(h)location.href=h;return}
-  let t=STEP-STEP*k;while(t-tu>180)t-=360;while(tu-t>180)t+=360;tu=t;tm=performance.now()+3000;dirty=true}));
-// industry filter with the gliding pill
-const gl=glider(inds,'button','aria-pressed');
-inds.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let ind=b.getAttribute('data-ind')||null;if(ind&&ind===filt)ind=null;filt=ind;
-  inds.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String((x.getAttribute('data-ind')||null)===filt)));
-  gl&&gl.to(inds.querySelector('button[aria-pressed=true]'));
-  if(filt){const k=data.findIndex(p=>p.ind===filt);if(k>=0){let t=STEP-STEP*k;while(t-tu>180)t-=360;while(tu-t>180)t+=360;tu=t}}
-  tm=performance.now()+6000;tp=-1;dirty=true});
+  /* ---- render ---- */
+  const BEATS=[[T.push1+.05,T.wind0+.3,'01 · Listen','Good marketing starts with one honest <em>question.</em>'],
+    [T.wind0+.3,T.rel0+.3,'02 · Make','Then I build the page, the post and the ad that <em>answer</em> it.'],
+    [T.rel0+.3,T.mor0+.35,'03 · Measure','Every number teaches the next round. Nothing is <em>guesswork.</em>']];
+  let tCur=0,wasDark=null;
+  const lerpC=(a,b,m)=>`rgb(${Math.round(lerp(a[0],b[0],m))},${Math.round(lerp(a[1],b[1],m))},${Math.round(lerp(a[2],b[2],m))})`;
+  function render(t){
+    /* push */
+    const p=ramp(t,0,T.push1),e=reduce?0:io(p),s=Math.pow(S,e),dx=(Wd/2-fcx)*e,dy=(Ht/2-fcy)*e;
+    const tr=`translate3d(${f2(dx)}px,${f2(dy)}px,0) scale(${f4(s)})`,sceneOn=t<T.push1+.05;
+    put(scene,'visibility',sceneOn?'visible':'hidden');put(board,'visibility',sceneOn?'visible':'hidden');
+    if(sceneOn){put(scene,'transform',tr);put(board,'transform',tr)}
+    put(face,'transform',tr);
+    const pw=reduce?0:oc(ramp(p,0,.72)),wo=reduce?(t>0?0:1):1-ramp(p,.32,.62);
+    put(win,'transform',`translate3d(${f2(dx*.9)}px,${f2(dy*.9)}px,0) scale(${f4(Math.pow(4.2,pw))})`);
+    put(win,'opacity',f2(wo));put(win,'visibility',wo>0?'visible':'hidden');
+    const cp=reduce?(t>0?1:0):ramp(p,0,.2),co=1-cp;
+    put(copy,'opacity',f2(co));put(copy,'transform',`translate3d(${f2(-cp*40)}px,-50%,0)`);put(copy,'visibility',co>0?'visible':'hidden');put(haze,'opacity',f2(co));
+    /* dark */
+    const dk=reduce?(t>0?1:0):ramp(t,T.push1-.25,T.push1);
+    put(dark,'opacity',f2(dk));
+    const cx0=fcx+dx,cy0=fcy+dy;let dkN=0;
+    for(const [x,y] of LPS){const d=Math.hypot(x-(cx0+CK.x*s),y-(cy0+CK.y*s));
+      if(Math.abs(x-cx0)<=fW/2*s&&Math.abs(y-cy0)<=fH/2*s){dkN++;continue}
+      if(d<CK.rd*s)continue;if(d<CK.rr*s||(x>=cx0+FR.l*s&&x<=cx0+FR.r*s&&y>=cy0+FR.t*s&&y<=cy0+FR.b*s))dkN++}
+    const isDark=dk>.5||dkN*2>LPS.length;if(isDark!==wasDark){wasDark=isDark;sec.setAttribute('data-theme',isDark?'dark':'light');W.__navTheme&&W.__navTheme()}
+    live.classList.toggle('still',dk>=1||!vis);
+    /* the board's tiles become the wordmark */
+    if(t>1&&flaps)finishFlaps();
+    put(face,'--tb',f2(1-ramp(t,T.push1-.1,T.push1+.5)));face.classList.toggle('whole',t>=T.push1-.1);
+    put(fh,'opacity',f2(hdIn*(1-ramp(t,T.push1-.4,T.push1))));
+    const tight=reduce?0:io(ramp(t,T.push1,T.dw1)),fadeL=1-ramp(t,T.rel0,T.rel0+.35);
+    tiles.forEach((tl,j)=>{put(tl,'transform',`translate3d(${f2(TX[j]*tight)}px,0,0) scale(${f4(j===1?1+.22*tight:1)})`);if(j!==1)put(tl,'opacity',f2(fadeL))});
+    put(face,'visibility',(reduce?t>0:t>=T.rel0+.4)?'hidden':'visible');
+    /* the compass leaves its tile, winds, and lets go of its points */
+    const hand=!reduce&&t>=T.dw1+.05&&t<T.mor0+.02;
+    if(hand&&!cbox)measureCompass();
+    put(tiles[1],'opacity',(hand&&cbox)||t>=T.mor0?'0':'1');
+    if(hand&&cbox){put(big,'visibility','visible');
+      const wind=io(ramp(t,T.wind0,T.wind1))*360,rel=io(ramp(t,T.rel0,T.rel1)),off=rel*30;
+      put(big,'transform',`translate3d(${f2((Wd/2-cbox.cx)*rel)}px,${f2((Ht*.52-cbox.cy)*rel)}px,0)`);
+      put(bigCn,'transform',`rotate(${f2(wind)}deg)`);
+      put(bigPts[0],'transform',`translate(0px,${f2(-off)}px)`);put(bigPts[1],'transform',`translate(${f2(off)}px,0px)`);
+      put(bigPts[2],'transform',`translate(0px,${f2(off)}px)`);put(bigPts[3],'transform',`translate(${f2(-off)}px,0px)`);
+      bigFade.forEach(x=>put(x,'opacity',f2(1-rel)))}
+    else put(big,'visibility','hidden');
+    /* beats */
+    let bo=0,bh='';for(const b of BEATS){if(t>=b[0]&&t<b[1]){bo=reduce?0:Math.min(ramp(t,b[0],b[0]+.3),1-ramp(t,b[1]-.3,b[1]));bh='<small>'+b[2]+'</small>'+b[3]}}
+    if(beat.__h!==bh){beat.__h=bh;beat.innerHTML=bh}
+    put(beat,'opacity',f2(bo));put(beat,'transform',`translate3d(0,${f2((1-bo)*14)}px,0)`);
+    /* points unfold into cards */
+    const mOn=!reduce&&cbox&&t>=T.mor0&&t<T.mor1+.02;
+    put(morph,'visibility',mOn?'visible':'hidden');
+    if(mOn){const m=io(ramp(t,T.mor0,T.mor1)),cm=io(ramp(m,.15,.85)),k=cbox.w/100,C=[Wd/2,Ht*.52],off=30;
+      PTS.forEach((P,i)=>{const a=P.d*Math.PI/180,u=[Math.sin(a),-Math.cos(a)],lv=[-Math.cos(a),-Math.sin(a)];
+        const pt=(x,y)=>[C[0]+(x*u[0]+y*lv[0])*k,C[1]+(x*u[1]+y*lv[1])*k];
+        const tip=pt(P.len+off,0),o=pt(off,0),l=pt(off,P.hw),r=pt(off,-P.hw);
+        const sl=slotAt(i),cwh=sl.w/2,chh=sl.w*.3125;
+        const Eu=Math.abs(u[0])*cwh+Math.abs(u[1])*chh,Ev=Math.abs(lv[0])*cwh+Math.abs(lv[1])*chh;
+        const cc=(x,y)=>[sl.x+x*Eu*u[0]+y*Ev*lv[0],sl.y+x*Eu*u[1]+y*Ev*lv[1]];
+        const TL=cc(1,1),TC=cc(1,0),TR=cc(1,-1),BL=cc(-1,1),BC=cc(-1,0),BR=cc(-1,-1);
+        const pts=q=>q.map(([s0,d0])=>f2(lerp(s0[0],d0[0],m))+','+f2(lerp(s0[1],d0[1],m))).join(' ');
+        polys[2*i].setAttribute('points',pts([[tip,TL],[tip,TC],[o,BC],[l,BL]]));polys[2*i].setAttribute('fill',lerpC(P.c1,CARD,cm));
+        polys[2*i+1].setAttribute('points',pts([[tip,TC],[tip,TR],[r,BR],[o,BC]]));polys[2*i+1].setAttribute('fill',lerpC(P.c2,CARD,cm))})}
+    /* cards */
+    if(!imgs&&t>=1.4){imgs=true;cards.forEach(c=>{const im=$('img',c);if(im&&im.dataset.src)im.src=im.dataset.src})}
+    const wh=reduce?(t>0?1:0):io(ramp(t,T.wh0,T.wh1)),cardsOn=reduce?t>0:t>=T.mor1;
+    put(cardsEl,'--bar',f2(ramp(t,T.mor1,T.mor1+.35)));
+    cards.forEach((c,i)=>{if(!cardsOn){put(c,'visibility','hidden');return}
+      const sidx=SLOT_OF[i],to=wheelAt(i,pos);let fr,flip;
+      if(sidx>=0&&!reduce){fr=slotAt(sidx);const f0=T.flip0+sidx*.24;flip=io(ramp(t,f0,f0+.5))}
+      else{const o=wrap(i-pos);fr=wheelAt(i,pos+(o<0?1:-1));fr.op=0;flip=1}
+      const x=lerp(fr.x,to.x,wh),y=lerp(fr.y,to.y,wh),w=lerp(fr.w,to.w,wh),rot=lerp(fr.rot,to.rot,wh),op=lerp(fr.op,to.op,wh)*(wh>=1&&!match(i)?.55:1);
+      put(c,'visibility',op>0.01?'visible':'hidden');put(c,'opacity',f2(op));put(c,'zIndex',String(wh>.5?to.z:fr.z));
+      put(c,'transform',`translate3d(${f2(x-CWb/2)}px,${f2(y-CHb/2)}px,0) rotate(${f2(rot)}deg) scale(${f4(w/CWb)})`);
+      put($('.hx-fp',c),'transform',`rotateY(${f2(flip*180)}deg)`)});
+    /* wheel interface */
+    const who=reduce?(t>0?1:0):ramp(t,T.wh0+.35,T.wh1),on=who>.95;
+    put(ui,'opacity',f2(who));put(ui,'visibility',who>0?'visible':'hidden');ui.classList.toggle('live',on);cardsEl.classList.toggle('live',on);
+    if(who>0)setActive(idx(pos));
+    const so=1-ramp(t,T.wh0-.4,T.wh0);put(skip,'opacity',f2(so));put(skip,'visibility',so>0?'visible':'hidden')}
 
-/* ---------- boot ---------- */
-addEventListener('resize',()=>{measure();dirty=true;frame()});
-measure();prog=remap(rawProg());setPanel(0);frame();
-if(D.fonts&&D.fonts.ready)D.fonts.ready.then(()=>{measure();dirty=true;frame()});
-});
+  /* ---- loop ---- */
+  const sm=new JV.Smooth(13);let raf=0,last=0,vis=true;
+  function prog(){const r=sec.getBoundingClientRect(),span=r.height-Ht;return span>0?clamp(-r.top/span,0,1):0}
+  function frame(now){raf=0;const dt=clamp((now-last)/1000,.001,.05);last=now;
+    const target=prog(),p=reduce?target:sm.step(target,dt);
+    tCur=reduce?(target<.5?0:FORMED):p*T.end;
+    const formed=tCur>=T.wh1-.05,wb=formed?wheelTick(dt):false;
+    render(tCur);const fb=flapsTick(now);
+    if(vis&&(fb||wb||dragging||Math.abs(p-target)>1e-5))raf=requestAnimationFrame(frame)}
+  function kick(){if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}}
+  function goTo(t){const r=sec.getBoundingClientRect(),y=W.scrollY+r.top+(reduce?.75:t/T.end)*(r.height-Ht);JV.scrollToY(y,true)}
+
+  /* ---- interaction ---- */
+  const gl=JV.glider(chipsEl,'button','aria-pressed');
+  $$('button',chipsEl).forEach(b=>b.addEventListener('click',()=>{
+    $$('button',chipsEl).forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));gl&&gl.to(b);
+    cur=b.dataset.ind||null;cards.forEach((c,i)=>c.classList.toggle('dim',!match(i)));nearestMatch();kick()}));
+  q('prev').addEventListener('click',()=>step(-1));q('next').addEventListener('click',()=>step(1));
+  ui.addEventListener('keydown',e=>{if(e.target.closest('.hx-chips'))return;if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}else if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+  ui.addEventListener('focusin',()=>{if(tCur<T.wh1)goTo(FORMED)});
+  let dr=null;
+  cardsEl.addEventListener('pointerdown',e=>{if(!cardsEl.classList.contains('live')||e.button>0)return;
+    dr={id:e.pointerId,x0:e.clientX,p0:pos,moved:false,lx:e.clientX,lt:performance.now(),v:0,card:e.target.closest('.hx-cd')};posV=0});
+  W.addEventListener('pointermove',e=>{if(!dr||e.pointerId!==dr.id)return;const dx=e.clientX-dr.x0;
+    if(!dr.moved&&Math.abs(dx)>6){dr.moved=true;dragging=true;try{cardsEl.setPointerCapture(dr.id)}catch(_){}cardsEl.classList.add('drag')}
+    if(dr.moved){pos=posT=dr.p0-dx/stepPx;const n=performance.now(),d=(n-dr.lt)/1000;if(d>0)dr.v=lerp(dr.v,-(e.clientX-dr.lx)/stepPx/d,.35);dr.lx=e.clientX;dr.lt=n;kick()}},{passive:true});
+  const up=e=>{if(!dr||(e&&e.pointerId!==dr.id))return;const d=dr;dr=null;dragging=false;cardsEl.classList.remove('drag');
+    if(d.moved){posT=Math.round(pos+clamp(d.v*.18,-2,2));nearestMatch()}
+    else if(d.card){const i=+d.card.dataset.i,o=wrap(i-pos);if(Math.abs(o)<.5&&e.type==='pointerup')W.location.href=DATA[i].href;else posT=Math.round(pos)+Math.round(o)}
+    kick()};
+  W.addEventListener('pointerup',up);W.addEventListener('pointercancel',up);
+  skip.addEventListener('click',e=>{const t=D.getElementById('skills');if(!t)return;e.preventDefault();JV.scrollToY(W.scrollY+t.getBoundingClientRect().top)});
+
+  /* ---- start ---- */
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){clock();kick()}else live.classList.add('still')}).observe(sec);
+  setInterval(()=>{if(vis)clock()},1000);clock();
+  W.addEventListener('scroll',kick,{passive:true});
+  W.addEventListener('resize',()=>{measure();kick()});
+  const go=()=>{measure();kick()};
+  if(D.fonts&&D.fonts.ready)D.fonts.ready.then(go);
+  measure();render(0);JV.onReady(startFlaps);kick()});

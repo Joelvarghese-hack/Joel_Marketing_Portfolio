@@ -164,14 +164,9 @@ function initFaq(){$$('.fq-q').forEach(d=>{const s=$('summary',d),a=$('.fq-a',d)
     if(!d.open){d.open=true;const h=a.scrollHeight;a.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}],{duration:480,easing:'cubic-bezier(.2,.7,.2,1)'})}
     else{d.classList.add('closing');const h=a.scrollHeight;const an=a.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:380,easing:'cubic-bezier(.4,0,.2,1)'});an.onfinish=()=>{d.open=false;d.classList.remove('closing')}}})})}
 
-/* closing CTA: rotating word + outlined band drift */
-function initCta(){$$('.cta').forEach(sec=>{const ws=$$('.cta-word',sec);let i=0;if(ws.length>1&&!reduce)setInterval(()=>{const a=ws[i];i=(i+1)%ws.length;const b=ws[i];a.classList.remove('on');a.classList.add('off');b.classList.remove('off');b.classList.add('on');setTimeout(()=>a.classList.remove('off'),720)},2400);
-  const rows=$$('.cta-band-row',sec);if(!rows.length||reduce)return;let vis=false;new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis)requestAnimationFrame(f)}).observe(sec);
-  const f=()=>{if(!vis)return;const r=sec.getBoundingClientRect(),p=(innerHeight-r.top)/(innerHeight+r.height);rows.forEach((row,k)=>{const dir=k%2?1:-1;row.style.transform=`translate3d(${(dir*(p-.5)*22-(k%2?30:5)).toFixed(2)}%,0,0)`});requestAnimationFrame(f)}})}
-
-/* footer: signature draws in, loon plays only when visible */
-function initFooter(){const ft=$('.ft');if(!ft)return;const head=$('.ft-head',ft),k=$('.ft-bot [data-kip]',ft);let waved=false;
-  new IntersectionObserver(([e])=>{ft.classList.toggle('off',!e.isIntersecting);if(e.isIntersecting){head&&head.classList.add('drawn');if(k&&!waved){waved=true;setTimeout(()=>kipWave(k),900)}}},{rootMargin:'0px 0px -15% 0px'}).observe(ft)}
+/* footer: Kip says thanks and waves when the footer comes into view; animations pause while it is off screen */
+function initFooter(){const ft=$('.ft');if(!ft)return;const k=$('.ft-kip [data-kip]',ft);let waved=false;
+  new IntersectionObserver(([e])=>{ft.classList.toggle('off',!e.isIntersecting);if(e.isIntersecting){ft.classList.add('seen');if(k&&!waved){waved=true;setTimeout(()=>kipWave(k),900)}}},{rootMargin:'0px 0px -15% 0px'}).observe(ft)}
 
 /* Kip: eyes follow the pointer, happy eyes and a wave on hover, a little boing on tap */
 function kipWave(k,ms=1900){if(!k||reduce||!k.classList.contains('kip'))return;k.classList.remove('wave');void k.offsetWidth;k.classList.add('wave','happy');clearTimeout(k._wt);k._wt=setTimeout(()=>{if(!k.matches(':hover'))k.classList.remove('wave','happy');else k.classList.remove('wave')},ms)}
@@ -194,7 +189,7 @@ function initScrollPill(){const b=$('[data-scrl]');if(!b)return;H.classList.add(
     if(fb){const r=fb.getBoundingClientRect(),pr=b.getBoundingClientRect(),base=pr.bottom+lift;const l=r.top<base&&r.bottom>base-pr.height?Math.round(base-r.top+10):0;if(l!==lift){lift=l;b.style.setProperty('--lift',l+'px')}}
     if(u!==up){up=u;b.classList.toggle('up',up);b.setAttribute('aria-label',up?'Back to the top':'Scroll down')}};
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(f)}},{passive:true});
-  const show=()=>{if(!shown){shown=true;b.classList.add('on')}};setTimeout(show,H.classList.contains('ld-on')?5200:900);
+  const show=()=>{if(!shown){shown=true;b.classList.add('on')}};onReady(()=>setTimeout(show,700));
   b.addEventListener('click',()=>{if(up)scrollToY(0);else scrollToY(scrollY+innerHeight*.85)});f()}
 
 /* cookie choice: nothing optional loads until Accept; the choice is kept for 12 months and can be changed from the footer */
@@ -208,7 +203,7 @@ function initConsent(){const ck=$('.ck');if(!ck)return;const KEY='jv:consent',YE
   const close=()=>{ck.classList.remove('on');H.classList.remove('ck-open');setTimeout(()=>{ck.hidden=true},450)};
   $$('[data-ck]',ck).forEach(x=>x.addEventListener('click',()=>{const c=x.dataset.ck;save(c);close();if(c==='yes')loadAnalytics()}));
   $$('[data-cookie-prefs]').forEach(x=>x.addEventListener('click',open));
-  const c=read();if(c==='yes')loadAnalytics();else if(c===null)setTimeout(open,H.classList.contains('ld-on')?5600:1400);
+  const c=read();if(c==='yes')loadAnalytics();else if(c===null)onReady(()=>setTimeout(open,1300));
   W.__consent={open,read}}
 
 /* skeleton handoff: the shimmer sweep itself uncovers the image */
@@ -216,35 +211,63 @@ function initSkeleton(){$$('.sk img').forEach(img=>{const wrap=img.closest('.sk'
     const f=t=>{const p=clamp((t-t0)/900,0,1),e=io(p);wrap.style.setProperty('--rv',(e*120-10).toFixed(2)+'%');if(p<1)requestAnimationFrame(f);else wrap.classList.add('ok')};requestAnimationFrame(f)};
   if(img.complete&&img.naturalWidth)setTimeout(go,120);else img.addEventListener('load',go,{once:true})})}
 
-/* intro loader: petals swirl in from scattered points, the ring pops, the bloom spins while the letters rise, then it flies into the nav */
-async function loader(){const ld=$('.ld');if(!ld)return;const done=()=>{ld.style.display='none';H.classList.remove('ld-on');store.set('jv:ld','1')};
-  if(!H.classList.contains('ld-on')){done();return}
-  try{const mark=$('.ld-mark',ld),svg=$('svg',mark),ps=$$('.p',mark),hub=$('.hub',mark),chs=$$('.ch',mark),bg=$('.ld-bg',ld),page=$('main');
-    const ez='cubic-bezier(.2,.7,.2,1)',wait=ms=>new Promise(r=>setTimeout(r,ms));
-    // fixed scatter (no Math.random) so the bloom looks the same every visit
-    const SC=[[-38,300,-210],[52,250,160],[-64,330,250],[30,280,-140],[70,240,200],[-26,310,-260]];
-    ps.forEach((p,i)=>{const a=+p.dataset.a,R=a*Math.PI/180,px=31*Math.sin(R),py=-31*Math.cos(R),[oa,dist,spin]=SC[i%6],S=(a+oa)*Math.PI/180,sx=dist*Math.sin(S),sy=-dist*Math.cos(S);
-      p.animate([{transform:`rotate(${-oa}deg) translate(${sx.toFixed(1)}px,${sy.toFixed(1)}px) rotate(${spin}deg) scale(.3) translate(${(-px).toFixed(1)}px,${(-py).toFixed(1)}px)`,opacity:0,offset:0},
-                 {opacity:1,offset:.3},
-                 {transform:`rotate(0deg) translate(${px.toFixed(1)}px,${py.toFixed(1)}px) rotate(0deg) scale(1) translate(${(-px).toFixed(1)}px,${(-py).toFixed(1)}px)`,opacity:1,offset:1}],
-        {duration:1050,delay:140+120*i,easing:'cubic-bezier(.22,1.12,.36,1)',fill:'both'})});
-    hub&&hub.animate([{transform:'scale(0)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:560,delay:1180,easing:'cubic-bezier(.34,1.56,.64,1)',fill:'both'});
-    await wait(1900);
-    const spin=svg.animate([{transform:'rotate(0)'},{transform:'rotate(-360deg)'}],{duration:1500,easing:'cubic-bezier(.45,0,.2,1)'});
-    chs.forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(60%)'},{opacity:1,transform:'none'}],{duration:620,delay:520+90*i,easing:ez,fill:'forwards'}));
-    await spin.finished;
-    const brand=$('.nav .brand'),m=mark.getBoundingClientRect(),h=brand&&brand.getBoundingClientRect();
-    bg.animate([{opacity:1},{opacity:0}],{duration:620,delay:100,easing:'ease',fill:'forwards'});
-    page&&page.animate([{transform:'translateY(18px)'},{transform:'none'}],{duration:700,delay:140,easing:ez});
-    if(h&&h.width>0){const s=h.width/m.width,col=getComputedStyle(brand).color,dx=h.left-m.left,dy=h.top+h.height/2-m.height*s/2-m.top;
-      await mark.animate([{transform:'translate(-50%,-50%)'},{transform:`translate(-50%,-50%) translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(${s.toFixed(4)})`,color:col}],{duration:860,easing:'cubic-bezier(.65,0,.2,1)',fill:'forwards'}).finished}
-    else await mark.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'}).finished}catch(e){}
-  done()}
+/* intro: a roller blind with the compass on it. The needle hunts for north, spins up, then the blind rolls away
+   and the compass rolls into the "o" of the nav wordmark. About 3 s on the first page of a visit, under 1 s after that. */
+function onReady(f){if(W.__ready)f();else W.addEventListener('jv:ready',f,{once:true})}
+function loader(){const ld=$('.ld');
+  const done=a=>{if(ld)ld.remove();H.classList.remove('ld-on','ld-quick');store.set('jv:ld','1');if(lenis)lenis.start();startNeedle(a||0);
+    W.__ready=true;W.dispatchEvent(new Event('jv:ready'))};
+  if(!ld||!H.classList.contains('ld-on')){done(0);return}
+  const quick=H.classList.contains('ld-quick'),blind=$('.ld-blind',ld),bar=$('.ld-bar',ld),lc=$('.ld-c',ld),cn=$('.cn',lc),cd=$('.cd',lc),hi=$('.hi',lc),
+    cap=$('.ld-cap',ld),skip=$('.ld-skip',ld),navr=$('.nav .nav-r'),wmo=$('.nav .brand .wm-o .cmp');
+  if(!wmo||!cn){done(0);return}
+  if(lenis)lenis.stop();
+  const stop=e=>e.preventDefault();blind.addEventListener('wheel',stop,{passive:false});blind.addEventListener('touchmove',stop,{passive:false});
+  const T=quick?{hunt0:0,spin0:0,roll0:.08,dock:.8}:{hunt0:.25,spin0:1.5,roll0:2.1,dock:2.95};
+  // the hunt is precomputed from a fixed seed, so it looks the same on every visit
+  const rnd=x=>{const v=Math.sin(x*127.1)*43758.5453;return v-Math.floor(v)},dt=1/240,trace=[];
+  if(!quick){let ang=0,vel=0,tgt=0,nxt=T.hunt0,k=0;for(let t=0;t<=T.spin0+1e-9;t+=dt){if(t>=nxt){k++;const span=k<3?75:k<5?48:28;tgt=(rnd(k+3)*2-1)*span+(k%2?22:-16);nxt=t+.15+rnd(k+11)*.17}
+    if(t<T.hunt0){trace.push(0);continue}const f=950*(tgt-ang)-15*vel;vel+=f*dt;ang+=vel*dt;trace.push(ang+Math.sin(t*90)*1.3)}}
+  const hEnd=quick?0:trace[trace.length-1],SP=quick?820:1500;
+  const needle=t=>{if(t<=T.spin0)return quick?0:trace[Math.min(trace.length-1,Math.round(t/dt))];const u=t-T.spin0,D=T.roll0-T.spin0;
+    return u<=D?hEnd+(D>0?u*u/D*.5*SP:0):hEnd+.5*SP*D+SP*(u-D)};
+  let t0=performance.now(),fin=false;
+  skip&&skip.addEventListener('click',()=>{const t=(performance.now()-t0)/1000;if(t<T.roll0)t0-=(T.roll0-t)*1000});
+  function frame(now){if(fin)return;const t=(now-t0)/1000,Wd=innerWidth,Hd=innerHeight,nb=wmo.getBoundingClientRect(),
+      ncx=nb.left+nb.width/2,ncy=nb.top+nb.height/2,big=Math.max(120,Math.min(Wd,Hd)*.25),p=io(ramp(t,T.roll0,T.dock));
+    let cx=Wd/2,cy=Hd*.47,sc=1,rot=0;
+    if(t>=T.roll0){cx=lerp(Wd/2,ncx,p);cy=lerp(Hd*.47,ncy,p)-Math.sin(Math.PI*p)*Hd*.06;sc=lerp(1,nb.width/big,p);rot=-Math.hypot(ncx-Wd/2,ncy-Hd*.47)*p/(big/2)*57.3*.55}
+    const nA=needle(t);
+    lc.style.width=lc.style.height=big+'px';
+    lc.style.transform=`translate3d(${(cx-big/2).toFixed(2)}px,${(cy-big/2).toFixed(2)}px,0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+    lc.style.opacity=quick?1:ramp(t,0,.25);
+    cn.style.transform=`rotate(${(nA-rot).toFixed(2)}deg)`;
+    const det=ramp(sc,.22,.55);if(cd)cd.style.opacity=det;if(hi)hi.style.opacity=det;
+    const y=Hd*(1-io(ramp(t,T.roll0+.05,T.dock+.05)));
+    blind.style.clipPath=`inset(0 0 ${(Hd-y).toFixed(1)}px 0)`;
+    bar.style.display=t<T.roll0||t>=T.dock+.06?'none':'block';bar.style.transform=`translate3d(0,${(y-bar.offsetHeight).toFixed(1)}px,0)`;
+    if(navr)navr.style.opacity=ramp(t,T.roll0+.3,T.dock);
+    if(cap)cap.style.opacity=t<T.spin0?ramp(t,.35,.7):1-ramp(t,T.spin0,T.spin0+.3);
+    if(skip)skip.style.opacity=1-ramp(t,T.roll0,T.roll0+.3);
+    if(t>=T.dock+.06){fin=true;if(navr)navr.style.opacity='';done(nA);return}
+    requestAnimationFrame(frame)}
+  requestAnimationFrame(frame)}
+
+/* the nav compass: after the intro its needle points at your cursor, with a little wobble; on touch screens it settles on north */
+function startNeedle(a0){const g=$('.nav .brand .cn');if(!g)return;let a=((a0%360)+360)%360,v=0,last=0,run=false,px=null,py=null;
+  const svg=g.ownerSVGElement,set=()=>{g.style.transform=`rotate(${a.toFixed(2)}deg)`};
+  const aim=()=>{if(px==null||reduce)return 0;const r=svg.getBoundingClientRect();return Math.atan2(px-(r.left+r.width/2),-(py-(r.top+r.height/2)))*57.2958};
+  function step(now){const h=Math.min(.05,(now-last)/1000);last=now;const d=((aim()-a+540)%360)-180;v+=(d*170-v*13)*h;a+=v*h;set();
+    if(Math.abs(d)>.05||Math.abs(v)>.05)requestAnimationFrame(step);else run=false}
+  const kick=()=>{if(!run){run=true;last=performance.now();requestAnimationFrame(step)}};
+  if(fine)W.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;px=e.clientX;py=e.clientY;kick()},{passive:true});
+  W.addEventListener('scroll',()=>{if(px!=null)kick()},{passive:true});
+  set();if(reduce){a=0;set()}else kick()}
 
 /* expose helpers to the scene scripts */
-W.JV={clamp,lerp,ramp,io,oc,ss,reduce,fine,$,$$,Smooth,Scrub,whenMedia,loadVideo,scrollToY,glider,progress,store,get lenis(){return lenis}};
+W.JV={clamp,lerp,ramp,io,oc,ss,reduce,fine,$,$$,Smooth,Scrub,whenMedia,loadVideo,scrollToY,glider,progress,store,onReady,kipWave,get lenis(){return lenis}};
 
-function boot(){initLenis();initReveal();initNav();initMagnetic();initMenu();initModal();initFaq();initCta();initFooter();initKip();initScrollPill();initConsent();initSkeleton();loader();
+function boot(){initLenis();initReveal();initNav();initMagnetic();initMenu();initModal();initFaq();initFooter();initKip();initScrollPill();initConsent();initSkeleton();loader();
   $$('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
   const run=f=>{try{f(W.JV)}catch(e){console.error(e)}};
   (W.__scenes||[]).forEach(run);W.__scenes={push:run}}
