@@ -40,7 +40,7 @@ em{font-family:var(--f-serif);font-style:italic;font-weight:500;letter-spacing:-
 main{display:block}
 
 /* eyebrow label */
-.eb{font:700 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--fog);align-items:center;gap:10px;margin:0;display:flex}
+.eb{font:700 14px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--fog);align-items:center;gap:10px;margin:0;display:flex}
 .eb i{background:var(--buoy);border-radius:50%;flex:none;width:8px;height:8px}
 [data-theme=dark] .eb{color:var(--fog-dk)}
 [data-theme=dark] .eb i{background:var(--buoy-hi)}
@@ -54,7 +54,7 @@ main{display:block}
 [data-rv].in{opacity:1;transform:none}
 [data-rv=mask].in{clip-path:inset(0)}
 /* split words: each word rises out of its own mask */
-.w-wrap{display:inline-block;vertical-align:bottom;clip-path:inset(-.4em -.35em 0 -.35em);padding-bottom:.18em;margin-bottom:-.18em}
+.w-wrap{display:inline-block;vertical-align:baseline;clip-path:inset(-.4em -.35em 0 -.35em);padding-bottom:.18em;margin-bottom:-.18em}
 .w-word{display:inline-block;transform:translateY(110%);transition:transform .9s var(--e-p3);transition-delay:calc(var(--wi,0)*45ms);will-change:transform}
 .split-in .w-word{transform:none}
 

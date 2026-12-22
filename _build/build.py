@@ -43,10 +43,17 @@ def keep_names(h):
     return h[:cut] + ''.join(out)
 
 
+# old addresses keep working: each one forwards to the page that replaced it
+MOVED = {'services.html': 'skills.html', 'service-ux-web.html': 'skill-ux-web.html', 'service-ads-local.html': 'skill-design-brand.html',
+         'service-social-content.html': 'skill-social-content.html', 'service-ai-automation.html': 'skill-ai-automation.html',
+         'service-brand-partnerships.html': 'skill-brand-partnerships.html', 'cookies.html': 'privacy.html',
+         'note-daily-ad-check.html': 'note-ai-in-marketing.html', 'case-impact-2k26.html': 'case-design.html'}
+
+
 def main():
     pages = {'index.html': b_home.build_home(b_misc.NOTES), 'portfolio.html': b_work.build_work()}
     # search summary for the preview host (ignored by browsers and search engines)
-    pages['index.html'] = pages['index.html'].replace('</title>', '</title>\n<meta name="claude:search" content="A personal portfolio website for a marketer and UX designer. Scroll scenes: a window that flies over a harbour, a fanned deck of skill cards, a ferry that stops at five steps, plus a work archive, case studies and service pages. Like an agency site or an illustrated scrolling portfolio.">', 1)
+    pages['index.html'] = pages['index.html'].replace('</title>', '</title>\n<meta name="claude:search" content="A personal portfolio website for a marketer and UX designer. Scroll scenes: a window that flies over a harbour, a fanned deck of skill cards, a ferry loop with a five-step boarding pass, plus a portfolio, case studies and skill pages. Like an illustrated scrolling portfolio.">', 1)
     pages.update(b_work.build_cases())
     pages.update(b_svc.build_services())
     pages.update(b_misc.build_misc())
@@ -64,7 +71,12 @@ def main():
         with open(os.path.join(ROOT, name), 'w', encoding='utf-8') as f:
             f.write(h)
 
-    missing = []
+    for old, new in MOVED.items():
+        with open(os.path.join(ROOT, old), 'w', encoding='utf-8') as f:
+            f.write(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>This page has moved</title><meta name="robots" content="noindex">'
+                    f'<meta http-equiv="refresh" content="0;url={new}"><link rel="canonical" href="{new}"></head><body><p>This page has moved. <a href="{new}">Open the new page</a></p></body></html>')
+
+    missing = [('moved', n) for n in MOVED.values() if n not in pages]
     for name, h in pages.items():
         for u in refs(h):
             if u and not os.path.exists(os.path.join(ROOT, u)):

@@ -77,9 +77,9 @@ let themed=[];
 function navTheme(){const nav=$('.nav');if(!nav)return;const y=40;let dark=false;
   for(const s of themed){const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y){dark=s.getAttribute('data-theme')==='dark';}}
   nav.classList.toggle('on-dark',dark)}
-function initNav(){themed=$$('[data-theme]');let tick=false;const f=()=>{tick=false;navTheme()};
+function initNav(){themed=$$('[data-theme]');let tick=false;const nv=$('.nav');const f=()=>{tick=false;navTheme();if(nv)nv.classList.toggle('scrolled',scrollY>30)};
   W.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(f)}},{passive:true});
-  W.__navTheme=navTheme;navTheme();setInterval(navTheme,400)}
+  W.__navTheme=navTheme;f();setInterval(navTheme,400)}
 
 /* magnetic buttons: lean toward the cursor, label leans further, a little wiggle when you come close */
 function initMagnetic(){if(!fine||reduce)return;const els=$$('[data-mag]');if(!els.length)return;
@@ -148,7 +148,7 @@ function initModal(){const md=$('.md');if(!md)return;const box=$('.md-box',md),f
   D.addEventListener('keydown',e=>{if(e.key==='Escape'&&md.classList.contains('open'))hide()});
   if(form)form.addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(form),btn=$('button[type=submit]',form);
     const name=String(fd.get('name')||'').trim(),mail=String(fd.get('email')||'').trim(),msg=String(fd.get('message')||'').trim();
-    const subj=encodeURIComponent('Project enquiry from '+(name||'your website')),body=encodeURIComponent((msg||'Hi Joel,')+'\n\n'+name+'\n'+mail);
+    const subj=encodeURIComponent('Hello from '+(name||'your portfolio')),body=encodeURIComponent((msg||'Hi Joel,')+'\n\n'+name+'\n'+mail);
     progress(btn,1100,()=>{W.location.href='mailto:'+form.dataset.to+'?subject='+subj+'&body='+body;md.classList.add('sent')})});
   W.__modal={show,hide};
 }
@@ -184,28 +184,14 @@ function initKip(){const bots=$$('[data-kip]');if(!bots.length)return;let mx=inn
   upd()}
 
 /* scroll pill: nudges you down, then offers the way back up once you are past halfway */
-function initScrollPill(){const b=$('[data-scrl]');if(!b)return;H.classList.add('has-cue');let up=false,shown=false,tick=false;
-  const fb=$('.ft-bottom');let lift=0;
-  const f=()=>{tick=false;const max=D.documentElement.scrollHeight-innerHeight;const y=scrollY;const u=max>0&&y>max*.5;
-    if(fb){const r=fb.getBoundingClientRect(),pr=b.getBoundingClientRect(),base=pr.bottom+lift;const l=r.top<base&&r.bottom>base-pr.height?Math.round(base-r.top+10):0;if(l!==lift){lift=l;b.style.setProperty('--lift',l+'px')}}
+function initScrollPill(){const b=$('[data-scrl]');if(!b)return;let up=false,tick=false;
+  const f=()=>{tick=false;const max=D.documentElement.scrollHeight-innerHeight,u=max>0&&scrollY>max*.5;
     if(u!==up){up=u;b.classList.toggle('up',up);b.setAttribute('aria-label',up?'Back to the top':'Scroll down')}};
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(f)}},{passive:true});
-  const show=()=>{if(!shown){shown=true;b.classList.add('on')}};onReady(()=>setTimeout(show,700));
+  onReady(()=>setTimeout(()=>b.classList.add('on'),700));
   b.addEventListener('click',()=>{if(up)scrollToY(0);else scrollToY(scrollY+innerHeight*.85)});f()}
 
-/* cookie choice: nothing optional loads until Accept; the choice is kept for 12 months and can be changed from the footer */
-const ANALYTICS={cfToken:''}; // Cloudflare Web Analytics token; leave empty and no analytics load at all
-function loadAnalytics(){if(!ANALYTICS.cfToken||$('script[data-cf-beacon]'))return;const sc=D.createElement('script');sc.defer=true;sc.src='https://static.cloudflareinsights.com/beacon.min.js';
-  sc.setAttribute('data-cf-beacon',JSON.stringify({token:ANALYTICS.cfToken}));D.head.appendChild(sc)}
-function initConsent(){const ck=$('.ck');if(!ck)return;const KEY='jv:consent',YEAR=31536e6;
-  const read=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'null');return v&&Date.now()-v.t<YEAR?v.c:null}catch(e){return null}};
-  const save=c=>{try{localStorage.setItem(KEY,JSON.stringify({c,t:Date.now()}))}catch(e){}};
-  const open=()=>{ck.hidden=false;H.classList.add('ck-open');requestAnimationFrame(()=>requestAnimationFrame(()=>ck.classList.add('on')))};
-  const close=()=>{ck.classList.remove('on');H.classList.remove('ck-open');setTimeout(()=>{ck.hidden=true},450)};
-  $$('[data-ck]',ck).forEach(x=>x.addEventListener('click',()=>{const c=x.dataset.ck;save(c);close();if(c==='yes')loadAnalytics()}));
-  $$('[data-cookie-prefs]').forEach(x=>x.addEventListener('click',open));
-  const c=read();if(c==='yes')loadAnalytics();else if(c===null)onReady(()=>setTimeout(open,1300));
-  W.__consent={open,read}}
+
 
 /* skeleton handoff: the shimmer sweep itself uncovers the image */
 function initSkeleton(){$$('.sk img').forEach(img=>{const wrap=img.closest('.sk');const go=()=>{if(wrap.classList.contains('ok'))return;if(reduce){wrap.classList.add('ok');return}wrap.classList.add('rv');const t0=performance.now();
@@ -268,7 +254,7 @@ function startNeedle(a0){const g=$('.nav .brand .cn');if(!g)return;let a=((a0%36
 /* expose helpers to the scene scripts */
 W.JV={clamp,lerp,ramp,io,oc,ss,reduce,fine,$,$$,Smooth,Scrub,whenMedia,loadVideo,scrollToY,glider,progress,store,onReady,kipWave,get lenis(){return lenis}};
 
-function boot(){initLenis();initReveal();initNav();initMagnetic();initMenu();initModal();initFaq();initFooter();initKip();initScrollPill();initConsent();initSkeleton();loader();
+function boot(){initLenis();initReveal();initNav();initMagnetic();initMenu();initModal();initFaq();initFooter();initKip();initScrollPill();initSkeleton();loader();
   $$('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
   const run=f=>{try{f(W.JV)}catch(e){console.error(e)}};
   (W.__scenes||[]).forEach(run);W.__scenes={push:run}}

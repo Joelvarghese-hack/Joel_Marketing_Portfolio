@@ -1,67 +1,66 @@
 """Home page: ferry-window hero with a departures board -> five-skill deck -> recent work -> ferry ride -> FAQ -> notes."""
 import json
-import os
 from b_core import E, mark, eb, img, sk, faq, ARROW, page
 
 WHEEL = [
-    dict(title='Aura Films', ind='Small businesses', res='Live client · ads, website & content', href='case-aura-films.html', img='media/cases/aura/thumb.webp'),
-    dict(title='Bitlane Relocations', ind='Small businesses', res='Client website · design & build', href='case-bitlane.html', img='media/cases/bitlane/thumb.webp'),
-    dict(title='City of Kingston grants portal', ind='Civic & transit', res='UX research & prototype · college project', href='case-city-of-kingston.html', img='media/cases/kingston/thumb.webp'),
-    dict(title='Alchemist · Au-ntourage', ind='Music & arts', res='Sponsorship decks & brand pitches · Mumbai', href='case-alchemist.html', img='media/cases/alchemist/thumb.webp'),
-    dict(title='Sandy Pines Wildlife Centre', ind='Nonprofits', res='Spring fundraiser plan · college project', href='case-sandy-pines.html', img='media/cases/sandy-pines/thumb.webp'),
-    dict(title='Kasador', ind='Music & arts', res='Band marketing plan · college project', href='case-kasador.html', img='media/cases/kasador/thumb.webp'),
+    dict(title='Aura Films', ind='Small businesses', res='Website, social media & content · live', href='case-aura-films.html', img='media/thumbs/aura-films.webp'),
+    dict(title='Bitlane Relocations', ind='Small businesses', res='Website · design & build', href='case-bitlane.html', img='media/thumbs/bitlane.webp'),
+    dict(title='City of Kingston grants portal', ind='Civic & transit', res='UX research & prototype · college project', href='case-city-of-kingston.html', img='media/thumbs/city-of-kingston.webp'),
+    dict(title='Alchemist · Au-ntourage', ind='Music & arts', res='Sponsorship decks & brand pitches · Mumbai', href='case-alchemist.html', img='media/thumbs/alchemist.webp'),
+    dict(title='Sandy Pines Wildlife Centre', ind='Nonprofits', res='Spring fundraiser plan · college project', href='case-sandy-pines.html', img='media/thumbs/sandy-pines.webp'),
+    dict(title='Kasador', ind='Music & arts', res='Band marketing plan · college project', href='case-kasador.html', img='media/thumbs/kasador.webp'),
 ]
 
 DECK = [
-    dict(slug='ux-web', name='UX & web', img='media/svc/ux.webp', alt='Painted desk by a limestone window, a laptop open on a wireframe and sticky notes on the glass',
-         q='Your website looks fine, but people can’t find what they came for.', hd='Pages people can actually <em>use.</em>',
-         d='Research first, then wireframes, then the build. Every page gets one job and a way to check it’s doing it.',
+    dict(slug='ux-web', name='UX & web', img='media/svc/ux.webp', alt='Kip the robot beside a laptop and a board of research notes, Kingston City Hall in the window',
+         q='The site looks fine, but people leave before they find what they came for.', hd='Pages people can actually <em>use.</em>',
+         d='I talk to the people who use it, find where they get stuck, then design and build the page that fixes it.',
          chips=['User interviews', 'Journey maps', 'Wireframes in Figma', 'Usability checks']),
-    dict(slug='ads-local', name='Ads & local', img='media/svc/ads.webp', alt='Painted street corner at dusk with a glowing map pin over a small shop',
-         q='You’re paying for ads but can’t tell what they’re bringing in.', hd='Ads that answer to a <em>number.</em>',
-         d='Meta and Google campaigns with a hard budget cap, a daily spend check and a plain read-out of what moved.',
-         chips=['Meta Ads', 'Google Search ads', 'Local SEO', 'Budget guardrails']),
-    dict(slug='social-content', name='Social & content', img='media/svc/social.webp', alt='Painted desk with a phone on a stand, printed posters and a coffee',
-         q='Your feed goes quiet for weeks, then everything posts at once.', hd='Posts that sound like <em>you.</em>',
-         d='A calendar you can keep, with posters, silent reels and captions written in your voice.',
+    dict(slug='design-brand', name='Design & brand', img='media/svc/design.webp', alt='Kip the robot painting a colourful poster on an easel in a small studio',
+         q='Every poster, post and page looks like it came from a different company.', hd='One look, <em>everywhere.</em>',
+         d='Logos, style guides, posters, stage screens and social graphics that clearly belong together.',
+         chips=['Logos & marks', 'Style guides', 'Posters & print', 'Event screens']),
+    dict(slug='social-content', name='Social & content', img='media/svc/social.webp', alt='Kip the robot filming a croissant with a phone on a tripod and a ring light',
+         q='The feed goes quiet for weeks, then everything posts at once.', hd='Posts that sound like <em>a person.</em>',
+         d='A calendar a team can keep, with posters, silent reels and captions in the brand’s own voice.',
          chips=['Content calendars', 'Reels & posters', 'Copywriting', 'Canva + CapCut']),
-    dict(slug='brand-partnerships', name='Partnerships', img='media/svc/brand.webp', alt='Painted table with two coffee cups, a pitch deck and swatches',
-         q='You want to team up with another brand but don’t know how to pitch it.', hd='Two brands, one <em>story.</em>',
-         d='Audience research, a fair deal framework and a pitch deck that shows both sides what they get.',
-         chips=['Audience research', 'Pitch decks', 'Deal frameworks', 'Launch plans']),
-    dict(slug='ai-automation', name='AI & automation', img='media/svc/ai.webp', alt='Painted night desk with two monitors and a small robot waving between them',
-         q='The same small marketing tasks eat your week.', hd='Busywork that runs <em>itself.</em>',
-         d='Prompt workflows, reports and spend alerts that turn hours of checking into minutes of review.',
-         chips=['Prompt workflows', 'Reporting', 'Spend alerts', 'AI search setup']),
+    dict(slug='brand-partnerships', name='Partnerships', img='media/svc/brand.webp', alt='Kip the robot shaking hands with a shop owner over coffee and a pitch deck',
+         q='A good idea needs a sponsor, or a second brand, to happen.', hd='Two brands, one <em>story.</em>',
+         d='Audience research, sponsorship decks and pitches, from a five-city concert tour to a three-day theatre festival.',
+         chips=['Audience research', 'Sponsorship decks', 'Brand pitches', 'Launch plans']),
+    dict(slug='ai-automation', name='AI & automation', img='media/svc/ai.webp', alt='Kip the robot running a small conveyor belt that sorts letters and blocks',
+         q='The same small marketing jobs eat the whole week.', hd='AI that handles the <em>busywork.</em>',
+         d='Content drafts, images and video, report summaries and AI search setup, with a person checking every result.',
+         chips=['Content workflows', 'AI image & video', 'Report summaries', 'AI search setup']),
 ]
 
 WORK = [  # home "recent work" chrome-tab cards
     dict(href='case-aura-films.html', url='itsaurafilms.com', img='media/cases/aura/hero.webp', vid='media/cases/aura/hero.mp4', logo='media/cases/aura/logo-white.webp', alt='The Aura Films photo reel with the studio logo',
-         tag='Live client', title='Aura Films', desc='Ads, website and social for a Kingston photography studio, run on a fixed budget with a daily spend check.'),
-    dict(href='case-bitlane.html', url='bitlane · preview', img='media/cases/bitlane/thumb.webp', alt='The Bitlane Relocations website on a laptop and a phone',
-         tag='Client website', title='Bitlane Relocations', desc='A dark, premium website for a Kingston moving company, designed and built with AI-assisted coding.'),
-    dict(href='case-city-of-kingston.html', url='student concept · grants portal', img='media/cases/kingston/thumb.webp', alt='Kingston City Hall with the City crest and the grants portal prototype',
+         tag='Live now', title='Aura Films', desc='The website, social media and posts for a Kingston photography studio, all in one look and one voice.'),
+    dict(href='case-bitlane.html', url='bitlane · preview', img='media/thumbs/bitlane.webp', alt='The Bitlane Relocations website on a laptop and a phone',
+         tag='Website', title='Bitlane Relocations', desc='A calm, dark website for a Kingston relocation company, designed and built with AI-assisted coding.'),
+    dict(href='case-city-of-kingston.html', url='student concept · grants portal', img='media/thumbs/city-of-kingston.webp', alt='Kingston City Hall with the City crest and the grants portal prototype',
          tag='UX research · college', title='City of Kingston', desc='A focus group, an 11-phase journey map and a 10-screen prototype for a grants process spread across five tools.'),
-    dict(href='case-alchemist.html', url='case file · agency work', img='media/cases/alchemist/thumb.webp', alt='Alchemist and Au-ntourage logos with sponsorship proposal covers',
+    dict(href='case-alchemist.html', url='case file · agency work', img='media/thumbs/alchemist.webp', alt='Alchemist and Au-ntourage logos with sponsorship proposal covers',
          tag='Agency · Mumbai', title='Alchemist · Au-ntourage', desc='Sponsorship decks for the Anoushka Shankar India Tour 2024 and the Delhi Theatre Festival, plus brand pitches.'),
 ]
 
 STOPS = [
-    dict(title='Discover', note='Week 1', side='r',
-         desc='I learn your audience, your numbers and what’s already working before I touch a single page or ad.',
-         get='A one-page brief: the audience, the goal and the number we’ll track.'),
-    dict(title='Design', note='Week 2', side='l',
-         desc='Journey maps and wireframes for the path people actually take, with the real copy roughed in.',
-         get='Wireframes and a content plan you can react to.'),
-    dict(title='Build', note='Weeks 3 and 4', side='r',
-         desc='Pages, posters, reels and ad sets get made, and each piece is tracked from the first day.',
-         get='Live pages and campaigns, tracked from day one.'),
-    dict(title='Launch', note='Week 5', side='l',
-         desc='A fixed budget with a daily spend check. Nothing is spent without your OK.',
-         get='A launch checklist and a daily budget check.'),
-    dict(title='Grow', note='Ongoing', side='r',
-         desc='A plain monthly read-out: what moved, what didn’t, and what we try next.',
-         get='A monthly read-out and clear next steps.'),
+    dict(title='Discover', note='Week 1',
+         desc='I start with the audience, the numbers and what’s already been tried. Questions first, opinions later.',
+         get='A one-page brief: who it’s for, the goal and how we’ll know it worked.'),
+    dict(title='Design', note='Week 2',
+         desc='Journey maps, wireframes and rough layouts, with the real words in them from the start.',
+         get='Something the team can react to early, while changes are easy.'),
+    dict(title='Build', note='Weeks 3 and 4',
+         desc='Pages, posters, reels and captions get made, in one look and one voice.',
+         get='Finished work, ready for review.'),
+    dict(title='Launch', note='Week 5',
+         desc='Links, spelling, phone sizes and alt text all get checked before anything goes live.',
+         get='A launch checklist with every box ticked.'),
+    dict(title='Grow', note='Ongoing',
+         desc='I read the numbers, say plainly what moved and what didn’t, and choose the next thing to try.',
+         get='A short read-out and a clear next step.'),
 ]
 
 BOAT = ('<svg viewBox="0 0 34 19" aria-hidden="true"><path d="M1.5 11.5h31l-4 6.2H5.2z" fill="#f4f0e7"/>'
@@ -70,14 +69,12 @@ BOAT = ('<svg viewBox="0 0 34 19" aria-hidden="true"><path d="M1.5 11.5h31l-4 6.
         '<rect x="16.4" y="0" width="3.6" height="3.6" fill="#e1531e"/><rect x="16.4" y="1.3" width="3.6" height="1" fill="#f4f0e7"/></svg>')
 
 HOME_FAQ = [
-    ('Are you freelance, or looking for a full-time role?', 'Both are open. I take on project work for small businesses, and I’m open to full-time marketing, UX and business development roles in Ontario.'),
-    ('Which of these projects were for paying clients?', 'Aura Films is a live client, and Bitlane Relocations is a client website still in preview. The City of Kingston, Kingston Transit, Sandy Pines and Kasador projects were done in my St. Lawrence College programs. The sponsorship decks and brand pitches come from my agency role at Alchemist in Mumbai, and IMPACT 2K26 was design work for a church camp. Every case study says which is which.'),
-    ('What does a small project look like?', 'Usually one problem with one number attached: more booking enquiries, a clearer path through a website, or a month of posts. I scope it in writing before anything starts.'),
-    ('How do you handle ad budgets?', 'Every campaign gets a hard cap and a daily spend check, and nothing is spent without your sign-off. You see where each dollar went.'),
-    ('Do you work outside Kingston?', 'Yes. I’m based in Kingston and work remotely with people across Ontario.'),
-    ('What tools do you use?', 'Figma and Miro for UX, Meta Ads and Google Ads for paid, Canva, CapCut, Photoshop and Premiere Pro for content, and Claude and Gemini to speed up the busywork.'),
+    ('What kind of role are you looking for?', 'A full-time role in marketing, content, design or UX. I’m strongest where they overlap: I can research the audience, design the page, write the words and make the posts that go with it.'),
+    ('Which of these projects were real, and which were coursework?', 'Aura Films is live: I look after its website, social media and posts. Bitlane Relocations is a client website still in preview. The sponsorship decks and brand pitches come from my agency role at Alchemist in Mumbai. City of Kingston, Kingston Transit, Sandy Pines and Kasador were done in my St. Lawrence College programs. Every case study says which is which.'),
+    ('How do you use AI at work?', 'Every day, as a fast first draft and a second pair of eyes. It helps me draft captions, make images and video, sum up reports and build pages like this one. I check every result before anyone else sees it.'),
+    ('Which tools do you work in?', 'Figma and Miro for UX. Photoshop, Premiere Pro, Canva and CapCut for design and content. Hootsuite for planning posts. Claude, Claude Code and Gemini for AI work.'),
+    ('Where are you based?', 'Kingston, Ontario. On site, hybrid and remote all work for me.'),
 ]
-
 
 
 GLINTS = [(6, 80, 3), (14, 86, 4), (23, 92, 3.5), (31, 83, 2.5), (9, 95, 4), (36, 90, 3), (44, 96, 3.5), (55, 78.5, 2.5), (58, 84, 3), (27, 77.5, 2), (48, 87, 2.5), (18, 99, 3)]
@@ -161,9 +158,9 @@ def hero():
 <div class="hx-haze" data-hx="haze"></div>
 <picture><source media="(max-aspect-ratio: 4/5)" srcset="media/hero/cabin-p.webp" width="1080" height="1920"><img class="hx-win" data-hx="win" src="media/hero/cabin.webp" srcset="media/hero/cabin-1280.webp 1280w, media/hero/cabin.webp 1920w" sizes="(min-aspect-ratio:1/1) 100vw, 180vh" alt="A ferry cabin window looking out at a departures board on a Kingston pier" decoding="async"></picture>
 <div class="hx-copy" data-hx="copy"><h1>Marketing you can see <em>working.</em></h1>
-<p class="hx-sub">I’m Joel, a Kingston-based marketer and UX designer. I plan the ads, shape the website and write the posts, then check what actually moved.</p>
-<div class="hx-ctas"><a class="hx-go" href="#start" data-mag><span class="lbl">Work with me →</span></a><a class="hx-ghost" href="portfolio.html">See my portfolio</a></div>
-<p class="hx-loc"><i aria-hidden="true"></i><b>Kingston, Ontario</b><span class="sep" aria-hidden="true">·</span><span class="open">Open to roles and projects</span></p></div>
+<p class="hx-sub">I’m Joel, a marketer and UX designer in Kingston. I research the audience, design the page, write the words and make the posts that go with it.</p>
+<div class="hx-ctas"><a class="hx-go" href="portfolio.html" data-mag><span class="lbl">See my work →</span></a><a class="hx-ghost" href="#start">Let’s talk</a></div>
+<p class="hx-loc"><i aria-hidden="true"></i><b>Kingston, Ontario</b><span class="sep" aria-hidden="true">·</span><span class="open">Open to full-time roles</span></p></div>
 </div>
 <p class="hx-beat" data-hx="beat" aria-hidden="true"></p>
 <div class="hx-big" data-hx="big" aria-hidden="true">{mark(big=True)}</div>
@@ -193,15 +190,15 @@ def deck():
             f'<div class="kd-art">{img(c["img"], c["alt"], 800, 1000, extra=" draggable=\"false\"")}</div><div class="kd-shade"></div><div class="kd-dim"></div>'
             f'<button class="kd-tab" type="button" aria-expanded="{"true" if i == 0 else "false"}" aria-controls="kd-c{i}"><b>{i+1:02d}</b><span>{E(c["name"])}</span><i aria-hidden="true">+</i></button>'
             f'<div class="kd-ct" id="kd-c{i}"{"" if i == 0 else " inert"}><div class="kd-in"><p class="kd-lab"><b>Card {i+1} of {n}</b> · {E(c["name"])}</p>'
-            f'<p class="kd-bf">Best for</p><p class="kd-q">{E(c["q"])}</p><h3 class="kd-h">{c["hd"]}</h3><p class="kd-d">{E(c["d"])}</p>'
-            f'<ul class="kd-chips" aria-label="What you get">{chips}</ul>'
-            f'<p class="kd-cta"><a class="kd-go" href="service-{c["slug"]}.html" data-mag><span class="lbl">Explore {E(c["name"])} <i aria-hidden="true">→</i></span></a></p></div></div></li>')
+            f'<p class="kd-bf">When it helps</p><p class="kd-q">{E(c["q"])}</p><h3 class="kd-h">{c["hd"]}</h3><p class="kd-d">{E(c["d"])}</p>'
+            f'<ul class="kd-chips" aria-label="What’s in it">{chips}</ul>'
+            f'<p class="kd-cta"><a class="kd-go" href="skill-{c["slug"]}.html" data-mag><span class="lbl">Explore {E(c["name"])} <i aria-hidden="true">→</i></span></a></p></div></div></li>')
     segs = ''.join('<span class="kd-seg"><i></i></span>' for _ in range(n))
     return f'''<section class="kd" id="skills" data-theme="light" aria-labelledby="kd-h2"><div class="kd-stage">
 <div class="kd-hd"><h2 class="kd-h2" id="kd-h2" data-split>What I do, card <em>by card.</em></h2>
-<p class="kd-lead" data-rv>UX, ads, content, partnerships and AI, each one handing off to the next. Hire me for one card or the whole hand.</p></div>
-<ol class="kd-row" aria-label="The five skills">{"".join(cards)}</ol>
-<div class="kd-rail"><span class="kd-num" aria-live="polite"><b>Card 1</b> of {n}</span><span class="kd-segs" aria-hidden="true">{segs}</span><span class="kd-hint" aria-hidden="true">Scroll, or tap a card</span></div>
+<p class="kd-lead" data-rv>Five skills that hand off to each other. Research shapes the page, design gives it a look, and content and AI keep it moving.</p></div>
+<div class="kd-track"><div class="kd-pin"><ol class="kd-row" aria-label="The five skills">{"".join(cards)}</ol></div></div>
+<div class="kd-rail"><span class="kd-num" aria-live="polite"><b>Card 1</b> of {n}</span><span class="kd-segs" aria-hidden="true">{segs}</span><span class="kd-hint" aria-hidden="true">Scroll, or pick a card</span></div>
 </div></section>'''
 
 
@@ -212,7 +209,7 @@ def wk_media(w):
     return img(w["img"], w["alt"], 1600, 1000)
 
 
-def work_cards(items, title='Four projects, told <em>straight.</em>', lead='A live client, a client website, a City research project and agency work from Mumbai. The rest are filed in the archive.', eyebrow='From the portfolio', all_link=True):
+def work_cards(items, title='Four projects, told <em>straight.</em>', lead='A live studio, a relocation website, a City research project and agency work from Mumbai. The rest are in the portfolio.', eyebrow='From the portfolio', all_link=True):
     lis = []
     for i, w in enumerate(items):
         lis.append(f'<li class="wk-c wk-c{i%4}"><a class="wk-card" href="{w["href"]}"><span class="wk-frame"><span class="wk-bar" aria-hidden="true"><i></i><i></i><i></i><span class="wk-url">{E(w["url"])}</span></span>'
@@ -225,34 +222,26 @@ def work_cards(items, title='Four projects, told <em>straight.</em>', lead='A li
             f'<ul class="wk-grid">{"".join(lis)}</ul></div></section>')
 
 
-# the ride film: frame numbers of the start and of each stop come from the encode step (media/ride/ride.json)
+# the ferry film is one seamless loop; phones and portrait tablets get the 9:16 cut
 RIDE_PQ = '(max-aspect-ratio: 4/5)'
-RIDE_T = dict(lead=.35, leg=1, hold=.55, end=.8, fade=.18)
 
 
 def ride():
     n = len(STOPS)
-    cut = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'media', 'ride', 'ride.json')))
-    tall = 'p' in cut   # phones and portrait tablets get the 9:16 film once it exists
-    units = RIDE_T['lead'] + n * RIDE_T['leg'] + (n - 1) * RIDE_T['hold'] + RIDE_T['end']
-    data = json.dumps(dict(t=RIDE_T, stops=[dict(title=s['title'], note=s['note'], desc=s['desc'], get=s['get'], side=s['side']) for s in STOPS], **cut), ensure_ascii=False)
+    data = json.dumps(STOPS, ensure_ascii=False)
     s0 = STOPS[0]
-    buoys = ''.join(f'<span class="rd-buoy" style="--x:{(i + 1) * 100 / n:g}%"><em>{s["title"]}</em></span>' for i, s in enumerate(STOPS))
-    lst = ''.join(f'<li><div class="rd-li-art">{img(f"media/ride/st{i + 1}.webp", "", 640, 367)}</div><div><small>{E(s["note"])}</small><b>{i + 1:02d} · {E(s["title"])}</b>'
-                  f'<p>{E(s["desc"])}</p><p><b>You get:</b> {E(s["get"])}</p></div></li>' for i, s in enumerate(STOPS))
-    poster = (f'<source media="{RIDE_PQ}" srcset="media/ride/poster-p.webp" width="720" height="1256">' if tall else '')
-    srcs = ((f'<source data-src="media/ride/ride-p.mp4" type="video/mp4" media="{RIDE_PQ}">' if tall else '')
-            + '<source data-src="media/ride/ride-480.mp4" type="video/mp4" media="(max-width: 900px) and (max-height: 500px)"><source data-src="media/ride/ride.mp4" type="video/mp4">')
+    buoys = ''.join(f'<span class="rd-buoy" style="--x:{4 + (i + .5) * 92 / n:g}%"><em>{s["title"]}</em></span>' for i, s in enumerate(STOPS))
+    lst = ''.join(f'<li><div><small>{E(s["note"])}</small><b>{i + 1:02d} · {E(s["title"])}</b>'
+                  f'<p>{E(s["desc"])}</p><p><b>What comes out:</b> {E(s["get"])}</p></div></li>' for i, s in enumerate(STOPS))
     return f'''<header class="rd-intro" data-theme="light"><div class="rd-intro-in"><div class="rd-intro-l"><h2 class="rd-intro-h" data-split>Same route, <em>every</em> project.</h2></div>
-<p class="rd-intro-sub" data-rv>Like the Wolfe Island ferry, it runs on a timetable. Here is mine, stop by stop.</p></div></header>
-<section class="rd" style="--units:{units:g}" data-theme="light"{f' data-pq="{RIDE_PQ}"' if tall else ''} aria-label="How I work, step by step"><div class="rd-stage" data-rd="stage">
-<div class="rd-film" aria-hidden="true"><picture>{poster}<img src="media/ride/poster.webp" alt="" width="1256" height="720" loading="lazy" decoding="async" draggable="false"></picture>
-<video class="rd-vid" data-rd="video" muted playsinline preload="none">{srcs}</video></div>
-<article class="rd-card{" l" if s0["side"] == "l" else ""}" data-rd="card" aria-live="polite"><div class="rd-main"><p class="rd-top"><span aria-hidden="true">Boarding pass</span><span aria-hidden="true">Kingston, ON</span></p>
+<p class="rd-intro-sub" data-rv>Like the Wolfe Island ferry, I run on a timetable. Here it is, stop by stop.</p></div></header>
+<section class="rd" data-theme="light" data-pq="{RIDE_PQ}" aria-label="How I work, step by step"><div class="rd-stage" data-rd="stage">
+<div class="rd-film" aria-hidden="true"><picture><source media="{RIDE_PQ}" srcset="media/ride/poster-p.webp" width="720" height="1280"><img src="media/ride/poster.webp" alt="" width="1280" height="720" decoding="async" draggable="false"></picture>
+<video class="rd-vid" data-rd="video" muted loop playsinline preload="none" data-l="media/ride/loop.mp4" data-s="media/ride/loop-480.mp4" data-p="media/ride/loop-p.mp4"></video></div>
+<article class="rd-card" data-rd="card" aria-live="polite"><div class="rd-main"><p class="rd-top"><span aria-hidden="true">Boarding pass</span><span aria-hidden="true">Kingston, ON</span></p>
 <h3 data-rd="title">{s0["title"]}</h3><dl class="rd-fields"><div><dt>Stop</dt><dd data-rd="no">01 of {n:02d}</dd></div><div><dt>When</dt><dd data-rd="when">{E(s0["note"])}</dd></div></dl>
-<p class="rd-desc" data-rd="desc">{E(s0["desc"])}</p></div><div class="rd-stub"><p class="rd-get"><b>You get</b><span data-rd="get">{E(s0["get"])}</span></p><i class="rd-bar" aria-hidden="true"></i></div></article>
-<div class="rd-route" aria-hidden="true"><div class="rd-line" data-rd="line"><i class="rd-dots"></i><i class="rd-dots rd-done" data-rd="done"></i><i class="rd-start"></i>{buoys}<b class="rd-boat" data-rd="boat">{BOAT}</b></div></div>
-<div class="rd-hint" data-rd="hint" aria-hidden="true">All aboard <span>↓</span></div></div>
+<p class="rd-desc" data-rd="desc">{E(s0["desc"])}</p></div><div class="rd-stub"><p class="rd-get"><b>What comes out</b><span data-rd="get">{E(s0["get"])}</span></p><i class="rd-bar" aria-hidden="true"></i></div></article>
+<div class="rd-route" aria-hidden="true"><div class="rd-line" data-rd="line"><i class="rd-dots"></i><i class="rd-dots rd-done" data-rd="done"></i><i class="rd-start"></i>{buoys}<b class="rd-boat" data-rd="boat">{BOAT}</b></div></div></div>
 <ol class="rd-list">{lst}</ol>
 <script type="application/json" data-rd="data">{data}</script></section>'''
 
@@ -267,7 +256,7 @@ def notes_section(notes):
                      f'<div class="nt-body"><span class="nt-meta"><span class="nt-chip">{n["chip"]}</span><span class="nt-rt">{n["rt"]} min read</span></span><h3 class="nt-title">{n["title"]}</h3><p class="nt-ex">{E(n["ex"])}</p></div>'
                      f'<span class="nt-go" aria-hidden="true">{ARROW}</span></a></li>')
     return (f'<section class="nt" data-theme="light" aria-labelledby="nt-h"><div class="wrap"><header class="sh-head"><div class="sh-head-l">{eb("Insights")}'
-            f'<h2 class="sh-h2" id="nt-h" data-split>Notes from the <em>desk.</em></h2><p class="sh-lead" data-rv>Short, useful write-ups from live work, class projects and research.</p></div>'
+            f'<h2 class="sh-h2" id="nt-h" data-split>Notes from the <em>desk.</em></h2><p class="sh-lead" data-rv>Short, useful write-ups on marketing, design and AI, with the sources linked.</p></div>'
             f'<a class="pill-link" href="insights.html" data-rv><span>All notes</span><span class="ar">→</span></a></header>'
             f'<ul class="nt-grid" style="--areas:\'a a b c\' \'a a b c\'">{"".join(tiles)}</ul></div></section>')
 
@@ -277,9 +266,9 @@ def build_home(notes):
         "@context": "https://schema.org", "@type": "Person", "name": "Joel Varghese",
         "jobTitle": "Marketer and UX designer", "address": {"@type": "PostalAddress", "addressLocality": "Kingston", "addressRegion": "ON", "addressCountry": "CA"},
         "sameAs": ["https://www.linkedin.com/in/joel-varghese-604a51184/"],
-        "knowsAbout": ["Digital marketing", "UX design", "Meta Ads", "Google Ads", "Local SEO", "Social media content", "Brand partnerships", "Marketing automation"],
+        "knowsAbout": ["Digital marketing", "UX design", "Graphic design", "Brand identity", "Social media content", "Copywriting", "Brand partnerships", "AI in marketing"],
         "alumniOf": [{"@type": "CollegeOrUniversity", "name": "St. Lawrence College"}, {"@type": "CollegeOrUniversity", "name": "University of Mumbai"}],
     }
     extra = f'<script type="application/ld+json">{json.dumps(person, ensure_ascii=False)}</script>\n'
     body = '\n'.join([hero(), deck(), work_cards(WORK), ride(), faq(HOME_FAQ), notes_section(notes)])
-    return page('index.html', 'Joel Varghese · Marketing you can see working', 'Kingston-based marketer and UX designer. Ads, websites, social content and automation, checked against real numbers.', body, extra)
+    return page('index.html', 'Joel Varghese · Marketing you can see working', 'Marketer and UX designer in Kingston, Ontario. Research, websites, design, social content and AI, shown in full case studies.', body, extra)

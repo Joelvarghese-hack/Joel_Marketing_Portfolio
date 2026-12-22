@@ -77,9 +77,9 @@ let themed=[];
 function navTheme(){const nav=$('.nav');if(!nav)return;const y=40;let dark=false;
   for(const s of themed){const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y){dark=s.getAttribute('data-theme')==='dark';}}
   nav.classList.toggle('on-dark',dark)}
-function initNav(){themed=$$('[data-theme]');let tick=false;const f=()=>{tick=false;navTheme()};
+function initNav(){themed=$$('[data-theme]');let tick=false;const nv=$('.nav');const f=()=>{tick=false;navTheme();if(nv)nv.classList.toggle('scrolled',scrollY>30)};
   W.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(f)}},{passive:true});
-  W.__navTheme=navTheme;navTheme();setInterval(navTheme,400)}
+  W.__navTheme=navTheme;f();setInterval(navTheme,400)}
 
 /* magnetic buttons: lean toward the cursor, label leans further, a little wiggle when you come close */
 function initMagnetic(){if(!fine||reduce)return;const els=$$('[data-mag]');if(!els.length)return;
@@ -148,7 +148,7 @@ function initModal(){const md=$('.md');if(!md)return;const box=$('.md-box',md),f
   D.addEventListener('keydown',e=>{if(e.key==='Escape'&&md.classList.contains('open'))hide()});
   if(form)form.addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(form),btn=$('button[type=submit]',form);
     const name=String(fd.get('name')||'').trim(),mail=String(fd.get('email')||'').trim(),msg=String(fd.get('message')||'').trim();
-    const subj=encodeURIComponent('Project enquiry from '+(name||'your website')),body=encodeURIComponent((msg||'Hi Joel,')+'\n\n'+name+'\n'+mail);
+    const subj=encodeURIComponent('Hello from '+(name||'your portfolio')),body=encodeURIComponent((msg||'Hi Joel,')+'\n\n'+name+'\n'+mail);
     progress(btn,1100,()=>{W.location.href='mailto:'+form.dataset.to+'?subject='+subj+'&body='+body;md.classList.add('sent')})});
   W.__modal={show,hide};
 }
@@ -184,28 +184,14 @@ function initKip(){const bots=$$('[data-kip]');if(!bots.length)return;let mx=inn
   upd()}
 
 /* scroll pill: nudges you down, then offers the way back up once you are past halfway */
-function initScrollPill(){const b=$('[data-scrl]');if(!b)return;H.classList.add('has-cue');let up=false,shown=false,tick=false;
-  const fb=$('.ft-bottom');let lift=0;
-  const f=()=>{tick=false;const max=D.documentElement.scrollHeight-innerHeight;const y=scrollY;const u=max>0&&y>max*.5;
-    if(fb){const r=fb.getBoundingClientRect(),pr=b.getBoundingClientRect(),base=pr.bottom+lift;const l=r.top<base&&r.bottom>base-pr.height?Math.round(base-r.top+10):0;if(l!==lift){lift=l;b.style.setProperty('--lift',l+'px')}}
+function initScrollPill(){const b=$('[data-scrl]');if(!b)return;let up=false,tick=false;
+  const f=()=>{tick=false;const max=D.documentElement.scrollHeight-innerHeight,u=max>0&&scrollY>max*.5;
     if(u!==up){up=u;b.classList.toggle('up',up);b.setAttribute('aria-label',up?'Back to the top':'Scroll down')}};
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(f)}},{passive:true});
-  const show=()=>{if(!shown){shown=true;b.classList.add('on')}};onReady(()=>setTimeout(show,700));
+  onReady(()=>setTimeout(()=>b.classList.add('on'),700));
   b.addEventListener('click',()=>{if(up)scrollToY(0);else scrollToY(scrollY+innerHeight*.85)});f()}
 
-/* cookie choice: nothing optional loads until Accept; the choice is kept for 12 months and can be changed from the footer */
-const ANALYTICS={cfToken:''}; // Cloudflare Web Analytics token; leave empty and no analytics load at all
-function loadAnalytics(){if(!ANALYTICS.cfToken||$('script[data-cf-beacon]'))return;const sc=D.createElement('script');sc.defer=true;sc.src='https://static.cloudflareinsights.com/beacon.min.js';
-  sc.setAttribute('data-cf-beacon',JSON.stringify({token:ANALYTICS.cfToken}));D.head.appendChild(sc)}
-function initConsent(){const ck=$('.ck');if(!ck)return;const KEY='jv:consent',YEAR=31536e6;
-  const read=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'null');return v&&Date.now()-v.t<YEAR?v.c:null}catch(e){return null}};
-  const save=c=>{try{localStorage.setItem(KEY,JSON.stringify({c,t:Date.now()}))}catch(e){}};
-  const open=()=>{ck.hidden=false;H.classList.add('ck-open');requestAnimationFrame(()=>requestAnimationFrame(()=>ck.classList.add('on')))};
-  const close=()=>{ck.classList.remove('on');H.classList.remove('ck-open');setTimeout(()=>{ck.hidden=true},450)};
-  $$('[data-ck]',ck).forEach(x=>x.addEventListener('click',()=>{const c=x.dataset.ck;save(c);close();if(c==='yes')loadAnalytics()}));
-  $$('[data-cookie-prefs]').forEach(x=>x.addEventListener('click',open));
-  const c=read();if(c==='yes')loadAnalytics();else if(c===null)onReady(()=>setTimeout(open,1300));
-  W.__consent={open,read}}
+
 
 /* skeleton handoff: the shimmer sweep itself uncovers the image */
 function initSkeleton(){$$('.sk img').forEach(img=>{const wrap=img.closest('.sk');const go=()=>{if(wrap.classList.contains('ok'))return;if(reduce){wrap.classList.add('ok');return}wrap.classList.add('rv');const t0=performance.now();
@@ -268,7 +254,7 @@ function startNeedle(a0){const g=$('.nav .brand .cn');if(!g)return;let a=((a0%36
 /* expose helpers to the scene scripts */
 W.JV={clamp,lerp,ramp,io,oc,ss,reduce,fine,$,$$,Smooth,Scrub,whenMedia,loadVideo,scrollToY,glider,progress,store,onReady,kipWave,get lenis(){return lenis}};
 
-function boot(){initLenis();initReveal();initNav();initMagnetic();initMenu();initModal();initFaq();initFooter();initKip();initScrollPill();initConsent();initSkeleton();loader();
+function boot(){initLenis();initReveal();initNav();initMagnetic();initMenu();initModal();initFaq();initFooter();initKip();initScrollPill();initSkeleton();loader();
   $$('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
   const run=f=>{try{f(W.JV)}catch(e){console.error(e)}};
   (W.__scenes||[]).forEach(run);W.__scenes={push:run}}
@@ -308,7 +294,7 @@ if(D.readyState==='complete')setTimeout(start,0);else{D.addEventListener('DOMCon
   const ART={w:{W:1920,H:1080,x:1000,y:230,s:1},p:{W:900,H:1600,x:382,y:252,s:.8}};
   const mqArt=W.matchMedia('(max-aspect-ratio: 4/5)'),mqTall=W.matchMedia('(max-aspect-ratio: 1/1)');
   let Wd=0,Ht=0,fcx=0,fcy=0,fW=1,fH=1,S=5,tall=false,TX=[0,0,0,0],cbox=null,FR={l:0,t:0,r:0,b:0},CK={x:0,y:0,rd:0,rr:0},LPS=[];
-  let CWb=300,CHb=188,slot=[],wc=300,ws=200,cw=230,R=900,stepPx=260,stepDeg=17;
+  let WY=300,CWb=300,CHb=188,slot=[],wc=300,ws=200,cw=230,R=900,stepPx=260,stepDeg=17;
   function measure(){
     Wd=stage.clientWidth;Ht=stage.clientHeight;tall=mqTall.matches;
     const A=mqArt.matches?ART.p:ART.w,ar=A.W/A.H,bw=Math.max(Wd,Ht*ar),bh=Math.max(Ht,Wd/ar),bx=(Wd-bw)/2,by=(Ht-bh)/2,u=bw/A.W,k=u*A.s;
@@ -334,6 +320,12 @@ if(D.readyState==='complete')setTimeout(start,0);else{D.addEventListener('DOMCon
       slot=[[.5,.25],[.765,.52],[.5,.79],[.235,.52]];stepPx=R*Math.sin(stepDeg*Math.PI/180)}
     else{wc=Math.min(.74*Wd,.36*Ht/.625);ws=wc*.86;cw=Math.min(.4*Wd,.2*Ht/.625);R=0;
       slot=[[.29,.33],[.71,.33],[.71,.55],[.29,.55]];stepPx=Wd*.8}
+    /* free space: from under the filter chips to the bottom (desktop) or to the project text (phones) */
+    {const hd=$('.hx-head',ui),top=hd.offsetTop+hd.offsetHeight+(tall?18:34);
+      const bot=tall?panel.offsetTop-18:panel.offsetTop-18,ctl=tall?64:0,room=Math.max(120,bot-top-ctl);
+      if(tall)wc=Math.min(.86*Wd,room/.625);else{const drop=R*(1-Math.cos(2*stepDeg*Math.PI/180));wc=Math.min(.31*Wd,Math.max(.2*Wd,(room-drop*.62)/.625))}
+      ws=wc*(tall?.86:.68);if(!tall)cw=Math.min(cw,wc*.76);
+      WY=top+(tall?Math.max(wc*.625,Math.min(room,wc*.625))/2+Math.max(0,(room-wc*.625)/2):wc*.3125+10);put(ui,'--wy',f2(WY)+'px')}
     CWb=wc;CHb=wc*.625;put(ui,'--chh',f2(CHb/2)+'px');
     put(cardsEl,'--cw',f2(CWb)+'px');put(cardsEl,'--ch',f2(CHb)+'px');put(cardsEl,'--cr',f2(Math.max(8,CWb*.035))+'px');
     morph.setAttribute('viewBox',`0 0 ${Wd} ${Ht}`);
@@ -386,8 +378,8 @@ if(D.readyState==='complete')setTimeout(start,0);else{D.addEventListener('DOMCon
   const match=i=>!cur||DATA[i].ind===cur;
   function wheelAt(i,p){const off=wrap(i-p),a=Math.abs(off);
     if(!tall){const r=off*stepDeg*Math.PI/180;
-      return {x:Wd/2+Math.sin(r)*R,y:Ht*1.5-Math.cos(r)*R,w:lerp(wc,ws,Math.min(1,a)),rot:off*stepDeg*.55,op:a<=2?1:clamp(3-a,0,1),z:100-Math.round(a*10)}}
-    return {x:Wd/2+off*Wd*.8,y:Ht*.42,w:lerp(wc,ws,Math.min(1,a)),rot:off*2.5,op:a<=1?1:clamp(2-a,0,1),z:100-Math.round(a*10)}}
+      return {x:Wd/2+Math.sin(r)*R,y:WY+R-Math.cos(r)*R,w:lerp(wc,ws,Math.min(1,a)),rot:off*stepDeg*.55,op:a<=2?1:clamp(3-a,0,1),z:100-Math.round(a*10)}}
+    return {x:Wd/2+off*Wd*.92,y:WY,w:lerp(wc,ws,Math.min(1,a)),rot:off*2.5,op:a<=1?1:clamp(2-a,0,1),z:100-Math.round(a*10)}}
   function slotAt(s){return {x:slot[s][0]*Wd,y:slot[s][1]*Ht,w:cw,rot:0,op:1,z:60}}
   function setActive(i){if(i===ai)return;ai=i;const d=DATA[i];
     elNum.textContent=`${String(i+1).padStart(2,'0')} / ${String(N).padStart(2,'0')} · ${d.ind}`;elName.textContent=d.title;elRes.textContent=d.res;elView.href=d.href;
@@ -402,7 +394,7 @@ if(D.readyState==='complete')setTimeout(start,0);else{D.addEventListener('DOMCon
 
   /* ---- render ---- */
   const BEATS=[[T.push1+.05,T.wind0+.3,'01 · Listen','Good marketing starts with one honest <em>question.</em>'],
-    [T.wind0+.3,T.rel0+.3,'02 · Make','Then I build the page, the post and the ad that <em>answer</em> it.'],
+    [T.wind0+.3,T.rel0+.3,'02 · Make','Then I build the page and the posts that <em>answer</em> it.'],
     [T.rel0+.3,T.mor0+.35,'03 · Measure','Every number teaches the next round. Nothing is <em>guesswork.</em>']];
   let tCur=0,wasDark=null;
   const lerpC=(a,b,m)=>`rgb(${Math.round(lerp(a[0],b[0],m))},${Math.round(lerp(a[1],b[1],m))},${Math.round(lerp(a[2],b[2],m))})`;
@@ -525,11 +517,11 @@ if(D.readyState==='complete')setTimeout(start,0);else{D.addEventListener('DOMCon
   measure();render(0);JV.onReady(startFlaps);kick()});
 
 /* Skills: five tall cards in a row. Scrolling opens the next card; a tap on a strip glides the page to that card.
-   Phones get an accordion that a tap opens and closes, one card at a time. */
+   Phones do the same thing top to bottom: every card opens by itself as you scroll, so nothing has to be tapped. */
 (window.__scenes=window.__scenes||[]).push(function(JV){
   const {clamp,io,$,$$,reduce}=JV,W=window;
   const sec=$('.kd');if(!sec)return;
-  const row=$('.kd-row',sec),P=$$('.kd-p',sec),N=P.length;if(!N)return;
+  const track=$('.kd-track',sec)||sec,row=$('.kd-row',sec),P=$$('.kd-p',sec),N=P.length;if(!N)return;
   const tabs=P.map(p=>$('.kd-tab',p)),cts=P.map(p=>$('.kd-ct',p)),segs=$$('.kd-seg i',sec),num=$('.kd-num',sec);
   const mqPh=W.matchMedia('(max-width: 760px)');
   /* scroll map: a short lead-in, then each card holds open before the next one starts to open */
@@ -542,120 +534,66 @@ if(D.readyState==='complete')setTimeout(start,0);else{D.addEventListener('DOMCon
     P.forEach((p,k)=>{const on=k===i;p.classList.toggle('open',on);tabs[k].setAttribute('aria-expanded',on?'true':'false');cts[k].inert=!on});
     if(i>=0)num.innerHTML=`<b>Card ${i+1}</b> of ${N}`}
   function measure(){const m=mqPh.matches;
-    if(m!==ph){ph=m;sec.classList.toggle('acc',ph);
-      P.forEach(p=>{p.style.removeProperty('width');p.style.removeProperty('--o');p.__s={}});
-      if(ph){const k=cur<0?0:cur;cur=-2;setCur(k);return}cur=-2}
-    if(ph)return;
-    const Wr=row.clientWidth,gap=parseFloat(getComputedStyle(row).columnGap)||10;
-    c=Math.max(56,Wr*.07);E=Wr-(N-1)*(c+gap);put(row,'--E',E.toFixed(1)+'px')}
-  function prog(){const r=sec.getBoundingClientRect(),span=r.height-W.innerHeight;return span>0?clamp(-r.top/span,0,1):0}
+    if(m!==ph){ph=m;sec.classList.toggle('acc',ph);P.forEach(p=>{p.style.removeProperty('width');p.style.removeProperty('height');p.__s={}});cur=-2}
+    const cs=getComputedStyle(row),size=ph?row.clientHeight:row.clientWidth,gap=parseFloat(ph?cs.rowGap:cs.columnGap)||8;
+    c=ph?46:Math.max(56,size*.07);E=size-(N-1)*(c+gap);put(row,'--E',E.toFixed(1)+'px')}
+  function prog(){const r=(ph?track:sec).getBoundingClientRect(),span=r.height-W.innerHeight;return span>0?clamp(-r.top/span,0,1):0}
   function posAt(p){const u=clamp((p-LEAD)/SPAN,0,1)*(N-1),k=Math.min(N-2,Math.floor(u)),f=u-k;
     return k+(reduce?(f<.5?0:1):io(clamp((f-HOLD)/(1-2*HOLD),0,1)))}
   const pOf=i=>LEAD+SPAN*i/(N-1);
   function render(pos){
-    P.forEach((p,i)=>{const o=clamp(1-Math.abs(pos-i),0,1);put(p,'width',(c+o*(E-c)).toFixed(2)+'px');put(p,'--o',o.toFixed(4))});
+    P.forEach((p,i)=>{const o=clamp(1-Math.abs(pos-i),0,1);put(p,ph?'height':'width',(c+o*(E-c)).toFixed(2)+'px');put(p,'--o',o.toFixed(4))});
     segs.forEach((s,k)=>put(s,'transform',`scaleX(${clamp(pos-k+1,0,1).toFixed(4)})`));
     setCur(Math.round(pos))}
-  function frame(now){raf=0;if(ph)return;const dt=clamp((now-last)/1000,.001,.05);last=now;
+  function frame(now){raf=0;const dt=clamp((now-last)/1000,.001,.05);last=now;
     const t=prog(),p=reduce?t:sm.step(t,dt);render(posAt(p));
     if(vis&&Math.abs(p-t)>1e-5)raf=requestAnimationFrame(frame)}
-  function kick(){if(!raf&&!ph){last=performance.now();raf=requestAnimationFrame(frame)}}
-  function goCard(i){const r=sec.getBoundingClientRect(),y=W.scrollY+r.top+pOf(i)*(r.height-W.innerHeight);JV.scrollToY(y)}
+  function kick(){if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}}
+  function goCard(i){const r=(ph?track:sec).getBoundingClientRect(),y=W.scrollY+r.top+pOf(i)*(r.height-W.innerHeight);JV.scrollToY(y)}
 
-  tabs.forEach((t,i)=>t.addEventListener('click',()=>{
-    if(ph){setCur(cur===i?-1:i);if(cur<0)tabs[i].setAttribute('aria-expanded','false');return}
-    goCard(i)}));
+  tabs.forEach((t,i)=>t.addEventListener('click',()=>goCard(i)));
   /* keyboard: moving focus onto a strip brings its card open, so focus never sits on a hidden card */
-  row.addEventListener('focusin',e=>{if(ph)return;const t=e.target.closest('.kd-tab');if(!t)return;const i=tabs.indexOf(t);if(i>=0&&i!==cur&&e.target.matches(':focus-visible'))goCard(i)});
+  row.addEventListener('focusin',e=>{const t=e.target.closest('.kd-tab');if(!t)return;const i=tabs.indexOf(t);if(i>=0&&i!==cur&&e.target.matches(':focus-visible'))goCard(i)});
 
   new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)kick()},{rootMargin:'20% 0px'}).observe(sec);
   W.addEventListener('scroll',kick,{passive:true});
   W.addEventListener('resize',()=>{measure();kick()});
   if(mqPh.addEventListener)mqPh.addEventListener('change',()=>{measure();kick()});
-  measure();if(!ph){sm.x=prog();render(posAt(sm.x))}kick()});
+  measure();sm.x=prog();render(posAt(sm.x));kick()});
 
-/* Ferry ride: one scroll-scrubbed film. The camera rides just ahead of the bow, the ferry docks at five stops
-   (left, right, left, right), then passes the camera and its stern pulls into the limestone terminal at sunset.
-   Scroll maps to a frame and every stop is a hold in that mapping, so scrubbing back is exact. */
+/* Ferry ride: the film is one seamless loop that simply plays. Scroll only turns the boarding pass (five stops)
+   and moves the little boat along the route, so nothing in the picture ever jumps. */
 (window.__scenes=window.__scenes||[]).push(function(JV){
 'use strict';
 const root=document.querySelector('.rd');if(!root)return;
 if(JV.reduce){root.classList.add('reduce');return}
-const {clamp:d,io,ss,Scrub}=JV;
-const q=k=>root.querySelector(`[data-rd="${k}"]`);
-const stage=q('stage'),film=root.querySelector('.rd-film'),vid=q('video'),card=q('card'),line=q('line'),done=q('done'),boat=q('boat'),hint=q('hint');
-const D=JSON.parse(q('data').textContent),T=D.t,stops=D.stops,N=stops.length;
-const buoys=Array.from(root.querySelectorAll('.rd-buoy'));
-const f={title:q('title'),no:q('no'),when:q('when'),desc:q('desc'),get:q('get')};
-const pad=n=>String(n).padStart(2,'0');
-
-/* phones and portrait tablets get the tall film, which has its own frame numbers */
-const PQ=root.dataset.pq||'',isP=()=>!!PQ&&matchMedia(PQ).matches;
-let P=isP(),cut=P&&D.p?D.p:D.l;
-const srcs=Array.from(vid.querySelectorAll('source[data-src]')).map(s=>[s.dataset.src,s.media]);
-const scrub=new Scrub(vid,{fps:30,lo:.05,hi:1.2,rate:a=>d(6*a,.5,6)});
-const ready=()=>root.classList.add('vid');
-['loadeddata','seeked','playing'].forEach(e=>vid.addEventListener(e,ready));
-
-/* timeline in scroll units: a short lead-in, then a leg and a hold for each stop */
-const U=T.lead+N*T.leg+(N-1)*T.hold+T.end;
-const ease=t=>t+(ss(t)-t)*.35;            // keep most of the film's own pace, soften the ends
-const pan=k=>k<0?.5:stops[k].side==='r'?0:1;   // the pass sits opposite the dock
-const S={fr:0,k:0,r:0,m:0,x:.5};
-function state(h){let u=h*U;const A=cut.at;
-  if(u<T.lead){S.fr=A[0];S.k=0;S.r=0;S.m=0;S.x=pan(-1);return S}u-=T.lead;
-  for(let k=0;k<N;k++){
-    if(u<T.leg){const t=u/T.leg,e=ease(t);S.fr=A[k]+(A[k+1]-A[k])*e;S.m=(k+e)/N;S.x=pan(k-1)+(pan(k)-pan(k-1))*ss(t);
-      if(k>0&&t<T.fade){S.k=k-1;S.r=1-ss(t/T.fade)}                 // pulling away from the last stop
-      else{S.k=k;S.r=t>1-T.fade?ss((t-1+T.fade)/T.fade):0}            // coming in to the next one
-      return S}
-    u-=T.leg;const hl=k<N-1?T.hold:T.end;
-    if(u<hl||k===N-1){S.fr=A[k+1];S.k=k;S.r=1;S.m=(k+1)/N;S.x=pan(k);return S}
-    u-=hl}
-  return S}
-
-/* write a style only when it changed */
-const memo=new Map();
-function set(el,p,v){let m=memo.get(el);if(!m){m={};memo.set(el,m)}if(m[p]!==v){m[p]=v;el.style[p]=v}}
-
-let shown=-1,lw=1,target=0,dy=30,px='';
-function show(i){const s=stops[i];f.title.textContent=s.title;f.no.textContent=`${pad(i+1)} of ${pad(N)}`;f.when.textContent=s.note;
-  f.desc.textContent=s.desc;f.get.textContent=s.get;card.classList.toggle('l',s.side==='l')}
-function paint(h){
-  const s=state(h);target=(s.fr+.5)/30;
-  if(s.k!==shown){shown=s.k;show(s.k)}
-  const r=s.r,tilt=(1-r)*(stops[shown].side==='l'?-2.2:2.2);
-  set(card,'opacity',r.toFixed(3));set(card,'visibility',r>0?'visible':'hidden');set(card,'pointerEvents',r>.5?'':'none');
-  set(card,'transform',`translate3d(0,${((1-r)*dy).toFixed(1)}px,0) rotate(${tilt.toFixed(2)}deg)`);
-  const x=P?(100*s.x).toFixed(1)+'%':'50%';if(x!==px){px=x;film.style.setProperty('--px',x)}
-  set(done,'clipPath',`inset(0 ${(100-100*s.m).toFixed(2)}% 0 0)`);
-  set(boat,'transform',`translate3d(${(s.m*lw).toFixed(1)}px,0,0)`);
-  buoys.forEach((b,i)=>{const on=s.m>=(i+1)/N-.002,c=r>.5&&i===s.k;
-    if(b.classList.contains('on')!==on)b.classList.toggle('on',on);if(b.classList.contains('cur')!==c)b.classList.toggle('cur',c)});
-  set(hint,'opacity',(1-ss(d(h*U/T.lead,0,1))).toFixed(3))}
-
-let asked=false;
-function measure(){lw=line.clientWidth||1;const p=isP();
-  if(p!==P){P=p;cut=P&&D.p?D.p:D.l;
-    if(asked){const u=(srcs.find(([,m])=>!m||matchMedia(m).matches)||[])[0];if(u){root.classList.remove('vid');scrub.pause();vid.src=u;vid.load()}}}}
-
-let raf=0,on=false,cur=-1,K=-1;
-function frame(){raf=on?requestAnimationFrame(frame):0;
-  const b=root.getBoundingClientRect(),vh=innerHeight,inn=Math.round(1000*io(d(1-b.top/(.9*vh),0,1)))/1000;
-  if(inn!==K){K=inn;stage.style.setProperty('--in',String(inn));stage.classList.toggle('full',inn>=1)}
-  const span=root.offsetHeight-vh,h=span>0?d(-b.top/span,0,1):0;
-  if(h!==cur){cur=h;paint(h)}
-  scrub.set(target)}
-function kick(){if(on&&!raf)raf=requestAnimationFrame(frame)}
-measure();
-if('ResizeObserver' in window)new ResizeObserver(()=>{measure();cur=-1;kick()}).observe(stage);else addEventListener('resize',()=>{measure();cur=-1});
-/* start fetching the film two screens ahead; it arrives as a blob so seeking is instant */
-new IntersectionObserver(([e])=>{if(e.isIntersecting&&!asked){asked=true;JV.whenMedia(()=>JV.loadVideo(vid))}},{rootMargin:'200% 0px'}).observe(root);
-new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on){cur=-1;kick()}else scrub.pause()},{rootMargin:'120px 0px'}).observe(root);
-paint(0);
+const {clamp,ss}=JV,q=k=>root.querySelector(`[data-rd="${k}"]`);
+const vid=q('video'),card=q('card'),line=q('line'),done=q('done'),boat=q('boat');
+const stops=JSON.parse(q('data').textContent),N=stops.length,buoys=Array.from(root.querySelectorAll('.rd-buoy'));
+const f={title:q('title'),no:q('no'),when:q('when'),desc:q('desc'),get:q('get')},pad=n=>String(n).padStart(2,'0');
+/* the loop: the still picture stays underneath until frames are really moving */
+const PQ=matchMedia(root.dataset.pq);let src='';
+function load(){const s=PQ.matches?vid.dataset.p:innerWidth<=900?vid.dataset.s:vid.dataset.l;if(s===src)return;src=s;root.classList.remove('vid');vid.src=s;vid.load()}
+const play=()=>{const p=vid.play();if(p)p.catch(()=>{})};
+vid.muted=true;vid.addEventListener('playing',()=>root.classList.add('vid'));
+PQ.addEventListener&&PQ.addEventListener('change',()=>{if(src){load();if(on)play()}});
+/* scroll */
+let shown=-1,lw=1,cur=-1,on=false,raf=0;const FADE=.14;
+function show(i){shown=i;const s=stops[i];f.title.textContent=s.title;f.no.textContent=`${pad(i+1)} of ${pad(N)}`;f.when.textContent=s.note;f.desc.textContent=s.desc;f.get.textContent=s.get;
+  buoys.forEach((b,k)=>{b.classList.toggle('on',k<=i);b.classList.toggle('cur',k===i)})}
+function paint(h){const u=h*N,k=Math.min(N-1,Math.floor(u)),t=u-k;if(k!==shown)show(k);
+  const a=k===0?1:ss(clamp(t/FADE,0,1)),b=k===N-1?1:ss(clamp((1-t)/FADE,0,1)),r=Math.min(a,b);
+  card.style.opacity=r.toFixed(3);card.style.transform=`translate3d(0,${((1-a)*22-(1-b)*22).toFixed(1)}px,0)`;
+  const m=clamp(.04+h*.92,0,1);done.style.clipPath=`inset(0 ${(100-100*m).toFixed(2)}% 0 0)`;boat.style.transform=`translate3d(${(m*lw).toFixed(1)}px,0,0)`}
+function frame(){raf=on?requestAnimationFrame(frame):0;const b=root.getBoundingClientRect(),span=root.offsetHeight-innerHeight,h=span>0?clamp(-b.top/span,0,1):0;if(h!==cur){cur=h;paint(h)}}
+const measure=()=>{lw=line.clientWidth||1;cur=-1};
+addEventListener('resize',measure);measure();show(0);paint(0);
+new IntersectionObserver(([e])=>{if(e.isIntersecting)load()},{rootMargin:'150% 0px'}).observe(root);
+new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on){load();play();measure();if(!raf)raf=requestAnimationFrame(frame)}else vid.pause()},{rootMargin:'80px 0px'}).observe(root);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&on)play()});
 });
 
-/* Shop scene: fly from the whole city to one shop door, then into the phone screen where the search happens */
+/* Skill film: scrolling moves the camera through the clay scene to a screen, the words type themselves, then the screen fills the page */
 (window.__scenes=window.__scenes||[]).push(function(JV){
 'use strict';
 const root=document.querySelector('.sc');if(!root)return;
@@ -663,7 +601,7 @@ const {clamp:o,ramp:c,ss:d}=JV;
 const q=k=>root.querySelector(`[data-sc="${k}"]`);
 const fly=q('fly'),plate=q('plate'),cam=q('cam'),vid=q('video'),screen=q('screen'),ui=q('screen-ui'),typed=q('typed'),hit=q('hit'),copy=q('copy'),shade=q('shade'),hint=q('hint'),alt=q('alt'),cap=q('cap');
 const alts=Array.from(root.querySelectorAll('[data-sc-alt]'));
-const SD=JSON.parse(root.dataset.screen),SP=root.dataset.screenP?JSON.parse(root.dataset.screenP):SD,PQ=root.dataset.pq||'',QUERY=root.dataset.query||'',DD=parseFloat(root.dataset.door)||5.9,DP=parseFloat(root.dataset.doorP)||DD,PIN=parseFloat(root.dataset.pin)||.5;
+const SD=JSON.parse(root.dataset.screen),SP=root.dataset.screenP?JSON.parse(root.dataset.screenP):SD,PQ=root.dataset.pq||'',QUERY=root.dataset.query||'',DD=parseFloat(root.dataset.door)||5.9,DP=parseFloat(root.dataset.doorP)||DD,PIN=parseFloat(root.dataset.pin)||.5,CONT='cont' in root.dataset;
 // phones (PQ) get the tall 9:16 flight with its own laptop screen rect; the CSS swaps the plate ratio and poster with the same query
 const isP=()=>!!PQ&&matchMedia(PQ).matches;let P=isP(),S=P?SP:SD,DOOR=P?DP:DD;
 const srcs=Array.from(vid.querySelectorAll('source[data-src]')).map(s=>[s.dataset.src,s.media]);let vP=P;
@@ -685,7 +623,7 @@ let pw=0,ph=0,sw=0,sh=0;const measure=()=>{const p=isP();if(p!==P){P=p;S=P?SP:SD
 function paint(e){
   const t=d(c(e,.02,.1));copy.style.opacity=(1-t).toFixed(3);copy.style.transform=`translate3d(0,${(-60*t).toFixed(1)}px,0)`;copy.style.visibility=t>=1?'hidden':'';
   shade.style.opacity=(1-d(c(e,.03,.14))).toFixed(3);hint.style.opacity=(1-d(c(e,0,.03))).toFixed(3);
-  setTime(dur?(e<=.42?DOOR*d(c(e,.04,.42)):e<=.5?DOOR:DOOR+(dur-.05-DOOR)*d(c(e,.5,.74))):0);
+  setTime(!dur?0:CONT?(dur-.05)*d(c(e,.03,.72)):e<=.42?DOOR*d(c(e,.04,.42)):e<=.5?DOOR:DOOR+(dur-.05-DOOR)*d(c(e,.5,.74)));
   const pin=(PIN*100+(50-PIN*100)*d(c(e,.04,.24)))/100,x=o(sw/2-pin*pw,sw-pw,0);plate.style.transform=`translate3d(${x.toFixed(1)}px,-50%,0)`;
   const scW=S.width/100*pw,scH=S.height/100*ph;ui.style.paddingInline=`calc(8cqw + ${Math.max(0,(scW-.92*sw)/2).toFixed(0)}px)`;
   const A=c(e,.74,.8);screen.style.opacity=d(o(A/.4,0,1)).toFixed(3);
@@ -704,7 +642,7 @@ addEventListener('resize',()=>{measure();last=-1});
 measure();paint(prog());
 });
 
-/* Work archive: filter chips (gliding pill), search that unrolls from its icon, grid/list toggle that squashes */
+/* Work archive: folder tabs, search that unrolls from its icon, grid or list view */
 (window.__scenes=window.__scenes||[]).push(function(JV){
 'use strict';
 const root=document.querySelector('.wa');if(!root)return;
@@ -715,7 +653,7 @@ function apply(){let n=0;items.forEach(it=>{const k=(it.dataset.kind||'').split(
     if(show){it.hidden=false;if(!JV.reduce)it.animate([{opacity:0,transform:'translateY(18px) scale(.98)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'})}else it.hidden=true});
   if(empty)empty.hidden=n>0;if(count)count.textContent=String(n)}
 // chips
-if(chips){const gl=JV.glider(chips,'button','aria-pressed');chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kind=b.dataset.kind;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));gl&&gl.to(b);apply()})}
+if(chips){chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kind=b.dataset.kind;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));b.scrollIntoView({block:'nearest',inline:'center',behavior:JV.reduce?'auto':'smooth'});apply()})}
 // search expand: the icon unrolls into a field and slides aside
 const se=root.querySelector('.wa-search'),inp=se&&se.querySelector('input'),sbtn=se&&se.querySelector('button');
 if(se){const open=()=>{se.classList.add('open');sbtn.setAttribute('aria-expanded','true');setTimeout(()=>inp.focus({preventScroll:true}),JV.reduce?0:220)};
@@ -724,13 +662,11 @@ if(se){const open=()=>{se.classList.add('open');sbtn.setAttribute('aria-expanded
   inp.addEventListener('input',()=>{term=inp.value.trim().toLowerCase();apply()});
   inp.addEventListener('blur',()=>setTimeout(close,120));
   inp.addEventListener('keydown',e=>{if(e.key==='Escape'){inp.value='';term='';apply();close();sbtn.focus()}})}
-// grid/list toggle: the knob stretches as it slides, then lands round
-const tg=root.querySelector('.wa-toggle');
-if(tg){const knob=tg.querySelector('i');tg.addEventListener('click',()=>{const list=tg.getAttribute('aria-checked')!=='true';tg.setAttribute('aria-checked',String(list));root.classList.toggle('as-list',list);
-  if(!JV.reduce&&knob){knob.getAnimations().forEach(a=>a.cancel());const w=tg.clientWidth-knob.offsetWidth-8,from=list?0:w,to=list?w:0;
-    knob.animate([{transform:`translateX(${from}px) scaleX(1)`},{transform:`translateX(${(from+to)/2}px) scaleX(1.55)`,offset:.45},{transform:`translateX(${to}px) scaleX(.92)`,offset:.8},{transform:`translateX(${to}px) scaleX(1)`}],{duration:520,easing:'cubic-bezier(.3,.7,.2,1)',fill:'forwards'})}
-  else if(knob){knob.style.transform=list?`translateX(${tg.clientWidth-knob.offsetWidth-8}px)`:''}
-  items.forEach((it,i)=>{if(!it.hidden&&!JV.reduce)it.animate([{opacity:.2,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:380,delay:i*30,easing:'cubic-bezier(.2,.7,.2,1)'})})})}
+// grid or list, the same two buttons on every screen size
+const vw=Array.from(root.querySelectorAll('.wa-view button'));
+vw.forEach(b=>b.addEventListener('click',()=>{const list=b.dataset.view==='list';if(root.classList.contains('as-list')===list)return;
+  root.classList.toggle('as-list',list);vw.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  items.forEach(it=>{it.classList.add('in');if(!it.hidden&&!JV.reduce)it.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'})})}));
 apply();
 });
 
@@ -923,10 +859,10 @@ const fmt=new Intl.DateTimeFormat('en-CA',{hour:'2-digit',minute:'2-digit',hour1
 const clocks=$$('[data-kclock]');if(clocks.length){const t=()=>{const s=fmt.format(new Date());clocks.forEach(c=>{if(c.dataset.kclock==='tiles'){if(c.textContent!==s){c.setAttribute('aria-label',s);c.innerHTML=[...s].map(ch=>'<span aria-hidden="true">'+ch+'</span>').join('')}}else c.textContent=s})};t();setInterval(t,15000)}
 
 /* numbers count up once */
-$$('[data-count]').forEach(el=>{const end=parseFloat(el.dataset.count),dec=(el.dataset.count.split('.')[1]||'').length,pre=el.dataset.pre||'',suf=el.dataset.suf||'',nf=x=>x.toLocaleString('en-CA',{minimumFractionDigits:dec,maximumFractionDigits:dec});
-  const fin=()=>{el.textContent=pre+nf(end)+suf};if(RM){fin();return}el.textContent=pre+nf(0)+suf;
+$$('[data-count]').forEach(el=>{const end=parseFloat(el.dataset.count),dec=(el.dataset.count.split('.')[1]||'').length,nx=x=>x?'<span class="nu">'+x+'</span>':'',pre=nx(el.dataset.pre),suf=nx(el.dataset.suf),nf=x=>x.toLocaleString('en-CA',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+  const fin=()=>{el.innerHTML=pre+nf(end)+suf};if(RM){fin();return}el.innerHTML=pre+nf(0)+suf;
   new IntersectionObserver(([e],ob)=>{if(!e.isIntersecting)return;ob.disconnect();const t0=performance.now(),d=1400;
-    const f=t=>{const p=clamp((t-t0)/d,0,1),v=end*(1-Math.pow(1-p,4));el.textContent=pre+nf(v)+suf;if(p<1)requestAnimationFrame(f);else fin()};requestAnimationFrame(f)},{threshold:.6}).observe(el)});
+    const f=t=>{const p=clamp((t-t0)/d,0,1),v=end*(1-Math.pow(1-p,4));el.innerHTML=pre+nf(v)+suf;if(p<1)requestAnimationFrame(f);else fin()};requestAnimationFrame(f)},{threshold:.6}).observe(el)});
 
 /* insights filter */
 const bar=$('.in-bar');if(bar){const items=$$('.in-item'),cnt=$('[data-in-count]'),gl=glider(bar,'button','aria-pressed');

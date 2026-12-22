@@ -1,4 +1,4 @@
-"""About (Kingston scene that draws itself), Insights + three notes, Contact, Privacy, Terms, Cookies."""
+"""About (Kingston scene that draws itself), Insights + three notes, Contact, Terms, Privacy."""
 import re
 from b_core import E, eb, img, sk, page, mark, wordmark, room, EMAIL, PHONE, TEL, LINKEDIN, ARROW, head, nav, menu, modal, LOADER_JS
 
@@ -9,7 +9,7 @@ NOTES = [
          title='When the answer comes <em>before</em> the click.',
          ex='AI summaries are taking clicks from search results. Here’s what Google and OpenAI actually say about getting included, minus the hype.',
          lede='AI summaries are taking clicks from search results. Here’s what Google and OpenAI say about getting included, and what a small business can do about it.',
-         alt='Illustration of a laptop on a desk at dusk showing an answer card with three small source tiles, with limestone buildings outside',
+         alt='Clay-style scene of a laptop on a desk at dusk showing an answer card with three small source tiles, with limestone buildings outside',
          body=[('h2', 'Fewer clicks, more answers'),
                ('p', 'In March 2025, Pew Research Center studied the Google searches of 900 US adults. When an AI summary appeared, people clicked a regular search result in 8% of visits. When there was no summary, they clicked in 15% of visits. Links inside the summary itself were clicked in just 1% of visits.'),
                ('p', 'For a small business, that changes the goal. Ranking still matters, but being named or linked inside the answer matters more, because many people never get past it.'),
@@ -33,7 +33,7 @@ NOTES = [
          title='Getting found on the <em>map</em> in Kingston.',
          ex='What Google says decides local rankings, what a 2026 review survey found, and a 15-minute weekly routine any small business can keep.',
          lede='Google’s own rules for local results, what a 2026 review survey found, and a weekly routine that fits a small business.',
-         alt='Illustration of a phone showing a map pin and gold stars on a café table, with a limestone street outside the window',
+         alt='Clay-style scene of a phone showing a map pin and gold stars on a café table, with a limestone street outside the window',
          body=[('h2', 'What Google says it looks at'),
                ('p', 'Google’s help page for Business Profiles says local results are mainly based on relevance, distance and prominence, which the same page also calls popularity. Relevance is how well your profile matches what someone searched for. Distance is how far you are from them. Prominence is how well known your business is.'),
                ('p', 'You can’t change where a customer is standing, and Google says there’s no way to request or pay for a better local ranking. So the work is relevance and prominence.'),
@@ -58,7 +58,7 @@ NOTES = [
          title='Make reels people <em>watch</em> and share.',
          ex='Meta publishes how Instagram ranks Reels. Read closely, it points to two habits that matter more than posting every day.',
          lede='Meta publishes how Instagram ranks Reels. Read closely, it points to two habits that matter more than posting every day.',
-         alt='Illustration of a phone on a small tripod filming a pastry and a coffee on a bakery counter',
+         alt='Clay-style scene of a phone on a small tripod filming a pastry and a coffee on a bakery counter',
          body=[('h2', 'Instagram tells you what it predicts'),
                ('p', 'Meta’s Transparency Center explains how Instagram decides which reels show up in Reels, and in what order. It gathers reels from accounts you follow and reels similar to ones you’ve recently engaged with, then ranks them using predictions about what you’ll do. Among them, in Meta’s words, how likely you are to:'),
                ('ul', ['watch less than three seconds of a reel;', 'watch more of a reel than 95% of users who watched reels of the same length;', 'share a reel off of Instagram, or reshare it;', 'comment on a reel, or follow its author.']),
@@ -78,7 +78,7 @@ NOTES = [
          title='Working with local creators, the <em>Canadian</em> way.',
          ex='A free product counts, and #collab doesn’t cut it. What Canada’s Competition Bureau and Ad Standards expect when a small business works with creators.',
          lede='A free product counts, and #collab doesn’t cut it. What Canadian rules expect when a small business works with creators.',
-         alt='Illustration of a phone on a shop counter filming a candle, with a small #ad tag on screen and a handwritten brief beside it',
+         alt='Clay-style scene of a phone on a shop counter filming a candle, with a small #ad tag on screen and a handwritten brief beside it',
          body=[('h2', 'Small creators, same rules'),
                ('p', 'For a Kingston shop or studio, a creator with a few thousand local followers is often a better fit than a big name. The rules are the same either way, and they’re stricter than many people assume.'),
                ('h2', 'What counts as a material connection'),
@@ -89,7 +89,7 @@ NOTES = [
                ('p', 'The Bureau says disclosures should be prominent, visible on all devices without tapping to expand the post, made on each platform, and written in plain language. Tagging the brand or posting a discount code is unlikely to be enough. Ad Standards’ Fall 2025 guidelines get more specific:'),
                ('ul', ['#ad, used on its own, is the gold standard. #sponsored, #Gifted and #InvitedGuest are also widely accepted, where they fit.', 'Vague tags like #collab, #partner, #spon, #PR or #promo don’t make the connection clear.', 'A disclosure buried in a long list of hashtags isn’t clear either.', 'For video, the disclosure belongs in the video itself, not only in the caption: near the start, said out loud, shown on screen, or both.', 'Use the platform’s paid partnership label where it exists, and check that it shows on every device.']),
                ('h2', 'A simple brief for a local collab'),
-               ('ul', ['What the creator gets, whether product, payment or both, in writing.', 'What you’re hoping for, such as one reel or a few stories, and the one thing to show.', 'The disclosure you’ll both use, like #ad plus the paid partnership label.', 'Whether you can reuse the content in your own ads, and for how long.', 'One number to judge it by, such as bookings through a unique link or code.']),
+               ('ul', ['What the creator gets, whether product, payment or both, in writing.', 'What you’re hoping for, such as one reel or a few stories, and the one thing to show.', 'The disclosure you’ll both use, like #ad plus the paid partnership label.', 'Whether you can reuse the content on your own channels, and for how long.', 'One number to judge it by, such as bookings through a unique link or code.']),
                ('p', 'Keep the brief short and leave the creative to the creator. People follow them for their voice, not yours.'),
                ('note', 'General information, not legal advice. Researched in December 2026: the Competition Bureau page was last modified in January 2022, and the Ad Standards guidelines are the Fall 2025 update.'),
                ('src', [('Competition Bureau Canada: Influencer marketing and the Competition Act', 'https://competition-bureau.canada.ca/deceptive-marketing-practices/types-deceptive-marketing-practices/influencer-marketing-and-competition-act'),
@@ -99,7 +99,7 @@ NOTES = [
          title='Grant forms fail at the <em>handoff,</em> not the form.',
          ex='What a semester of research on a grants process taught me: the problems lived between the tools, not inside the form.',
          lede='A semester of UX research on a city grants process, and the one finding that changed how I think about forms.',
-         alt='Illustration of wireframes, sticky notes and a laptop on a wooden desk',
+         alt='Clay-style scene of wireframes, sticky notes and a laptop on a wooden desk',
          body=[('h2', 'The brief said “portal”'),
                ('p', 'In my St. Lawrence College UX program, I worked on a grants portal project with the City of Kingston. The obvious place to start was the screens: the form, the fields, the buttons.'),
                ('p', 'Interviews and focus groups pointed somewhere else. The process actually ran on three everyday tools: Excel, email and a shared Drive.'),
@@ -111,27 +111,27 @@ NOTES = [
                ('ul', ['Where does this information go after submit?', 'Who has to touch it next, and with what tool?', 'How does the person who applied find out what’s happening?']),
                ('p', 'The answers usually show that the fix isn’t a prettier form. It’s fewer handoffs.'),
                ('note', 'This note comes from a college project, January to April 2026. It describes research and wireframes, not a launched system.')]),
-    dict(slug='daily-ad-check', k='ads', chip='Ads', ph='Ad', img='media/insights/local-ads-checks.webp',
-         title='Small ad budgets need a <em>daily</em> check.',
-         ex='Why a hard cap and five minutes a day matter more than clever targeting when the budget is tiny.',
-         lede='When the budget is tiny, a hard cap and five minutes a day matter more than clever targeting.',
-         alt='Illustration of a phone showing a map pin on a desk by a window, with a lit shopfront across the street',
-         body=[('h2', 'Small budgets break quietly'),
-               ('p', 'With a large budget, one bad day is a rounding error. With a small one, a single ad set that runs hot can eat a week of spend before anyone notices.'),
-               ('p', 'That’s why every campaign I run starts with two rules: one total cap across every platform, and a check every day.'),
-               ('h2', 'What the daily check looks at'),
-               ('ul', ['Spend so far against the total cap, across Google and Meta together.', 'Anything spending much faster than planned.', 'Ads that aren’t serving at all, which often means a setting or approval problem.', 'Which creative gets clicks most cheaply, so the budget can follow it.']),
-               ('h2', 'The rules that make it work'),
-               ('p', 'The check only helps if you act on it. These are the rules I agree with clients before launch:'),
-               ('ul', ['Nothing new runs, and no budget goes up, without the owner’s yes.', 'Every campaign has an end date, so nothing runs forever by accident.', 'No fake urgency or invented claims in the ads. Small brands can’t afford to lose trust.']),
-               ('h2', 'Why it’s worth it'),
-               ('p', 'Five minutes a day is cheap insurance. It turns a small budget from a gamble into something you can steer, and it builds the habit of reading the numbers before spending more.'),
-               ('note', 'Based on how I run ads for a live client and in agency work. No client figures are shared here.')]),
+    dict(slug='ai-in-marketing', k='ai', chip='AI', ph='Ai', img='media/insights/ai-in-marketing.webp',
+         title='What marketers are <em>really</em> using AI for.',
+         ex='The biggest use isn’t replacing writers. It’s keeping up with how much personal content people now expect.',
+         lede='The biggest use isn’t replacing writers. It’s keeping up with how much personal content people now expect.',
+         alt='A hand stacking wooden blocks with small marketing icons beside Kip the robot at a desk',
+         body=[('h2', 'The problem AI is being asked to solve'),
+               ('p', 'Salesforce surveyed 4,450 marketing decision makers between October 8 and November 17, 2025, for its State of Marketing report. 83% said customers now expect two-way conversations with brands, and 69% said they struggle to respond promptly.'),
+               ('p', 'There’s a content gap too. 78% said they need more personalized content than they can produce, and 75% are turning to AI to close it. Personalizing content was the most common way they use AI.'),
+               ('h2', 'What gets in the way'),
+               ('p', 'Almost everyone in the survey, 98%, runs into barriers to personalization, and most of those are about data. A tool can’t write to the right person if nobody knows who that person is.'),
+               ('h2', 'Where I’d start'),
+               ('ul', ['Pick one job that repeats every week, such as turning a single post into versions for email, Instagram and the website.', 'Write down the brand’s voice in half a page: words it uses, words it avoids, and two good examples.', 'Let AI draft, then have a person check the facts and the tone.', 'Keep the versions people reply to, and use them as the next examples.']),
+               ('h2', 'What stays human'),
+               ('p', 'Choosing what to say, checking that it’s true, and noticing when something sounds off. AI makes more drafts. It doesn’t decide which one is right.'),
+               ('note', 'The survey is Salesforce’s own, and Salesforce sells marketing and AI software. Read the figures with that in mind.'),
+               ('src', [('Salesforce: State of Marketing, Tenth Edition', 'https://www.salesforce.com/news/stories/state-of-marketing-2026/')])]),
     dict(slug='nonprofit-month', k='content', chip='Content', ph='Co', img='media/insights/nonprofit-content-month.webp',
          title='Planning a month of <em>nonprofit</em> content.',
          ex='One name, one ask per post and targets you can check: a simple way to plan a month that asks for help without guilt.',
          lede='One name, one ask per post and targets you can check: a simple way to plan a month of posts for a cause.',
-         alt='Illustration of a colourful content calendar pinned to a corkboard, with animal photos on it',
+         alt='Clay-style scene of a colourful content calendar pinned to a corkboard, with animal photos on it',
          body=[('h2', 'Start with one name'),
                ('p', 'For a spring campaign with Sandy Pines Wildlife Centre, a college project, everything sat under one name: Spring Into Action. A name gives every post a home, and gives people something to remember.'),
                ('h2', 'Give every post one job'),
@@ -155,7 +155,7 @@ def _words(n):
 for _n in NOTES:
     _n['rt'] = max(2, round(_words(_n) / 200))
 
-KCHIPS = [('all', 'All'), ('search', 'Search'), ('social', 'Social'), ('ads', 'Ads'), ('content', 'Content'), ('ux', 'UX')]
+KCHIPS = [('all', 'All'), ('search', 'Search'), ('social', 'Social'), ('content', 'Content'), ('ai', 'AI'), ('ux', 'UX')]
 
 
 def byline(rt):
@@ -171,10 +171,10 @@ def build_insights():
     cards = ''.join(f'<a class="in-card in-item" data-k="{n["k"]}" href="note-{n["slug"]}.html" data-rv style="transition-delay:{k*90}ms">{sk(n["img"], n["alt"], 1200, 800)}{meta(n)}'
                     f'<h3>{n["title"]}</h3><p>{E(n["ex"])}</p></a>' for k, n in enumerate(rest))
     body = f'''<section class="in-hero" data-theme="light" aria-labelledby="in-h">{eb("Insights")}<h1 class="in-h1" id="in-h" data-split>Notes from <em>the desk.</em></h1>
-<p class="lede" data-rv>Short, useful write-ups from live client work, class projects and research. Each one says where it came from.</p>
+<p class="lede" data-rv>Short, useful write-ups on marketing, design and AI. The sources are linked, so you can check them.</p>
 <div class="in-bar" role="group" aria-label="Filter notes">{chips}</div><p class="in-count">Showing <span data-in-count>{len(NOTES)}</span> of {len(NOTES)} notes</p></section>
 <section class="in-wrap" data-theme="light" aria-label="Notes">{lead_html}<div class="in-grid">{cards}</div><p class="in-foot">That’s every note so far ✳ More on the way</p></section>'''
-    return page('insights.html', 'Insights · Joel Varghese', 'Notes on local search, AI search, Instagram, working with creators, UX and small ad budgets, from live work, class projects and research.', body)
+    return page('insights.html', 'Insights · Joel Varghese', 'Notes on AI in marketing, AI search, local search, Instagram, working with creators and UX, with sources.', body)
 
 
 def note_page(n):
@@ -206,34 +206,34 @@ def note_page(n):
 ROUTE = [('Mumbai, India', [
             ('2020', 'University of Mumbai', 'BA, History and Philosophy', '', ''),
             ('2023', 'University of Mumbai', 'MBA', '', ''),
-            ('2023 to 2024', 'Alchemist Marketing and Talent Solutions', 'Project Associate: sponsorship decks, brand pitches, influencer and paid campaigns', 'case-alchemist.html', '')]),
+            ('2023 to 2024', 'Alchemist Marketing and Talent Solutions', 'Project Associate: sponsorship decks, brand pitches and influencer campaigns', 'case-alchemist.html', '')]),
          ('Kingston, Ontario', [
             ('2024 to 2025', 'St. Lawrence College', 'Digital Marketing Communications, graduated with distinction', '', ''),
             ('2025 to now', 'Donald Gordon Hotel', 'Front desk concierge, and a daily lesson in listening to people', '', 'Now'),
             ('2025 to 2026', 'St. Lawrence College', 'UX Design program, including a grants portal study with the City of Kingston', 'case-city-of-kingston.html', ''),
-            ('2026 to now', 'Aura Films', 'Marketing for a photography studio: ads, website and social', 'case-aura-films.html', 'Now'),
-            ('2026', 'Independent work', 'A website for Bitlane Relocations and camp media for IMPACT 2K26', 'case-bitlane.html', ''),
-            ('Next', 'Your team?', 'Open to marketing and UX roles, and to projects across Ontario', 'contact.html', 'Open')])]
+            ('2026 to now', 'Aura Films', 'The website, social media and posts for a photography studio', 'case-aura-films.html', 'Now'),
+            ('2026', 'Bitlane Relocations', 'A seven-page website, designed and built with AI-assisted coding', 'case-bitlane.html', ''),
+            ('2026', 'IMPACT 2K26', 'Speaker banners, session posters and stage screens for a summer camp', 'case-design.html', ''),
+            ('Next', 'Your team?', 'A full-time marketing, content, design or UX role', 'contact.html', 'Open')])]
 CERTS = [('Hootsuite', 'Platform Certification', 'Jan 2025', 'media/certs/hootsuite-platform.pdf'),
          ('Hootsuite', 'Social Media Marketing Certification', 'Jan 2025', 'media/certs/hootsuite-social.pdf'),
-         ('LinkedIn Learning', 'Advertising on Facebook', 'Jan 2025', 'media/certs/facebook-ads.pdf'),
          ('LinkedIn Learning', 'Five Digital Marketing Strategies to Drive Conversions', 'Feb 2025', 'media/certs/digital-marketing.pdf')]
-HATS = [('media/svc/ux.webp', 'Painted desk by a limestone window with a wireframe on the screen', 'The researcher', 'UX · Interviews · Journey maps', 'Talks to people first, then designs the page.'),
-        ('media/svc/ads.webp', 'Painted street corner at dusk with a map pin over a small shop', 'The ads person', 'Meta · Google · Local search', 'Runs capped campaigns and checks them every day.'),
-        ('media/svc/social.webp', 'Painted desk with a phone on a tripod, a ring light and photos in the air', 'The writer', 'Content · Captions · Reels', 'Writes posts that sound like the business, not a robot.'),
-        ('media/svc/ai.webp', 'Painted night desk with two monitors and a small robot waving between them', 'The automator', 'AI · Reports · Alerts', 'Turns weekly busywork into a five-minute review.')]
-VALUES = [('Plain numbers', 'Every project starts with one number we agree on, reported in plain words.'),
-          ('People before pixels', 'Research and real conversations come before any screen or ad.'),
-          ('Small budgets, big care', 'A hard cap, a daily check, and no surprise spending.'),
-          ('Honest about what’s unknown', 'College projects are labelled. Targets are called targets. Guesses are called guesses.'),
-          ('Kingston first, Ontario wide', 'Based here, working with people anywhere in the province.'),
-          ('Keep learning', 'New tools get tested on my own work before they touch yours.')]
+HATS = [('media/svc/ux.webp', 'Kip the robot with a laptop and a board of research notes', 'The researcher', 'UX · Interviews · Journey maps', 'Talks to people first, then designs the page.'),
+        ('media/svc/design.webp', 'Kip the robot painting a colourful poster on an easel', 'The designer', 'Logos · Posters · Style guides', 'Keeps every piece looking like one family.'),
+        ('media/svc/social.webp', 'Kip the robot filming a croissant with a phone and a ring light', 'The writer', 'Content · Captions · Reels', 'Writes posts that sound like a person, because a person wrote them.'),
+        ('media/svc/ai.webp', 'Kip the robot running a small conveyor belt that sorts letters', 'The automator', 'AI drafts · Reports · Search', 'Hands the busywork to AI, then checks its homework.')]
+VALUES = [('Listen first', 'Interviews, reviews and comments come before any screen, slide or post.'),
+          ('Keep it simple', 'One page, one job. One post, one ask.'),
+          ('Say what’s true', 'College projects are labelled. Targets are called targets. Guesses are called guesses.'),
+          ('Sweat the details', 'Alignment, spelling, alt text and phone sizes are part of the work, not extras.'),
+          ('Show it early', 'A rough version on Tuesday beats a perfect one three weeks later.'),
+          ('Use AI with judgement', 'It drafts, I decide. Nothing goes out until a person has checked it.')]
 
 
-def offices(title='Based in Kingston, working across <em>Ontario.</em>'):
+def offices(title='Based in Kingston, at home across <em>Ontario.</em>'):
     return f'''<section class="ofc dark" data-theme="dark" aria-labelledby="ofc-h"><div class="ab-in">{eb("Where I work")}<h2 class="h-l" id="ofc-h" data-split>{title}</h2>
-<div class="ofc-grid"><article class="ofc-card" data-rv><small>Based in</small><b>Kingston</b><p>Limestone, lake and a lot of small businesses worth knowing. Local time <span class="tm" data-kclock>--:--</span></p></article>
-<article class="ofc-card" data-rv style="transition-delay:110ms"><small>Working with</small><b>All of Ontario</b><p>Belleville, Napanee, Ottawa, Toronto and everywhere in between, remotely or in person.</p></article></div>
+<div class="ofc-grid"><article class="ofc-card" data-rv><small>Based in</small><b>Kingston</b><p>Limestone, a lake and a ferry that sets the pace. Local time <span class="tm" data-kclock>--:--</span></p></article>
+<article class="ofc-card" data-rv style="transition-delay:110ms"><small>Set up for</small><b>Any team</b><p>On site, hybrid or remote. I’ve worked with teams in Mumbai and in Kingston.</p></article></div>
 <p class="ofc-foot"><a href="mailto:{EMAIL}">{EMAIL}</a><a href="tel:{TEL}">{PHONE}</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></p></div></section>'''
 
 
@@ -249,61 +249,60 @@ def build_about():
     hats = ''.join(f'<article class="hat" data-rv style="transition-delay:{k*90}ms">{sk(src, alt, 800, 1000)}<b>{t}</b><small>{sm}</small><p>{p}</p></article>' for k, (src, alt, t, sm, p) in enumerate(HATS))
     vals = ''.join(f'<li><i>{k+1:02d}</i><b>{E(t)}</b><p>{E(p)}</p></li>' for k, (t, p) in enumerate(VALUES))
     body = f'''<section class="ab-hero" data-frames="91" data-base="media/about/frames/" data-theme="light" aria-labelledby="ab-h"><div class="ab-stage"><canvas aria-hidden="true"></canvas><div class="ab-dim"></div>
-<div class="ab-copy">{eb("About", rv=False)}<h1 class="h-xl" id="ab-h">Hi, I’m <em>Joel.</em></h1><p class="lede">A marketer and UX designer in Kingston, Ontario. I came from Mumbai to study here, and now I help small businesses get found, booked and remembered.</p></div>
+<div class="ab-copy">{eb("About", rv=False)}<h1 class="h-xl" id="ab-h">Hi, I’m <em>Joel.</em></h1><p class="lede">A marketer and UX designer in Kingston, Ontario. I came from Mumbai to study here, and stayed to make things people notice, understand and use.</p></div>
 <p class="ab-cue" aria-hidden="true">Scroll and Kingston draws itself ↓</p>
 <div class="ab-board"><div class="bb" data-theme="light"><figure class="bb-ph">{img("media/about/joel.webp", "Joel Varghese smiling on a park bench at night", 1200, 1600)}</figure>
-<div class="bb-tx"><p class="bb-open"><span aria-hidden="true"></span>Open to roles and projects</p><p class="bb-h">Mumbai-made.<br><em>Kingston-based.</em></p>
-<p class="bb-p">I plan the campaign, build the page and check the numbers: ads, websites, content and the automations in between.</p>
+<div class="bb-tx"><p class="bb-open"><span aria-hidden="true"></span>Open to full-time roles</p><p class="bb-h">Mumbai-made.<br><em>Kingston-based.</em></p>
+<p class="bb-p">I research the audience, design the page, write the words, make the posts, and let AI take the busywork.</p>
 <p class="bb-meta"><span>Kingston, Ontario</span><span>Local time <b data-kclock>--:--</b></span></p></div></div></div></div></section>
 <section class="rt" data-theme="light" aria-labelledby="rt-h"><div class="ab-in rt-grid"><div class="rt-side"><h2 class="h-l" id="rt-h" data-split>Where I’ve <em>been.</em></h2>
 <p class="lede" data-rv>Two cities, one habit: listen first, then build.</p><p class="rt-now" aria-hidden="true"><span>Mumbai</span><span>Kingston</span></p></div>
 <ol class="rt-line">{route}</ol></div>
 <div class="ab-in rt-certs"><p class="rt-certs-h" data-rv>Certificates</p><ul>{certs}</ul></div></section>
-<section class="ab-intro" data-theme="light"><div class="ab-in">{eb("The short version")}<div class="duo" style="margin-top:22px"><h2 class="h-l" data-split>A one-person team, <em>on purpose.</em></h2><div class="body" data-rv>
-<p>You work with me directly. The person who plans the campaign is the person who builds the page and checks the numbers, so nothing gets lost between a strategist, a designer and an account manager.</p>
+<section class="ab-intro" data-theme="light"><div class="ab-in">{eb("The short version")}<div class="duo" style="margin-top:22px"><h2 class="h-l" data-split>One person, <em>start to finish.</em></h2><div class="body" data-rv>
+<p>I can take an idea from the first interview to the finished page and the posts that announce it. That makes me useful to a small team, and easy to work with in a big one, because I know what the next person needs from me.</p>
 <p>My background is a useful mix: a BA in history and philosophy and an MBA from the University of Mumbai, then digital marketing and UX design at St. Lawrence College in Kingston.</p>
-<p>Day to day, I run marketing for <strong>Aura Films</strong>, a Kingston photography studio, and work the front desk at the <strong>Donald Gordon Hotel</strong>, which is a daily lesson in listening to people.</p></div></div></div></section>
-<section class="hats" data-theme="light" aria-labelledby="hats-h"><div class="ab-in"><div class="hats-head"><div>{eb("Four hats")}<h2 class="h-m" id="hats-h" data-split>One person, <em>four jobs.</em></h2></div>
-<p class="lede" data-rv>Small businesses rarely need four agencies. They need one person who can switch hats without dropping the thread.</p></div><div class="hats-grid">{hats}</div></div></section>
-<section class="tab" data-theme="light" aria-labelledby="tab-h"><small data-rv>My portfolio, in motion</small><h2 class="h-l" id="tab-h" data-split>Watch it <em>move.</em></h2>
-<div class="tab-dev reel"><div class="tab-scr"><video class="tab-vid" muted loop playsinline preload="none" poster="media/about/showreel.webp" aria-label="Showreel of my project work: Aura Films, Sandy Pines Wildlife Centre, Bitlane Relocations, City of Kingston, Kasador, IMPACT 2K26, Kingston Transit, Coolberg and Alchemist"><source data-src="media/about/showreel-640.mp4" type="video/mp4" media="(max-width: 760px)"><source data-src="media/about/showreel.mp4" type="video/mp4"></video><a class="tab-pill" href="portfolio.html">See my portfolio →</a></div></div></section>
-<section class="vals dark" data-theme="dark" aria-labelledby="vals-h"><div class="ab-in"><div class="vals-head"><div>{eb("Values")}<h2 class="h-l" id="vals-h" data-split>What I <em>work by.</em></h2></div><span>06 VALUES</span></div><ol>{vals}</ol></div></section>
-<section class="mis" data-theme="light"><div class="ab-in"><div data-rv>{sk("media/about/ferry.webp", "Illustration of the Wolfe Island ferry crossing in front of Kingston’s waterfront", 1920, 1072)}</div>
+<p>Right now I look after the website, social media and posts for <strong>Aura Films</strong>, a Kingston photography studio. I also work the front desk at the <strong>Donald Gordon Hotel</strong>, where listening is the whole job.</p></div></div></div></section>
+<section class="hats" data-theme="light" aria-labelledby="hats-h"><div class="ab-in"><div class="hats-head"><div>{eb("Four hats")}<h2 class="h-m" id="hats-h" data-split>Four hats, <em>one head.</em></h2></div>
+<p class="lede" data-rv>Most marketing jobs ask for a bit of everything. These are the hats I’m comfortable in.</p></div><div class="hats-grid">{hats}</div></div></section>
+<section class="tab" data-theme="light" aria-labelledby="tab-h"><small data-rv>A minute of my work</small><h2 class="h-l" id="tab-h" data-split>See it <em>moving.</em></h2>
+<div class="tab-dev reel"><div class="tab-scr"><video class="tab-vid" muted loop playsinline preload="none" poster="media/about/showreel.webp" aria-label="Showreel of my project work: Aura Films, Sandy Pines Wildlife Centre, Bitlane Relocations, City of Kingston, Kasador, IMPACT 2K26, Kingston Transit, Coolberg and Alchemist, ending on the compass logo"><source data-src="media/about/showreel-640.mp4" type="video/mp4" media="(max-width: 760px)"><source data-src="media/about/showreel.mp4" type="video/mp4"></video><a class="tab-pill" href="portfolio.html">See my portfolio →</a></div></div></section>
+<section class="vals dark" data-theme="dark" aria-labelledby="vals-h"><div class="ab-in"><div class="vals-head"><div>{eb("Values")}<h2 class="h-l" id="vals-h" data-split>What I <em>work by.</em></h2></div></div><ol>{vals}</ol></div></section>
+<section class="mis" data-theme="light"><div class="ab-in"><div data-rv>{sk("media/about/listen.webp", "Kip the robot with headphones on, listening to a shop owner on a Kingston dock at dusk", 1920, 1080)}</div>
 <div>{eb("Why I do this")}<h2 class="h-l" data-split>Marketing that <em>listens</em> before it <em>talks.</em></h2>
-<p class="lede" data-rv>Most small businesses don’t need more noise. They need the right people to find them, understand them quickly and book. That’s the whole job, and it starts with listening.</p></div></div></section>
+<p class="lede" data-rv>Nobody needs more noise. The best line in a campaign is usually something a customer already said, so I ask questions first and write second.</p></div></div></section>
 {offices()}'''
-    return page('about.html', 'About · Joel Varghese', 'Joel Varghese is a marketer and UX designer in Kingston, Ontario, working on ads, websites, content and automation.', body)
+    return page('about.html', 'About · Joel Varghese', 'Joel Varghese is a marketer and UX designer in Kingston, Ontario, with skills in research, websites, design, content and AI.', body)
 
 
 # ---------------------------------------------------------------- contact
-NEEDS = ['UX & web', 'Ads & local', 'Social & content', 'Partnerships', 'AI & automation', 'Hiring for a role']
+NEEDS = ['UX & web', 'Design & brand', 'Social & content', 'Partnerships', 'AI in marketing']
 
 
 def build_contact():
     chips = ''.join(f'<label><input type="checkbox" name="need" value="{E(n)}"><i aria-hidden="true"></i>{E(n)}</label>' for n in NEEDS)
     body = f'''<section class="ct" data-theme="light" aria-labelledby="ct-h"><div>{eb("Contact")}<h1 class="h-xl ct-h1" id="ct-h" data-split>Start with a <em>hello.</em></h1>
-<p class="lede" data-rv>Tell me what you’re working on, or the role you’re hiring for. I read every message myself.</p>
+<p class="lede" data-rv>Tell me about the team, the role or something you saw here. I read every message myself.</p>
 <div class="ct-art" data-rv data-theme="dark">{room(lazy=False, sizes="(max-width: 860px) 92vw, 46vw")}</div>
 <p class="ct-lines" data-rv><a href="mailto:{EMAIL}">{EMAIL}</a><a href="tel:{TEL}">{PHONE}</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></p></div>
 <form class="ct-form" data-mailto="{EMAIL}" data-rv><div class="ct-form-top"><h2>Tell me about it</h2><span>Replies in 1 business day</span></div>
 <div class="ct-grid"><div class="ct-f"><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" required></div>
 <div class="ct-f"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
 <div class="ct-f"><label for="cf-co">Company <small>(optional)</small></label><input id="cf-co" name="company" autocomplete="organization"></div>
-<div class="ct-f"><label for="cf-about">What’s this about?</label><select id="cf-about" name="about"><option>A project</option><option>A job opening</option><option>Just saying hi</option></select></div>
-<fieldset class="ct-f w"><legend>What do you need? <small>(choose any)</small></legend><div class="ct-chips">{chips}</div></fieldset>
-<div class="ct-f w"><label for="cf-msg">Message</label><textarea id="cf-msg" name="message" rows="5" placeholder="The goal, the timing, what isn’t working today."></textarea></div></div>
+<div class="ct-f"><label for="cf-about">What’s this about?</label><select id="cf-about" name="about"><option>A job opening</option><option>A question about my work</option><option>Just saying hi</option></select></div>
+<fieldset class="ct-f w"><legend>What would I be doing? <small>(choose any)</small></legend><div class="ct-chips">{chips}</div></fieldset>
+<div class="ct-f w"><label for="cf-msg">Message</label><textarea id="cf-msg" name="message" rows="5" placeholder="The role, the team, the timing."></textarea></div></div>
 <div class="ct-send"><p>This opens your email app. Nothing is stored on this site. <a href="privacy.html">Privacy</a></p>
 <button class="btn" type="submit" data-busy="Opening your email…" data-done="Draft ready ✳"><span class="lbl">Send it →</span></button></div>
 <p class="ct-ok" role="status">Your email app should open with the message filled in. If it didn’t, write to {EMAIL}.</p></form></section>
-{offices("Based in Kingston, working across <em>Ontario.</em>")}'''
-    return page('contact.html', 'Contact · Joel Varghese', 'Work with Joel or talk about a role with Joel Varghese, a marketer and UX designer in Kingston, Ontario.', body)
+{offices()}'''
+    return page('contact.html', 'Contact · Joel Varghese', 'Get in touch with Joel Varghese, a marketer and UX designer in Kingston, Ontario.', body)
 
 
-# ---------------------------------------------------------------- legal (privacy, terms, cookies)
-# Written for how this site actually works: mailto forms only, two browser-storage keys, no analytics
-# unless a Cloudflare token is added in js/00-core.js. Have a lawyer review before relying on it.
+# ---------------------------------------------------------------- legal (terms, privacy)
+# Written for how this site actually works: mailto forms only, one session-storage key, no analytics. Have a lawyer review before relying on it.
 LEGAL_DATE = ('2026-12-22', 'December 22, 2026')
-LEGAL_TABS = (('privacy.html', 'Privacy'), ('terms.html', 'Terms'), ('cookies.html', 'Cookies'))
+LEGAL_TABS = (('terms.html', 'Terms & conditions'), ('privacy.html', 'Privacy policy'))
 MAIL = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 
 
@@ -329,20 +328,19 @@ def legal_page(file, title_html, plain, desc, intro, sections, contact):
     return page(file, f'{plain} · Joel Varghese', desc, body, with_cta=False)
 
 
-WHO = 'the portfolio of Joel Varghese, an independent marketer and UX designer based in Kingston, Ontario (“I”, “me”)'
+WHO = 'the portfolio of Joel Varghese, a marketer and UX designer based in Kingston, Ontario (“I”, “me”)'
 
 PRIVACY = [
     ('collect', 'What I collect',
      '<p>This site has no accounts, no sign up and no forms that send information to a server. I only receive personal information when you choose to contact me:</p>'
-     + _ul(['<b>By email.</b> The contact form and the Work with me window open your own email app with a draft message. Nothing is sent until you press send there. When you do, I receive your name, email address, message and anything else you include, such as attachments or a signature.',
+     + _ul(['<b>By email.</b> The contact form and the Let’s talk window open your own email app with a draft message. Nothing is sent until you press send there. When you do, I receive your name, email address, message and anything else you include, such as attachments or a signature.',
             '<b>By phone or text.</b> If you call or text me, I receive your phone number and whatever you share.',
             '<b>Through LinkedIn or another platform.</b> Messages you send me there are also handled by that platform under its own privacy policy.'])
      + '<p>Like every website, the services that deliver this one receive basic technical details with each visit, such as your IP address, browser type and the page you asked for. I don’t use these details to identify you.</p>'),
     ('use', 'How I use it',
      '<p>I use the information you send me only to:</p>'
-     + _ul(['reply to you and discuss the role or project you contacted me about;',
-            'prepare a proposal, plan or quote if you ask for one;',
-            'deliver, invoice and keep records of work we agree to do together; and',
+     + _ul(['reply to you and discuss the role or question you contacted me about;',
+            'keep a record of our conversation while it’s active; and',
             'meet my legal and tax obligations.'])
      + '<p>I won’t add you to a mailing list or send you promotional messages unless you ask me to, in line with Canada’s Anti-Spam Legislation (CASL). I don’t sell, rent or trade personal information, and I don’t use it for advertising or profiling.</p>'),
     ('sharing', 'Sharing',
@@ -351,14 +349,14 @@ PRIVACY = [
             '<b>Google</b> provides my email (Gmail), so messages you send me are stored there. Google Fonts also delivers this site’s typefaces.',
             '<b>jsDelivr</b> delivers one small open source script that makes scrolling smooth.'])
      + '<p>When your browser loads files from Google Fonts or jsDelivr, those providers receive your IP address and browser details so they can send the files. These providers may store or process information outside Canada, including in the United States, where it may be accessible to courts and government authorities under the laws of that country.</p>'
-     + '<p>Links on this site, such as LinkedIn and client websites, take you to other sites. Their own privacy policies apply there.</p>'),
+     + '<p>Links on this site, such as LinkedIn and the websites I’ve worked on, take you to other sites. Their own privacy policies apply there.</p>'),
     ('cookies', 'Cookies',
-     '<p>This site sets no advertising or tracking cookies, and no analytics run on it today. It keeps two small notes in your browser: your cookie choice, and whether the opening animation already played in this tab. The <a href="cookies.html">Cookie policy</a> explains both, along with the security cookies my hosting provider may use.</p>'),
+     '<p>This site sets no advertising or tracking cookies, and no analytics run on it today. It keeps one small note in your browser’s session storage, called <code>jv:ld</code>, so the opening animation doesn’t replay on every page. It doesn’t identify you, it isn’t sent to anyone, and it’s gone when you close the tab.</p><p>If its bot protection is switched on, my host, Cloudflare, can set strictly necessary security cookies. You can read more in <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/" target="_blank" rel="noopener">Cloudflare’s cookie documentation</a>.</p>'),
     ('security', 'Security',
-     '<p>I protect personal information with safeguards that suit a one-person business: password-protected accounts that only I use, and no extra copies kept where they aren’t needed. No way of sending or storing information online is completely secure, so please don’t email me highly sensitive details such as banking information or government ID numbers.</p>'
+     '<p>I protect personal information with sensible safeguards: password-protected accounts that only I use, and no extra copies kept where they aren’t needed. No way of sending or storing information online is completely secure, so please don’t email me highly sensitive details such as banking information or government ID numbers.</p>'
      '<p>If a breach of security safeguards involving your information creates a real risk of significant harm, I’ll notify you and report it to the Office of the Privacy Commissioner of Canada, as PIPEDA requires.</p>'),
     ('rights', 'Retention and your rights',
-     '<p>I keep personal information only as long as I need it for the purposes above. If we don’t end up working together, I delete our conversation within 24 months of our last contact. If we do work together, I keep project and invoice records for as long as tax law requires, which in Canada is generally six years after the end of the tax year they relate to.</p>'
+     '<p>I keep personal information only as long as I need it for the purposes above. I delete our conversation within 24 months of our last contact, unless the law requires me to keep it.</p>'
      '<p>You can ask me at any time to:</p>'
      + _ul(['tell you what personal information I hold about you and how I’ve used it;',
             'correct anything that is inaccurate or incomplete;',
@@ -366,7 +364,7 @@ PRIVACY = [
             'delete your information, unless the law requires me to keep it.'])
      + '<p>Email me with your request and I’ll respond within 30 days. I may ask you to confirm your identity first. If you’re not satisfied with my response, you can file a complaint with the <a href="https://www.priv.gc.ca/en/" target="_blank" rel="noopener">Office of the Privacy Commissioner of Canada</a>.</p>'),
     ('changes', 'Children and changes',
-     '<p>This site is meant for employers, clients and collaborators. It isn’t directed at children, and I don’t knowingly collect their personal information. If you believe a child has sent me personal information, email me and I’ll delete it.</p>'
+     '<p>This site is meant for employers and people interested in my work. It isn’t directed at children, and I don’t knowingly collect their personal information. If you believe a child has sent me personal information, email me and I’ll delete it.</p>'
      '<p>If I change how this site handles personal information, I’ll update this page and the date at the top.</p>'),
     ('copying', 'Copying this site',
      '<p>This policy covers your information. The rules for reusing mine, including this site’s words, design, code, artwork and animation, are in the <a href="terms.html#copying">No copying</a> section of the Terms.</p>'),
@@ -374,7 +372,7 @@ PRIVACY = [
 
 TERMS = [
     ('use', 'Use of the site',
-     '<p>You’re welcome to browse this site, share links to it, and print or save pages for your own reference, including when you’re considering me for a role or project.</p>'
+     '<p>You’re welcome to browse this site, share links to it, and print or save pages for your own reference, including when you’re considering me for a role.</p>'
      '<p>Please don’t misuse it. Don’t try to gain unauthorized access, disrupt or overload it, or copy its design or content and present it as your own.</p>'),
     ('content', 'Content and ownership',
      '<p>Unless noted otherwise, the writing, design, code, illustrations and videos made for this site belong to me and are protected by copyright. You may quote short excerpts if you credit me and link back.</p>'
@@ -386,8 +384,6 @@ TERMS = [
      '<p>I work to keep this site accurate and current, but it’s provided “as is”, without warranties of any kind. I don’t promise that it will be complete, error free or always available.</p>'),
     ('liability', 'Liability',
      '<p>To the fullest extent the law allows, I’m not liable for any indirect, incidental or consequential loss arising from your use of this site or the sites it links to. Nothing in these terms limits any rights you have that can’t be limited by law.</p>'),
-    ('work', 'Working together',
-     '<p>Paid work is covered by a separate written agreement. If that agreement and these terms ever conflict, the agreement wins.</p>'),
     ('links', 'Links to other sites',
      '<p>Links to other websites are there for convenience. I don’t control those sites, and I’m not responsible for their content, products or privacy practices.</p>'),
     ('law', 'Governing law and changes',
@@ -397,24 +393,6 @@ TERMS = [
      '<p>That covers the layout, the scroll scenes, the compass mark, Kip the robot and the illustrated harbour views. Sharing a link is always fine, and short quotes with credit are welcome, as set out above. If you’d like to use anything else, email me first.</p>'),
 ]
 
-COOKIES = [
-    ('basics', 'Cookies and storage',
-     '<p>Cookies are small text files a website saves in your browser. Browser storage, known as local storage and session storage, works in a similar way, except the information stays in your browser and isn’t sent along with every request.</p>'),
-    ('stores', 'What this site stores',
-     '<div class="lg-store">'
-     '<div><code>jv:consent</code><small>Local storage · 12 months</small><p>Remembers whether you chose Accept or Decline in the cookie banner, and when, so the banner doesn’t ask on every page. After 12 months, the site asks again.</p></div>'
-     '<div><code>jv:ld</code><small>Session storage · until you close the tab</small><p>Remembers that the opening animation already played, so it doesn’t replay on every page you visit.</p></div>'
-     '</div><p>Neither note identifies you, and neither is sent to me or anyone else.</p>'),
-    ('host', 'Cookies from my host',
-     '<p>Cloudflare hosts this site. If its bot protection is switched on, Cloudflare can set strictly necessary security cookies, such as <code>__cf_bm</code>, which expires after 30 minutes of inactivity, or <code>cf_clearance</code>, which records that your browser passed a security check. Cloudflare says it doesn’t use them to track people from site to site. You can read more in <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/" target="_blank" rel="noopener">Cloudflare’s cookie documentation</a>.</p>'),
-    ('analytics', 'Analytics',
-     '<p>No analytics run on this site right now. The cookie banner asks in advance so that, if I add analytics later, nothing loads until you choose Accept. Before that happens, I’ll update this page to explain exactly what they collect.</p>'),
-    ('services', 'Other services',
-     '<p>Your browser loads this site’s fonts from Google Fonts and one small scrolling script from jsDelivr. Both receive your IP address and browser details so they can deliver the files. Google states that Google Fonts doesn’t set cookies, and jsDelivr states that its service doesn’t use cookies.</p>'),
-    ('choices', 'Your choices',
-     '<p>Press <b>Cookie settings</b> at the bottom of any page to change your choice. You can also block cookies or clear this site’s data in your browser settings at any time. The site works either way; if you clear its data, the banner will simply ask again.</p>'),
-]
-
 
 def build_legal():
     return {
@@ -422,14 +400,10 @@ def build_legal():
                                    'How Joel Varghese’s portfolio handles personal information under Canada’s PIPEDA: what is collected, why, who helps run the site and your rights.',
                                    f'This is {WHO}. This policy explains what personal information I collect through this website, why I collect it, how I protect it and the choices you have. I handle personal information in line with Canada’s <i>Personal Information Protection and Electronic Documents Act</i> (PIPEDA).',
                                    PRIVACY, f'I’m Joel Varghese, and I’m responsible for personal information handled through this site. For questions or requests, email {MAIL}.'),
-        'terms.html': legal_page('terms.html', 'Terms of <em>use.</em>', 'Terms of use',
-                                 'The terms for using Joel Varghese’s portfolio website: content ownership, client work, results, liability and Ontario law.',
+        'terms.html': legal_page('terms.html', 'Terms & <em>conditions.</em>', 'Terms and conditions',
+                                 'The terms for using Joel Varghese’s portfolio website: content ownership, copying, liability and Ontario law.',
                                  f'These terms apply to your use of this website, {WHO}. By using the site, you accept them. If you don’t agree, please don’t use it.',
                                  TERMS, f'Questions about these terms: {MAIL}.'),
-        'cookies.html': legal_page('cookies.html', 'Cookie <em>policy.</em>', 'Cookie policy',
-                                   'The browser storage and cookies used on Joel Varghese’s portfolio, why they’re there and how to change your choice.',
-                                   'The short version: this site sets no cookies of its own, runs no analytics and doesn’t track you across the web. To work smoothly, it keeps two small notes in your browser, and my hosting provider may use a security cookie when it needs one. Here are the details.',
-                                   COOKIES, f'Questions about cookies or storage on this site: {MAIL}.'),
     }
 
 

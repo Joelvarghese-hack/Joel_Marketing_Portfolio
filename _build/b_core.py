@@ -65,15 +65,15 @@ FAVICON = ('data:image/svg+xml,' + _FAV.replace('class="cmp" ', '').replace('ari
 
 PAGES = [  # (file, word, live count shown beside it in the menu)
     ('index.html', 'Home', 'Start here'),
-    ('portfolio.html', 'Portfolio', '12 projects'),
-    ('services.html', 'Services', '5 skills'),
+    ('portfolio.html', 'Portfolio', '22 projects'),
+    ('skills.html', 'Skills', '5 skills'),
     ('about.html', 'About', 'Kingston, ON'),
     ('insights.html', 'Insights', '7 notes'),
     ('contact.html', 'Contact', 'Replies in 1 day'),
 ]
 SKILLS = [  # (slug, name, short)
     ('ux-web', 'UX & web', 'UX & web'),
-    ('ads-local', 'Ads & local', 'Ads & local search'),
+    ('design-brand', 'Design & brand', 'Design & brand'),
     ('social-content', 'Social & content', 'Social & content'),
     ('brand-partnerships', 'Partnerships', 'Brand partnerships'),
     ('ai-automation', 'AI & automation', 'AI & automation'),
@@ -85,10 +85,10 @@ CASES = [  # (slug, short name): order used in menus, "next" links and the foote
     ('alchemist', 'Alchemist · Au-ntourage'),
     ('sandy-pines', 'Sandy Pines Wildlife'),
     ('kasador', 'Kasador'),
-    ('impact-2k26', 'IMPACT 2K26'),
+    ('design', 'Design work'),
     ('kingston-transit', 'Kingston Transit'),
 ]
-TOOLS = ['Figma', 'Miro', 'Photoshop', 'Premiere Pro', 'Canva', 'CapCut', 'Meta Ads', 'Google Ads', 'Google Business Profile', 'Claude', 'Gemini', 'Hootsuite']
+TOOLS = ['Figma', 'Miro', 'Photoshop', 'Premiere Pro', 'Canva', 'CapCut', 'Claude', 'Claude Code', 'Gemini', 'Hootsuite']
 
 LOADER_JS = ('try{var d=document.documentElement;if(matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("ld-skip");'
              'else{d.classList.add("ld-on");if(sessionStorage.getItem("jv:ld"))d.classList.add("ld-quick")}}catch(e){}')
@@ -128,7 +128,7 @@ def loader():
 def nav():
     return (f'<a class="skip" href="#main">Skip to content</a>\n'
             f'<header class="nav"><a class="brand" href="index.html" aria-label="Joel Varghese, home">{wordmark()}</a>'
-            f'<div class="nav-r"><a class="pill pill-go" href="#start" data-mag><span class="lbl">Work with me →</span></a>'
+            f'<div class="nav-r"><a class="pill pill-go" href="#start" data-mag><span class="lbl">Let’s talk →</span></a>'
             f'<button class="pill pill-menu" type="button" data-menu aria-expanded="false" aria-controls="menu">'
             f'<span class="lbl"><span class="pm-t">Menu</span><span class="pm-t">Close</span></span><span class="pm-d" aria-hidden="true"><i></i><i></i></span></button></div></header>')
 
@@ -177,12 +177,12 @@ def menu(current):
         cur = ' aria-current="page"' if f == current else ''
         links.append(f'<a class="mm-link" href="{f}" style="--i:{i}"{cur}><span class="mm-word"><b>{w}</b><em>{w}</em></span>'
                      f'<small class="mm-n">{E(cnt)}</small></a>')
-    svcs = ''.join(f'<a class="mm-svc" href="service-{s}.html"><i>{k + 1}</i>{E(n)}<span>↗</span></a>' for k, (s, n, _) in enumerate(SKILLS))
+    svcs = ''.join(f'<a class="mm-svc" href="skill-{s}.html"><i>{k + 1}</i>{E(n)}<span>↗</span></a>' for k, (s, n, _) in enumerate(SKILLS))
     # data-lenis-prevent: smooth scroll is paused while the menu is open, so let the menu scroll natively on small screens
     return (f'<div class="mm" id="menu" aria-hidden="true"><div class="mm-body" data-lenis-prevent><div class="mm-inner">'
             f'<nav aria-label="Pages">{"".join(links)}</nav>'
-            f'<div class="mm-right"><p class="mm-h">Services</p>{svcs}'
-            f'<a class="mm-pill" href="#start" data-start>Work with me <b>→</b></a>'
+            f'<div class="mm-right"><p class="mm-h">Skills</p>{svcs}'
+            f'<a class="mm-pill" href="#start" data-start>Let’s talk <b>→</b></a>'
             f'<p class="mm-contact"><a href="mailto:{EMAIL}">{EMAIL}</a><a href="tel:{TEL}">{PHONE}</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></p></div>'
             f'</div><div class="mm-kip">{kip()}</div></div></div>')
 
@@ -190,11 +190,11 @@ def menu(current):
 def modal():
     return (f'<div class="md" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="md-h"><div class="md-veil"></div><div class="md-box" data-lenis-prevent>'
             f'<button class="md-x" type="button" aria-label="Close">✕</button>'
-            f'<div class="md-form"><h3 id="md-h">What are you <em>working on?</em></h3>'
-            f'<p>A few lines is plenty: the goal, the timing, what isn’t working today. It opens as an email to me, so nothing is stored on this site.</p>'
+            f'<div class="md-form"><h3 id="md-h">Tell me about <em>the role.</em></h3>'
+            f'<p>A few lines is plenty: the team, the work and the timing. It opens as an email to me, so nothing is stored on this site.</p>'
             f'<form data-to="{EMAIL}"><input name="name" placeholder="Your name" autocomplete="name" aria-label="Your name" required>'
             f'<input name="email" type="email" placeholder="Your email" autocomplete="email" aria-label="Your email" required>'
-            f'<textarea name="message" rows="4" placeholder="What do you need help with?" aria-label="What do you need help with?"></textarea>'
+            f'<textarea name="message" rows="4" placeholder="Your message" aria-label="Your message"></textarea>'
             f'<button class="btn" type="submit" data-busy="Opening your email…" data-done="Draft ready ✓"><span class="lbl">Send it →</span></button></form>'
             f'<p class="ok">Your email app should open with the message filled in. If it didn’t, write to {EMAIL}.</p></div>'
             f'<div class="md-art" aria-hidden="true">{room(sizes="(max-width: 720px) 1px, 540px")}</div></div></div>')
@@ -211,9 +211,9 @@ PIN = ('<svg class="cta-pin" viewBox="0 0 32 44" aria-hidden="true"><path d="M16
 
 def cta():
     return (f'<section class="cta" data-theme="light" aria-labelledby="cta-h"><div class="cta-card">{CONTOURS}'
-            f'<div class="cta-in"><h2 class="cta-h" id="cta-h" data-rv>Let’s put your business on the <em>map.{PIN}</em></h2>'
-            f'<p class="cta-sub" data-rv>Tell me where you are and what you need. You’ll hear back by the next business day, with honest next steps.</p>'
-            f'<div class="cta-row" data-rv><a class="cta-go" href="#start" data-mag><span class="lbl">Work with me <span class="arr">→</span></span></a>'
+            f'<div class="cta-in"><h2 class="cta-h" id="cta-h" data-rv>Put me on your <em>map.{PIN}</em></h2>'
+            f'<p class="cta-sub" data-rv>If you’re hiring for marketing, content, design or UX, I’d like to hear about the team and the work.</p>'
+            f'<div class="cta-row" data-rv><a class="cta-go" href="#start" data-mag><span class="lbl">Let’s talk <span class="arr">→</span></span></a>'
             f'<a class="cta-ghost" href="portfolio.html">See my portfolio</a></div>'
             f'<p class="cta-trust" data-rv><i aria-hidden="true"></i>Kingston, Ontario · Replies by the next business day</p></div></div></section>')
 
@@ -224,36 +224,26 @@ def footer():
     return (f'<div class="ft-wrap"><footer class="ft" data-theme="dark">'
             f'<div class="ft-main"><div class="ft-lead"><a class="ft-wm" href="index.html" aria-label="Joel Varghese, home">{wordmark()}</a>'
             f'<p class="ft-h">Based in Kingston, working across <em>Ontario.</em></p>'
-            f'<a class="pill pill-go ft-go" href="#start" data-mag><span class="lbl">Work with me →</span></a></div>'
+            f'<a class="pill pill-go ft-go" href="#start" data-mag><span class="lbl">Let’s talk →</span></a></div>'
             f'<nav class="ft-col" aria-label="Pages"><p class="ft-l">Pages</p>{pages}</nav>'
             f'<nav class="ft-col" aria-label="Case files"><p class="ft-l">Case files</p>{cases}</nav>'
             f'<div class="ft-col"><p class="ft-l">Elsewhere</p><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a>'
             f'<a href="mailto:{EMAIL}">{EMAIL.replace("@", "<wbr>@")}</a><a href="tel:{TEL}">{PHONE}</a></div>'
             f'<div class="ft-kip"><p class="ft-say">Thanks for scrolling this far. <a href="#start" data-start>Say hi?</a></p>{kip("ft-k")}</div></div>'
-            f'<div class="ft-bottom"><p>© <span data-year>2026</span> Joel Varghese. Original words, design and art. Please don’t copy.</p>'
-            f'<div class="links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="cookies.html">Cookies</a><button type="button" data-cookie-prefs>Cookie settings</button></div></div>'
+            f'<div class="ft-bottom"><p>© <span data-year>2026</span> Joel Varghese</p>'
+            f'<div class="links"><a href="terms.html">Terms &amp; conditions</a><a href="privacy.html">Privacy policy</a></div></div>'
             f'</footer></div>')
 
 
 def page(file, title, desc, body, extra_head='', with_cta=True):
     return (head(title, desc, extra_head) + '\n<body>\n' + loader() + '\n' + nav() + '\n' + menu(file) + '\n'
-            + f'<main id="main">\n{body}\n' + (cta() if with_cta else '') + '\n</main>\n' + footer() + '\n' + modal() + '\n' + scroll_pill() + consent() + '\n</body>\n</html>\n')
+            + f'<main id="main">\n{body}\n' + (cta() if with_cta else '') + '\n</main>\n' + footer() + '\n' + modal() + '\n' + scroll_pill() + '\n</body>\n</html>\n')
 
 
 def scroll_pill():
-    # a slowly turning badge: "Scroll · All aboard" on the way down, "Back to the top" once you are past halfway
-    ring = lambda txt, cls: (f'<text class="{cls}"><textPath href="#scrl-p" startOffset="0">{txt}</textPath></text>')
-    return ('<button class="scrl" type="button" data-scrl aria-label="Scroll down"><svg class="scrl-ring" viewBox="0 0 100 100" aria-hidden="true">'
-            '<defs><path id="scrl-p" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0"/></defs>'
-            + ring('SCROLL · ALL ABOARD · SCROLL · ALL ABOARD ·', 'dn') + ring('BACK TO THE TOP · BACK TO THE TOP ·', 'upt') +
-            '</svg><svg class="scrl-a" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M1.5 9.5 6 14l4.5-4.5"/></svg></button>')
-
-
-def consent():
-    # cookie choice: analytics only load after Yes, and No is as easy as Yes
-    return ('<div class="ck" role="dialog" aria-modal="false" aria-labelledby="ck-p" hidden>'
-            '<p id="ck-p">A quick note on cookies: analytics only, and only if you say yes. <a href="cookies.html">Cookie policy</a></p>'
-            '<div class="ck-row"><button type="button" class="ck-no" data-ck="no">No thanks</button><button type="button" class="ck-yes" data-ck="yes">Yes</button></div></div>')
+    # one fixed button: scrolls down a screen, then back to the top once you are past halfway
+    return ('<button class="scrl" type="button" data-scrl aria-label="Scroll down"><svg class="scrl-a" viewBox="0 0 12 16" aria-hidden="true">'
+            '<path d="M6 1v13M1.5 9.5 6 14l4.5-4.5"/></svg></button>')
 
 
 def img(src, alt, w, h, cls='', lazy=True, extra=''):

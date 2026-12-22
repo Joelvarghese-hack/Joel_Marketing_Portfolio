@@ -28,7 +28,7 @@
   const ART={w:{W:1920,H:1080,x:1000,y:230,s:1},p:{W:900,H:1600,x:382,y:252,s:.8}};
   const mqArt=W.matchMedia('(max-aspect-ratio: 4/5)'),mqTall=W.matchMedia('(max-aspect-ratio: 1/1)');
   let Wd=0,Ht=0,fcx=0,fcy=0,fW=1,fH=1,S=5,tall=false,TX=[0,0,0,0],cbox=null,FR={l:0,t:0,r:0,b:0},CK={x:0,y:0,rd:0,rr:0},LPS=[];
-  let CWb=300,CHb=188,slot=[],wc=300,ws=200,cw=230,R=900,stepPx=260,stepDeg=17;
+  let WY=300,CWb=300,CHb=188,slot=[],wc=300,ws=200,cw=230,R=900,stepPx=260,stepDeg=17;
   function measure(){
     Wd=stage.clientWidth;Ht=stage.clientHeight;tall=mqTall.matches;
     const A=mqArt.matches?ART.p:ART.w,ar=A.W/A.H,bw=Math.max(Wd,Ht*ar),bh=Math.max(Ht,Wd/ar),bx=(Wd-bw)/2,by=(Ht-bh)/2,u=bw/A.W,k=u*A.s;
@@ -54,6 +54,12 @@
       slot=[[.5,.25],[.765,.52],[.5,.79],[.235,.52]];stepPx=R*Math.sin(stepDeg*Math.PI/180)}
     else{wc=Math.min(.74*Wd,.36*Ht/.625);ws=wc*.86;cw=Math.min(.4*Wd,.2*Ht/.625);R=0;
       slot=[[.29,.33],[.71,.33],[.71,.55],[.29,.55]];stepPx=Wd*.8}
+    /* free space: from under the filter chips to the bottom (desktop) or to the project text (phones) */
+    {const hd=$('.hx-head',ui),top=hd.offsetTop+hd.offsetHeight+(tall?18:34);
+      const bot=tall?panel.offsetTop-18:panel.offsetTop-18,ctl=tall?64:0,room=Math.max(120,bot-top-ctl);
+      if(tall)wc=Math.min(.86*Wd,room/.625);else{const drop=R*(1-Math.cos(2*stepDeg*Math.PI/180));wc=Math.min(.31*Wd,Math.max(.2*Wd,(room-drop*.62)/.625))}
+      ws=wc*(tall?.86:.68);if(!tall)cw=Math.min(cw,wc*.76);
+      WY=top+(tall?Math.max(wc*.625,Math.min(room,wc*.625))/2+Math.max(0,(room-wc*.625)/2):wc*.3125+10);put(ui,'--wy',f2(WY)+'px')}
     CWb=wc;CHb=wc*.625;put(ui,'--chh',f2(CHb/2)+'px');
     put(cardsEl,'--cw',f2(CWb)+'px');put(cardsEl,'--ch',f2(CHb)+'px');put(cardsEl,'--cr',f2(Math.max(8,CWb*.035))+'px');
     morph.setAttribute('viewBox',`0 0 ${Wd} ${Ht}`);
@@ -106,8 +112,8 @@
   const match=i=>!cur||DATA[i].ind===cur;
   function wheelAt(i,p){const off=wrap(i-p),a=Math.abs(off);
     if(!tall){const r=off*stepDeg*Math.PI/180;
-      return {x:Wd/2+Math.sin(r)*R,y:Ht*1.5-Math.cos(r)*R,w:lerp(wc,ws,Math.min(1,a)),rot:off*stepDeg*.55,op:a<=2?1:clamp(3-a,0,1),z:100-Math.round(a*10)}}
-    return {x:Wd/2+off*Wd*.8,y:Ht*.42,w:lerp(wc,ws,Math.min(1,a)),rot:off*2.5,op:a<=1?1:clamp(2-a,0,1),z:100-Math.round(a*10)}}
+      return {x:Wd/2+Math.sin(r)*R,y:WY+R-Math.cos(r)*R,w:lerp(wc,ws,Math.min(1,a)),rot:off*stepDeg*.55,op:a<=2?1:clamp(3-a,0,1),z:100-Math.round(a*10)}}
+    return {x:Wd/2+off*Wd*.92,y:WY,w:lerp(wc,ws,Math.min(1,a)),rot:off*2.5,op:a<=1?1:clamp(2-a,0,1),z:100-Math.round(a*10)}}
   function slotAt(s){return {x:slot[s][0]*Wd,y:slot[s][1]*Ht,w:cw,rot:0,op:1,z:60}}
   function setActive(i){if(i===ai)return;ai=i;const d=DATA[i];
     elNum.textContent=`${String(i+1).padStart(2,'0')} / ${String(N).padStart(2,'0')} · ${d.ind}`;elName.textContent=d.title;elRes.textContent=d.res;elView.href=d.href;
@@ -122,7 +128,7 @@
 
   /* ---- render ---- */
   const BEATS=[[T.push1+.05,T.wind0+.3,'01 · Listen','Good marketing starts with one honest <em>question.</em>'],
-    [T.wind0+.3,T.rel0+.3,'02 · Make','Then I build the page, the post and the ad that <em>answer</em> it.'],
+    [T.wind0+.3,T.rel0+.3,'02 · Make','Then I build the page and the posts that <em>answer</em> it.'],
     [T.rel0+.3,T.mor0+.35,'03 · Measure','Every number teaches the next round. Nothing is <em>guesswork.</em>']];
   let tCur=0,wasDark=null;
   const lerpC=(a,b,m)=>`rgb(${Math.round(lerp(a[0],b[0],m))},${Math.round(lerp(a[1],b[1],m))},${Math.round(lerp(a[2],b[2],m))})`;

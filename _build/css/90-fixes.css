@@ -1,0 +1,123 @@
+/* ===== Header: a soft blur that fades into the page while scrolling ===== */
+.nav:before{content:"";position:absolute;inset:0 0 -30px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .45s var(--e-std);
+  background:linear-gradient(#f4f0e7c7,#f4f0e78f 45%,#f4f0e700);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  -webkit-mask:linear-gradient(#000 48%,#0000);mask:linear-gradient(#000 48%,#0000)}
+.nav.on-dark:before{background:linear-gradient(#13171abf,#13171a85 45%,#13171a00)}
+.nav.scrolled:before{opacity:1}
+body.menu-open .nav:before{opacity:0}
+
+/* ===== What I work by ===== */
+/* the split-word spans must never pick up small label styles from their section */
+.vals-head h2 span{font:inherit;letter-spacing:inherit;color:inherit}
+.vals-head h2{font-size:clamp(42px,5.4vw,80px);line-height:1}
+.vals li{grid-template-columns:56px minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);padding:clamp(22px,2.4vw,34px) 0}
+.vals li i{font-size:17px}
+.vals li b{font-size:clamp(27px,3.1vw,46px);color:var(--on-dark)}
+.vals li p{font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:#f1ece1cc}
+.vals li:hover p,.vals li.on p{color:var(--on-dark)}
+@media (max-width:760px){.vals li{grid-template-columns:34px minmax(0,1fr);row-gap:10px;align-items:baseline}}
+
+/* ===== Skills board and cards ===== */
+.sv-pick{font:700 clamp(21px,2vw,30px)/1.2 var(--f-sans);letter-spacing:-.015em;text-transform:none;color:var(--night);white-space:normal;gap:14px}
+.sv-pick b{width:44px;height:44px;border-radius:12px;font-size:20px;flex:none}
+:has(+.hs-tk){margin-bottom:26px}
+.hs-tk{letter-spacing:.08em;font-size:13px}
+
+/* ===== Two-column intros: heading and text share one centre line ===== */
+@media (min-width:901px){.duo{align-items:center}}
+.cs-ch .duo{margin-top:0}
+
+/* ===== Case pages ===== */
+.cs-back{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:99px;font:600 17px/1 var(--f-sans);letter-spacing:-.005em;text-transform:none;color:var(--night);box-shadow:inset 0 0 0 1.5px #13171a40;transition:background .25s,color .25s}
+.cs-back:hover{background:var(--night);color:var(--stone)}
+.cs-meta dt{font:600 15px/1.2 var(--f-sans);letter-spacing:0;text-transform:none}
+.cs-meta dd{font-size:17px}
+.cs-shot{padding-bottom:clamp(40px,4.6vw,64px)}
+.cs-win-bar span{font-size:12px;letter-spacing:.02em}
+.cs-cap{font:500 16px/1.45 var(--f-sans);letter-spacing:0;text-transform:none;color:var(--body)}
+.cs-gl{padding:0 var(--gutter) clamp(56px,6vw,88px)}
+.cs-gl dl{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cs-gl dl>div{padding:26px 24px 30px;border-radius:18px;background:var(--sheet,#fff);box-shadow:0 0 0 1px #13171a14}
+.cs-gl dt{font:700 22px/1.1 var(--f-sans);letter-spacing:-.02em;color:var(--buoy-ink,var(--buoy))}
+.cs-gl dd{margin:12px 0 0;font-size:17px;line-height:1.55;color:var(--night)}
+@media (max-width:1040px){.cs-gl dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.cs-gl dl{grid-template-columns:minmax(0,1fr)}}
+.cs-nums{padding:clamp(48px,5.4vw,80px) var(--gutter)}
+.cs-nums ul{margin-top:0;gap:clamp(24px,3.6vw,60px)}
+.cs-nums b{font-size:clamp(44px,4.7vw,70px);line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.cs-nums .nu{display:inline-block;font-size:.62em;font-weight:500;letter-spacing:0;margin:0 .1em;transform:translateY(-.22em)}
+.cs-nums .nu:first-child{margin-left:0}
+.cs-nums small{font-size:17px;line-height:1.45;color:#f1ece1cc;max-width:26ch}
+.cs-nums-note{margin-top:clamp(28px,3vw,40px);font:400 17px/1.55 var(--f-sans);letter-spacing:0;text-transform:none;color:#f1ece1cc;max-width:74ch}
+.cs-ch{padding:clamp(56px,6.4vw,96px) var(--gutter)}
+.cs-card i{font-size:15px;letter-spacing:.04em}
+.cs-card h3{font-size:21px}
+.cs-card p{font-size:16.5px;color:#f1ece1c2}
+.cs-strip{font-size:14px;margin-top:clamp(28px,3vw,44px)}
+.cs-quote{padding:clamp(52px,6vw,88px) var(--gutter)}
+.cs-quote:before{margin-bottom:6px;font-size:clamp(80px,8vw,116px)}
+.cs-quote p{margin-top:20px;font:500 clamp(18px,1.5vw,21px)/1.4 var(--f-sans);letter-spacing:0;text-transform:none;color:var(--body)}
+.cs-next small{font:600 18px/1 var(--f-sans);letter-spacing:0;text-transform:none}
+
+/* one project inside a case page: what it was, the goal, the work, the outcome */
+.cs-figs{gap:18px}
+.cs-sec{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px clamp(32px,5vw,80px);align-items:start;margin-top:clamp(34px,4.4vw,64px);padding-top:clamp(28px,3vw,40px);border-top:1px solid #f1ece12e;scroll-margin-top:100px}
+.cs-sec:first-child{margin-top:0}
+.cs-sec h3{font:600 clamp(28px,2.9vw,42px)/1.06 var(--f-sans);letter-spacing:-.03em;color:var(--on-dark);text-wrap:balance}
+.cs-sec-h p{margin-top:14px;font-size:clamp(17px,1.35vw,19px);line-height:1.55;color:#f1ece1cc}
+.cs-sec dl{margin:0;display:grid;gap:0}
+.cs-sec dl>div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid #f1ece11f}
+.cs-sec dl>div:first-child{padding-top:4px;border-top:0}
+.cs-sec dt{font:600 17px/1.55 var(--f-sans);color:var(--buoy-hi)}
+.cs-sec dd{margin:0;font-size:17px;line-height:1.55;color:#f1ece1e0}
+@media (max-width:900px){.cs-sec{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.cs-sec dl>div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.cs-figs figcaption,.ar-fig figcaption{font:500 16px/1.45 var(--f-sans);letter-spacing:0;text-transform:none}
+.cs-figs figcaption{color:#f1ece1b8}
+
+/* ===== Portfolio cards ===== */
+.wa-card:hover,.wa-card:focus-visible{transform:translateY(-5px)}
+.wa:not(.as-list) .wa-shot{aspect-ratio:16/10}
+.wa-t{font-size:18px;line-height:1.25}
+.pf-note{font:400 17px/1.6 var(--f-sans);letter-spacing:0;text-transform:none}
+.dd-tag{font:600 15px/1.2 var(--f-sans);letter-spacing:0;text-transform:none}
+.dd-go{font-size:16px}
+.hx-panel h3{hyphens:none}.hx-panel h3 .nw{white-space:nowrap}
+.rt-certs ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.rt-certs ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.rt-certs ul{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== Footer: room for the scroll button ===== */
+@media (min-width:601px){.ft-bottom{padding-right:84px}}
+@media (max-width:600px){.ft-bottom{padding-right:72px}}
+
+/* ===== Skill pages ===== */
+.why{padding:clamp(64px,7vw,104px) var(--gutter)}
+.svb-sec{margin-top:clamp(56px,6.4vw,92px)}
+.why-card small,.svb-mq{font-size:14px;letter-spacing:.06em}
+.svb-see{margin-top:34px}
+.pr-one h2+*{margin-top:22px}
+.pr-one>*+*{margin-top:0}
+.pr-one{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:center}
+@media (max-width:900px){.pr-one{grid-template-columns:minmax(0,1fr)}}
+.dd{padding-top:clamp(56px,6vw,88px)}.dd-h2{margin-top:0}
+
+/* ===== Small text, raised everywhere ===== */
+.btn{font-size:14px}
+.pill{font-size:14px;letter-spacing:.05em}
+.tagpill{font:600 14px/1 var(--f-sans);letter-spacing:0;text-transform:none;padding:6px 11px}
+.kd-tab b,.kd-num{font-size:max(1cqw,14px)}
+.kd-lab{font-size:max(.95cqw,13px)}
+.kd-bf{font-size:max(.95cqw,13px);letter-spacing:.06em}
+.kd-chips li{font-size:max(.95cqw,14px)}
+.kd.acc .kd-lab{font-size:13px}.kd.acc .kd-chips li{font-size:14px}
+.ct-f label,.ct-f legend{font-size:16px}.ct-f label small,.ct-f legend small{font-size:14px}
+@media (max-width:600px){.pill{font-size:12.5px;letter-spacing:.03em}}
+
+.pf-note .tagpill{color:var(--stone);box-shadow:inset 0 0 0 1px #f4f0e766}
+@media (min-width:1180px){.dd-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* phones: lift the ferry so the whole hull clears the boarding pass */
+@media (max-width:760px){.rd-film picture,.rd-vid{top:-18%;bottom:auto;height:118%}
+  .scrl{width:46px;height:46px}}
+@media (min-width:761px) and (max-aspect-ratio:4/5){.rd-film picture,.rd-vid{top:-20%;bottom:auto;height:120%}}
+.ct-f legend{margin-bottom:12px}

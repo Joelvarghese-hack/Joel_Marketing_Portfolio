@@ -1,190 +1,187 @@
-"""Services hub (sailings board + sideways ferry cards + two tools) and the five skill pages."""
+"""Skills hub (sailings board + sideways ferry cards + Spend guard) and the five skill pages, each with its own scroll film."""
 import json, os
-from b_core import E, eb, img, sk, page, faq, mark, ARROW, SEARCH, SKILLS
+from b_core import E, page, faq, mark, img, SEARCH, SKILLS
 from b_home import DECK
 
-AREAS = ['Kingston', 'Belleville', 'Napanee', 'Gananoque', 'Brockville', 'Ottawa', 'Toronto', 'Remote across Ontario']
-WHAT = {'ux-web': 'Sites that confuse', 'ads-local': 'Ads you can’t measure', 'social-content': 'Feeds that go quiet',
-        'brand-partnerships': 'Partners to pitch', 'ai-automation': 'Weeks lost to busywork'}
-# what each sailing "calls at" on the departures board (deliverables, max 18 characters)
-CALLS = {'ux-web': 'Interviews · Figma', 'ads-local': 'Meta · Google ads', 'social-content': 'Calendars · reels',
-         'brand-partnerships': 'Research · pitches', 'ai-automation': 'Prompts · reports'}
+# what each sailing "calls at" on the departures board (max 18 characters)
+CALLS = {'ux-web': 'Interviews · Figma', 'design-brand': 'Logos · posters', 'social-content': 'Calendars · reels',
+         'brand-partnerships': 'Research · pitches', 'ai-automation': 'Content · reports'}
 
 S = {}
 S['ux-web'] = dict(
-    h1='Pages people <em>can actually use.</em>',
-    lede='I research how people use your site, map the path they should take, then design and build pages that get them there.',
-    pill='My UX work comes from my St. Lawrence College UX program and a live client site. Each case study says which is which.',
-    ui=('Example · usability check', [('Find the booking form', '2 TAPS'), ('Pick a date', '1 SCREEN'), ('Send the enquiry', 'DONE')]),
-    why_h='Good pages <em>do the selling.</em>', why_l='Most visitors decide in seconds whether a site is worth their time. Clear pages keep them long enough to act.',
+    h1='Pages people can <em>actually use.</em>',
+    lede='I find out how people really use a site, map the path they should take, then design and build the pages that get them there.',
+    pill='My UX work comes from my St. Lawrence College UX program and live websites. Each case study says which is which.',
+    steps=('From notes to page', ['The research', 'The wireframe', 'The screen', 'The test']),
+    q='Find the booking form', hit=('✓', 'Found in two taps', 'Example usability check'), lev=['Ask', 'Sketch', 'Test'],
+    why_h='Good pages answer <em>one question.</em>', why_l='Most visitors decide in seconds whether a page is worth their time. Clear pages keep them long enough to act.',
     why=[('Clarity', 'One job per page', 'Each page answers one question and points to one next step.'),
-         ('Speed', 'Fast on a phone', 'Light pages that load quickly on a bus, not just on office Wi-Fi.'),
-         ('Proof', 'Checked with people', 'Usability checks with real people before anything is called done.')],
+         ('Speed', 'Fast on a phone', 'Light pages that load quickly on a bus, not only on office Wi-Fi.'),
+         ('Proof', 'Checked with people', 'Real people try real tasks before anything is called done.')],
     dlv=[('User interviews', 'Conversations with the people who use the site, or should.'), ('Journey maps', 'The path people take today, and the one they should.'),
-         ('Wireframes in Figma', 'Page layouts to react to before anything is built.'), ('Usability checks', 'Real people trying real tasks, with notes on what tripped them up.')],
-    turns=[('Listen', 'Interviews and analytics show where people get stuck.'), ('Shape', 'Journey maps and wireframes, reviewed with you.'), ('Check', 'Usability checks and fixes, then launch.')],
-    faq=[('Do you build the site too, or only design it?', 'Both. I design in Figma and build simple, fast sites myself. For bigger builds I hand over clear, developer-ready designs.'),
-         ('How many people does a usability check need?', 'Fewer than you’d think. A handful of people trying the same tasks usually shows the biggest problems. I’d rather test small and often than once, late.'),
-         ('Can you work with my current website?', 'Yes. Often the fastest win is fixing the pages you already have, not starting over.')],
+         ('Wireframes in Figma', 'Page layouts the team can react to before anything is built.'), ('Usability checks', 'Real tasks, with notes on what tripped people up.')],
+    turns=[('Listen', 'Interviews, focus groups and analytics show where people get stuck.'), ('Shape', 'Journey maps and wireframes, reviewed with the team.'), ('Check', 'Usability checks and fixes, then launch.')],
+    tools=['Figma', 'Miro', 'Claude Code', 'HTML & CSS'], see=('City of Kingston grants portal', 'case-city-of-kingston.html'),
+    faq=[('Do you build pages too, or only design them?', 'Both. I design in Figma and build simple, fast sites myself with AI-assisted coding. For bigger builds I hand developers clear, labelled designs.'),
+         ('What’s the biggest research project you’ve run?', 'The City of Kingston grants portal: six municipalities compared, a focus group with five City staff, an 11-phase journey map and a 10-screen prototype.'),
+         ('How do you test a design?', 'Small and often. A handful of people trying the same tasks usually shows the biggest problems early, while they’re cheap to fix.')],
     mq='USER INTERVIEWS ✳ JOURNEY MAPS ✳ WIREFRAMES ✳ USABILITY CHECKS ✳ FIGMA ✳ MIRO ✳ ',
 )
-S['ads-local'] = dict(
-    dlv=[('Meta Ads', 'Campaigns for people who aren’t searching yet, built from your own photos.'), ('Google Search ads', 'Ads for people already looking, grouped by service.'),
-         ('Local SEO', 'Your Google Business Profile, local pages and the basics search engines read.'), ('Budget guardrails', 'One total cap, a daily spend check, and nothing new without your yes.')],
-    turns=[('Set up', 'Profile, pages, tracking and ad accounts, checked before a dollar is spent.'), ('Run', 'Capped campaigns with a daily spend check.'), ('Read out', 'What moved, what didn’t and what we try next, in plain words.')],
-    faq=[('How small can a budget be?', 'Small. I’ve run campaigns on a few dollars a day. The trick is a hard cap and moving the money to what’s working.'),
-         ('Do you need access to my ad accounts?', 'Yes, as a partner or admin on your own accounts, so you keep ownership of everything, including the data.'),
-         ('Will you guarantee first place on Google?', 'No, and be wary of anyone who does. I’ll set things up properly, show you what changed and keep improving it.'),
-         ('How soon will I see results?', 'Ads can bring clicks within days. Local search builds over weeks and months, especially reviews.')],
-    mq='META ADS ✳ GOOGLE SEARCH ADS ✳ GOOGLE BUSINESS PROFILE ✳ LOCAL SEO ✳ BUDGET GUARDRAILS ✳ ',
+S['design-brand'] = dict(
+    h1='One look, <em>everywhere.</em>',
+    lede='I design logos, style guides, posters, stage screens and social graphics, and I keep them all looking like one family.',
+    pill='Some of these pieces were live, some were concept work. The design page labels each one.',
+    steps=('From sketch to system', ['The sketch', 'The mark', 'The poster', 'The style guide']),
+    q='One logo, every size', hit=('✓', 'Style guide ready', 'Colour, type, spacing, logo rules'), lev=['Mark', 'Colour', 'Type'],
+    why_h='People trust what they <em>recognize.</em>', why_l='When every poster, page and post shares one look, people know who it’s from before they read a word.',
+    why=[('System', 'Rules before pieces', 'Colours, type and spacing are set once, so every new piece starts halfway done.'),
+         ('Distance', 'Readable from the back row', 'Posters and stage screens are checked at the size and distance people really see them.'),
+         ('Care', 'The small things', 'Spacing, alignment and spelling get the same attention as the big idea.')],
+    dlv=[('Logos and marks', 'Drawn to work in one colour, at any size.'), ('Style guides', 'Logo rules, colours and type on a few clear pages.'),
+         ('Posters and print', 'Event posters, invitations, business cards and T-shirts.'), ('Event screens', 'Speaker banners, stage slides and live-stream graphics.')],
+    turns=[('Brief', 'Who it’s for, where it will be seen and what it has to say.'), ('Explore', 'A few honest directions, then one gets sharper.'), ('Finish', 'Final files, sized and named so anyone can use them.')],
+    tools=['Photoshop', 'Canva', 'Figma', 'Premiere Pro'], see=('Design work', 'case-design.html'),
+    faq=[('What have you designed?', 'Eleven event graphics for the IMPACT 2K26 camp, live-stream screens for Sunday services, invitation and event posters, my own brand kit, and the Nova Solutions mark. The Design work page shows them all.'),
+         ('Can you follow an existing brand guide?', 'Yes, and I enjoy it. A clear guide makes the work faster and the results more consistent.'),
+         ('Which files do you hand over?', 'Print-ready PDFs, web-ready images and the editable source, named so the next person can find them.')],
+    mq='LOGOS ✳ STYLE GUIDES ✳ POSTERS ✳ EVENT SCREENS ✳ SOCIAL GRAPHICS ✳ PHOTOSHOP ✳ CANVA ✳ ',
 )
 S['social-content'] = dict(
-    h1='Posts that <em>sound like you.</em>',
-    lede='A content calendar you can actually keep, with posters, reels and captions written in your voice and made from your own photos.',
-    pill='I don’t buy followers or chase every trend. Steady, useful posts beat one viral week.',
-    ui=('Example · this week’s plan', [('Mon · Poster', 'READY'), ('Wed · Silent reel', 'EDITING'), ('Fri · Behind the scenes', 'DRAFT')]),
-    why_h='A steady feed <em>builds trust.</em>', why_l='People check your social before they book, buy or donate. A quiet or messy feed costs you, even if nobody says so.',
-    why=[('Rhythm', 'A calendar you can keep', 'Fewer, better posts on a schedule that fits your week.'),
-         ('Voice', 'Words that sound like you', 'Captions and on-screen text written the way you’d say it.'),
+    h1='Posts that sound like <em>a person.</em>',
+    lede='I plan the calendar, make the posters and reels, and write the captions, so a feed stays steady and sounds like the people behind it.',
+    pill='I look after social media and posts for Aura Films, a Kingston photography studio, right now.',
+    steps=('From shoot to post', ['The shoot', 'The edit', 'The caption', 'The post']),
+    q='Write it the way you’d say it', hit=('✓', 'Friday’s post is ready', 'Example, waiting for a yes'), lev=['Plan', 'Make', 'Post'],
+    why_h='A steady feed <em>builds trust.</em>', why_l='People check a brand’s social before they book, buy or donate. A quiet or messy feed costs trust, even if nobody says so.',
+    why=[('Rhythm', 'A calendar that lasts', 'Fewer, better posts on a schedule the team can really keep.'),
+         ('Voice', 'Words that sound human', 'Captions and on-screen text written the way the brand would say it out loud.'),
          ('Reuse', 'One shoot, many posts', 'Posters, reels and stories cut from the same real photos.')],
-    dlv=[('Content calendars', 'A month at a glance: what goes out, where and when.'), ('Reels & posters', 'Seasonal posters and silent reels with on-screen text.'),
-         ('Copywriting', 'Captions, hooks and calls to action in your voice.'), ('Canva + CapCut', 'Templates you can reuse on your own.')],
-    turns=[('Plan', 'Content pillars, a calendar and the shots we need.'), ('Make', 'Posters, reels and captions, approved before anything posts.'), ('Learn', 'A monthly look at what people saved, shared and clicked.')],
-    faq=[('Do you post for me?', 'I can schedule and post once you’ve approved each piece, or hand everything over ready to go. Nothing goes out without your OK.'),
-         ('Which platforms should I be on?', 'Usually fewer than you think. Pick the one or two where your customers already are, and do them well.'),
-         ('Do you use AI to write posts?', 'I use AI tools to speed up drafts and ideas, but every caption is edited by me and approved by you.')],
-    mq='CONTENT CALENDARS ✳ POSTERS ✳ SILENT REELS ✳ CAPTIONS ✳ CANVA ✳ CAPCUT ✳ ',
+    dlv=[('Content calendars', 'A month at a glance: what goes out, where and when.'), ('Reels and posters', 'Seasonal posters and silent reels with on-screen text.'),
+         ('Copywriting', 'Captions, hooks and calls to action, one clear ask each.'), ('Monthly read-out', 'What people saved, shared and replied to, in plain words.')],
+    turns=[('Plan', 'Content pillars, a calendar and the shots we need.'), ('Make', 'Posters, reels and captions, approved before anything posts.'), ('Read', 'A monthly look at what worked, and what to change.')],
+    tools=['Hootsuite', 'Canva', 'CapCut', 'Premiere Pro'], see=('Aura Films', 'case-aura-films.html'),
+    faq=[('Which platforms do you know best?', 'Instagram and Facebook day to day, plus TikTok planning for Sandy Pines and Kasador. I’m certified in Hootsuite and social media marketing.'),
+         ('Do you make the content or only plan it?', 'Both. I write captions, design posters and edit short reels, then put them on a calendar.'),
+         ('Do you use AI to write posts?', 'For ideas and first drafts, yes. I edit every caption, and a person approves it before it goes out.')],
+    mq='CONTENT CALENDARS ✳ POSTERS ✳ SILENT REELS ✳ CAPTIONS ✳ HOOTSUITE ✳ CANVA ✳ CAPCUT ✳ ',
 )
 S['brand-partnerships'] = dict(
     h1='Two brands, <em>one story.</em>',
-    lede='I find partners whose audiences overlap with yours, build a deal that’s fair to both sides, and write the pitch and the launch plan.',
-    pill='My partnership work so far is a college project and agency pitch work. The case study says exactly what it was.',
-    ui=('Example · partner fit check', [('Audience overlap', 'HIGH'), ('Shared values', 'YES'), ('Deal terms', 'DRAFT')]),
-    why_h='The right partner <em>lends you trust.</em>', why_l='A good partnership puts you in front of people who already trust someone else. That’s hard to buy with ads.',
+    lede='I find partners who share an audience, work out what each side gets, and write the deck that makes it easy to say yes.',
+    pill='I wrote sponsorship decks at Alchemist in Mumbai, and a full partnership plan for Kasador at college.',
+    steps=('From city to table', ['The city', 'The street', 'The partner', 'The pitch']),
+    q='Who shares our audience?', hit=('✓', 'A strong match', 'Same people, same values'), lev=['Research', 'Pitch', 'Launch'],
+    why_h='The right partner <em>lends trust.</em>', why_l='A good partnership puts a brand in front of people who already trust someone else.',
     why=[('Reach', 'New, warm audiences', 'Their fans meet you through someone they already like.'),
-         ('Fairness', 'Deals that last', 'Clear money and rules, agreed before launch.'),
+         ('Fairness', 'Both sides win', 'Each partner can see exactly what they give and what they get.'),
          ('Story', 'One message, two voices', 'A launch that sounds like both brands.')],
-    dlv=[('Audience research', 'Who each brand reaches, and where they overlap.'), ('Pitch decks', 'A deck that shows each side what they get.'),
-         ('Deal frameworks', 'Profit sharing, exclusivity and timing, written down.'), ('Launch plans', 'One shared plan for both brands’ channels.')],
-    turns=[('Research', 'Find partners whose audience matches yours.'), ('Frame', 'A fair deal and a pitch both sides can say yes to.'), ('Launch', 'A shared plan, then a joint read-out.')],
-    faq=[('Do you find the partner, or do I?', 'Either. I can research a shortlist, or help you pitch a partner you already have in mind.'),
-         ('Do you write contracts?', 'No. I build the business framework, like profit sharing and exclusivity, and you take it to a lawyer to make it binding.'),
-         ('What makes a good partner?', 'An audience that overlaps with yours, values that match, and something useful you can offer each other.')],
-    mq='AUDIENCE RESEARCH ✳ PITCH DECKS ✳ DEAL FRAMEWORKS ✳ LAUNCH PLANS ✳ CO-BRANDING ✳ ',
+    dlv=[('Audience research', 'Who each brand reaches, and where they overlap.'), ('Sponsorship decks', 'Clear levels, clear benefits, and a reason to care.'),
+         ('Brand pitches', 'The problem, the insight and the plan, told in order.'), ('Launch plans', 'One shared plan for both brands’ channels.')],
+    turns=[('Research', 'Find partners whose audience matches.'), ('Frame', 'A fair offer and a pitch both sides can say yes to.'), ('Launch', 'A shared plan, then a joint read-out.')],
+    tools=['PowerPoint', 'Canva', 'Miro', 'Claude'], see=('Alchemist · Au-ntourage', 'case-alchemist.html'),
+    faq=[('What have you pitched?', 'A five-city India tour for sitarist Anoushka Shankar, season four of the Delhi Theatre Festival, a music podcast concept, and brand pitches for Karcher and Coolberg.'),
+         ('What was your role?', 'Project Associate at Alchemist in Mumbai, 2023 to 2024. I researched, wrote and built the decks, and I was the contact person on proposals.'),
+         ('What makes a good partner?', 'An audience that overlaps with yours, values that match, and something useful to offer each other.')],
+    mq='AUDIENCE RESEARCH ✳ SPONSORSHIP DECKS ✳ BRAND PITCHES ✳ LAUNCH PLANS ✳ CO-BRANDING ✳ ',
 )
 S['ai-automation'] = dict(
-    h1='Busywork that <em>runs itself.</em>',
-    lede='I turn the small, repeating marketing jobs into prompt workflows, reports and alerts, so you spend minutes reviewing instead of hours doing.',
-    pill='Automation supports judgement, it doesn’t replace it. Anything that spends money or posts publicly still waits for a person.',
-    ui=('Example · morning check', [('Ad spend vs cap', 'ON TRACK'), ('New enquiries', '2 NEW'), ('Posts due today', '1 READY')]),
-    why_h='Less copy and paste, <em>more marketing.</em>', why_l='Small teams lose hours to checking, copying and reporting. A few small automations give that time back.',
-    why=[('Checks', 'Spend alerts', 'A daily look at ad spend against the cap, before it becomes a surprise.'),
-         ('Reports', 'Read-outs that write themselves', 'The same monthly numbers, pulled together and summarised in plain words.'),
-         ('Search', 'Ready for AI search', 'Schema, FAQ markup and an llms.txt file, so AI assistants can describe you correctly.')],
-    dlv=[('Prompt workflows', 'Reusable prompts for captions, briefs and replies, written for your voice.'), ('Reporting', 'Monthly numbers pulled together and explained.'),
-         ('Spend alerts', 'A daily check of ad spend against your cap.'), ('AI search setup', 'Schema, FAQ markup and llms.txt for AI assistants and search.')],
-    turns=[('Spot', 'Find the jobs you repeat every week.'), ('Build', 'Small workflows, with a person checking the output.'), ('Hand over', 'Notes and training, so it keeps running without me.')],
-    faq=[('What AI do you actually use?', 'Mostly Claude and Gemini, plus the reporting built into the ad platforms. I pick the simplest tool that does the job.'),
-         ('Is my data safe?', 'I keep automations inside tools you already use and control, and I don’t paste private customer data into public AI tools.'),
-         ('Will AI post for me?', 'Not without you. Drafts can be automatic. Publishing and spending stay a human decision.')],
-    mq='PROMPT WORKFLOWS ✳ REPORTING ✳ SPEND ALERTS ✳ SCHEMA ✳ LLMS.TXT ✳ CLAUDE ✳ GEMINI ✳ ',
+    h1='AI that handles <em>the busywork.</em>',
+    lede='I use AI for the parts of marketing that eat the week: first drafts, images and video, report summaries and getting found in AI search.',
+    pill='This website is an example. I directed the art, wrote with AI drafts and built it with AI-assisted coding.',
+    steps=('From task to done', ['The task', 'The workflow', 'The draft', 'The approval']),
+    q='Five captions, in our voice', hit=('✓', 'Drafts ready to review', 'A person approves every one'), lev=['Draft', 'Check', 'Approve'],
+    why_h='Where AI in marketing is <em>heading.</em>',
+    why_l='In Salesforce’s latest State of Marketing survey of 4,450 marketing decision makers, 78% said they need more personalized content than they can produce, and 75% are turning to AI to close that gap.',
+    why_src=('Source: Salesforce, State of Marketing, Tenth Edition', 'https://www.salesforce.com/news/stories/state-of-marketing-2026/'),
+    why=[('Content', 'One idea, many versions', 'A single post becomes a reel script, an email and five captions, each written for its own audience.'),
+         ('Search', 'Being the answer', 'Clear facts, FAQ markup and schema help AI assistants describe a brand correctly.'),
+         ('Creative', 'Images and video in hours', 'AI image and video tools turn a rough idea into something the team can see the same day.')],
+    dlv=[('Content workflows', 'Reusable prompts for captions, emails and briefs, written in the brand’s voice.'), ('AI image and video', 'Concept art, product scenes and short clips, art-directed and checked.'),
+         ('Report summaries', 'The month’s numbers, explained in a few plain sentences.'), ('AI search setup', 'Schema, FAQ markup and llms.txt, so assistants get the facts right.')],
+    turns=[('Spot', 'Find the jobs that repeat every week.'), ('Build', 'A small workflow with clear steps and a person checking the output.'), ('Share', 'Notes the whole team can follow, so it doesn’t live in one person’s head.')],
+    tools=['Claude', 'Claude Code', 'Gemini', 'Canva', 'CapCut'], see=('Bitlane Relocations', 'case-bitlane.html'),
+    faq=[('Which AI tools do you use every day?', 'Claude for writing, planning and summaries. Claude Code for websites and small tools. Gemini for research and image work. Canva and CapCut to finish the pieces.'),
+         ('How do you keep quality up?', 'AI writes the first draft, never the last one. I check facts, rewrite for voice, and label concept images as concepts.'),
+         ('What about private information?', 'Customer details and confidential files stay out of public AI tools.')],
+    mq='CONTENT WORKFLOWS ✳ AI IMAGE & VIDEO ✳ REPORT SUMMARIES ✳ AI SEARCH ✳ CLAUDE ✳ GEMINI ✳ ',
 )
 
 SLUGS = [s for s, _, _ in SKILLS]
 DK = {d['slug']: d for d in DECK}
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 
 
 def svn(cur):
     return '<nav class="svn" aria-label="Skills">' + ''.join(
-        f'<a href="service-{s}.html"{" aria-current=\"page\"" if s == cur else ""}>{E(n)}</a>' for s, n, _ in SKILLS) + '</nav>'
+        f'<a href="skill-{s}.html"{" aria-current=\"page\"" if s == cur else ""}>{E(n)}</a>' for s, n, _ in SKILLS) + '</nav>'
 
 
 def svb(slug):
     s = S[slug]
     dl = ''.join(f'<li><i>{k+1:02d}</i><b>{E(t)}</b><p>{E(p)}</p></li>' for k, (t, p) in enumerate(s['dlv']))
     tu = ''.join(f'<li><i>{k+1:02d}</i><b>{E(t)}</b><p>{E(p)}</p></li>' for k, (t, p) in enumerate(s['turns']))
-    ar = ''.join(f'<span>{E(a)}</span>' for a in AREAS)
-    return (f'<section class="svb" data-theme="dark" aria-label="Details"><div class="svb-mq" aria-hidden="true"><div class="mq" style="--dur:40s"><span>{s["mq"]*3}</span><span>{s["mq"]*3}</span></div></div>'
+    tl = ''.join(f'<span>{E(a)}</span>' for a in s['tools'])
+    return (f'<section class="svb" data-theme="dark" aria-label="Details"><div class="svb-mq" aria-hidden="true"><div class="mq" style="--dur:40s"><span>{E(s["mq"])*3}</span><span>{E(s["mq"])*3}</span></div></div>'
             f'<div class="svb-in">{svn(slug)}'
-            f'<div class="svb-sec"><h2 data-split>What you <em>walk away with.</em></h2><ul class="dlv" data-rv>{dl}</ul></div>'
-            f'<div class="svb-sec"><h2 data-split>How it runs, in <em>three steps.</em></h2><ol class="turns" data-rv>{tu}</ol></div>'
-            f'{faq(s["faq"])}'
-            f'<div class="svb-sec"><h2 data-split>Where I <em>work.</em></h2><div class="areas" data-rv>{ar}</div></div></div></section>')
+            f'<div class="svb-sec"><h2 data-split>What I <em>bring.</em></h2><ul class="dlv" data-rv>{dl}</ul></div>'
+            f'<div class="svb-sec"><h2 data-split>How I work, in <em>three steps.</em></h2><ol class="turns" data-rv>{tu}</ol></div>'
+            f'<div class="svb-sec"><h2 data-split>Tools I use <em>every week.</em></h2><div class="areas" data-rv>{tl}</div>'
+            f'<p class="svb-see" data-rv><a class="btn" href="{s["see"][1]}" data-mag><span class="lbl">See it in {E(s["see"][0])} →</span></a></p></div>'
+            f'{faq(s["faq"])}</div></section>')
 
 
 def nx(slug):
     i = SLUGS.index(slug)
     n = SKILLS[(i + 1) % len(SKILLS)]
-    return f'<a class="nx" href="service-{n[0]}.html" data-theme="dark"><span class="nx-in"><small>Next up</small><b>{E(n[1])} <em>→</em></b></span></a>'
-
-
-def hero(slug):
-    s, d = S[slug], DK[slug]
-    i = SLUGS.index(slug)
-    rows = ''.join(f'<div class="row"><i></i><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in s['ui'][1])
-    return f'''<section class="sh" data-theme="light"><div class="sh-in"><div>
-<p class="sh-kick" data-rv>Skill {i+1:02d} · {E(d["name"])}</p><h1 class="sh-h1" data-split>{s["h1"]}</h1><p class="lede" data-rv>{E(s["lede"])}</p>
-<div class="sh-ctas" data-rv><a class="btn" href="#start" data-mag><span class="lbl">Work with me →</span></a><a class="btn btn-ghost" href="portfolio.html"><span class="lbl">See my portfolio</span></a></div>
-<p class="sh-pill" data-rv><b>Honest note</b>{E(s["pill"])}</p></div>
-<div class="sh-fig" data-rv="scale"><div class="sh-art">{img(d["img"], d["alt"], 800, 1000, lazy=False)}<span class="sh-cap">Illustration</span></div>
-<div class="sh-ui" aria-hidden="true"><small>{E(s["ui"][0])}</small>{rows}</div></div></div></section>'''
+    return f'<a class="nx" href="skill-{n[0]}.html" data-theme="dark"><span class="nx-in"><small>Next up</small><b>{E(n[1])} <em>→</em></b></span></a>'
 
 
 def why(slug):
     s = S[slug]
     cards = ''.join(f'<article class="why-card"><span class="num">{k+1:02d}</span><div class="tx"><small>{E(a)}</small><b>{E(b)}</b><p>{E(c)}</p></div></article>' for k, (a, b, c) in enumerate(s['why']))
-    return (f'<section class="why" data-theme="light"><div class="why-in"><p class="why-kick" data-rv>Why it matters</p><h2 data-split>{s["why_h"]}</h2>'
-            f'<p class="lede" data-rv>{E(s["why_l"])}</p><div class="why-grid" data-rv>{cards}</div></div></section>')
+    src = (f'<p class="why-src" data-rv><a href="{s["why_src"][1]}" target="_blank" rel="noopener">{E(s["why_src"][0])} ↗</a></p>' if s.get('why_src') else '')
+    return (f'<section class="why" id="why" data-theme="light"><div class="why-in"><h2 data-split>{s["why_h"]}</h2>'
+            f'<p class="lede" data-rv>{E(s["why_l"])}</p>{src}<div class="why-grid" data-rv>{cards}</div></div></section>')
 
 
-def shop_scene():
-    seo = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'media', 'seo')
-    scr = json.load(open(os.path.join(seo, 'screen.json')))
-    # phones get a tall 9:16 version of the same flight (tablets and desktop keep the 16:9 one)
-    scp = json.load(open(os.path.join(seo, 'screen-p.json')))
-    ring, ring_p, DOOR_P = [48.6, 60], scp.pop('ring'), scp.pop('door')
+def film(slug):
+    """The scroll film that opens every skill page: the camera moves through a clay scene and lands on a screen, where the words type themselves."""
+    s = S[slug]
+    shop = slug == 'brand-partnerships'     # the harbour to shop flight, in daylight; the others are Kip's evening rooms
+    d = 'media/seo' if shop else f'media/skills/{slug}'
+    scr = json.load(open(os.path.join(ROOT, d, 'screen.json')))
+    scp = json.load(open(os.path.join(ROOT, d, 'screen-p.json')))
+    door_p = scp.pop('door', 0); scp.pop('ring', None)
     PQ = '(max-width: 600px) and (max-aspect-ratio: 4/5)'
     sty = ';'.join(f'--s{k[0]}:{v}%' for k, v in scr.items()) + ';' + ';'.join(f'--s{k[0]}-p:{v}%' for k, v in scp.items())
-    alts = ''.join(f'<li data-sc-alt><i></i>{t}</li>' for t in ['Kingston', 'Your street', 'Your storefront', 'Their phone'])
-    lev = ''.join(f'<span><b>{k+1}</b>{t}</span>' for k, t in enumerate(['Google Business Profile', 'Local landing page', 'Search ads']))
-    return f'''<section class="sc" data-theme="light" data-screen='{json.dumps(scr)}' data-screen-p='{json.dumps(scp)}' data-pq="{PQ}" data-query="coffee shop near me" data-door="5.9" data-door-p="{DOOR_P}" data-pin=".5" aria-label="Ads and local search">
+    alts = ''.join(f'<li data-sc-alt><i></i>{E(t)}</li>' for t in s['steps'][1])
+    lev = ''.join(f'<span><b>{k+1}</b>{E(t)}</span>' for k, t in enumerate(s['lev']))
+    mode = f'data-door="5.9" data-door-p="{door_p}"' if shop else 'data-cont'
+    still = 'inside' if shop else 'end'
+    vids = ''.join(f'<source data-src="{d}/{f}.mp4" type="video/mp4"{m}>' for f, m in (('fly-p', f' media="{PQ}"'), ('fly-480', ' media="(max-width: 900px) and (max-height: 500px)"'), ('fly', '')))
+    return f'''<section class="sc{"" if shop else " dk"}" data-theme="{"light" if shop else "dark"}" data-screen='{json.dumps(scr)}' data-screen-p='{json.dumps(scp)}' data-pq="{PQ}" data-query="{E(s["q"])}" {mode} data-pin=".5" aria-label="{E(DK[slug]["name"])}">
 <div class="sc-fly" data-sc="fly"><div class="sc-stage">
 <div class="sc-cam" data-sc="cam"><div class="sc-plate" data-sc="plate" style="--pin:.5">
-<picture><source media="{PQ}" srcset="media/seo/poster-p.webp" width="1080" height="1920"><img class="sc-poster" src="media/seo/poster.webp" alt="" width="1280" height="720" decoding="async" fetchpriority="high"></picture>
-<picture><source media="{PQ}" srcset="media/seo/inside-p.webp" width="1080" height="1920"><img class="sc-still" src="media/seo/inside.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async"></picture>
-<video class="sc-video" data-sc="video" muted playsinline preload="none" aria-hidden="true"><source data-src="media/seo/fly-p.mp4" type="video/mp4" media="{PQ}"><source data-src="media/seo/fly-480.mp4" type="video/mp4" media="(max-width: 900px) and (max-height: 500px)"><source data-src="media/seo/fly.mp4" type="video/mp4"></video>
-<i class="sc-ring" style="--rx:{ring[0]}%;--ry:{ring[1]}%;--rx-p:{ring_p[0]}%;--ry-p:{ring_p[1]}%" aria-hidden="true"></i>
+<picture><source media="{PQ}" srcset="{d}/poster-p.webp" width="1080" height="1920"><img class="sc-poster" src="{d}/poster.webp" alt="" width="1280" height="720" decoding="async" fetchpriority="high"></picture>
+<picture><source media="{PQ}" srcset="{d}/{still}-p.webp" width="1080" height="1920"><img class="sc-still" src="{d}/{still}.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async"></picture>
+<video class="sc-video" data-sc="video" muted playsinline preload="none" aria-hidden="true">{vids}</video>
 <div class="sc-screen" data-sc="screen" style="{sty}" aria-hidden="true"><div class="sc-screen-ui" data-sc="screen-ui">
 <p class="sc-q">{SEARCH}<span data-sc="typed"></span><i class="sc-caret"></i></p>
-<div class="sc-hit" data-sc="hit"><b>1</b><div><strong>Your café</strong><small>Open now · 2 min away</small></div></div>
+<div class="sc-hit" data-sc="hit"><b>{s["hit"][0]}</b><div><strong>{E(s["hit"][1])}</strong><small>{E(s["hit"][2])}</small></div></div>
 <div class="sc-levers">{lev}</div></div></div></div></div>
 <div class="sc-shade" data-sc="shade"></div>
-<div class="sc-copy" data-sc="copy"><div class="wrap"><h1>Be the one they <em>find.</em></h1>
-<p class="lead">When someone nearby searches for what you do, your name should be one of the first they tap. I set up the profile, the page and the ads that make that happen.</p>
-<div class="ctas"><a class="btn" href="#start" data-mag><span class="lbl">Work with me →</span></a><a class="btn btn-ghost" href="#why"><span class="lbl">How it works</span></a></div>
-<p class="sc-pill"><b>Honest note</b>I don’t promise rankings. I set things up properly, check them daily and report what moved.</p></div></div>
-<div class="sc-alt" data-sc="alt" aria-hidden="true"><small>Where they’re searching</small><ol>{alts}</ol></div>
-<p class="sc-cap" data-sc="cap">Example only, not client data</p>
-<p class="sc-hint" data-sc="hint" aria-hidden="true">Scroll to zoom in<span>↓</span></p>
-</div></div></section>
-<section class="sc-why" id="why" data-theme="light"><div class="wrap">{eb("Why it matters")}<h2 data-split>Your next customer is a few blocks <em>away.</em></h2>
-<p class="lead" data-rv>People don’t just search for a business. They search for one near them, open right now. Three things decide whether that’s you.</p>
-<ol data-rv>{"".join(f'<li><figure>{sk(f"media/seo/{f}.webp", "", 1920, 1080)}</figure><div class="tx"><small>{k+1:02d} · {a}</small><b>{b}</b><p>{c}</p></div></li>' for k, (f, a, b, c) in enumerate([
-        ("aerial", "The profile", "Google Business Profile", "Hours, photos, services and reviews, kept current so the map shows you at your best."),
-        ("door", "The page", "A local landing page", "One page per service and area, with the answers people actually search for."),
-        ("inside", "The ads", "Search ads with a cap", "Ads for the searches that matter most, with a hard budget and a daily check.")]))}</ol></div></section>'''
+<div class="sc-copy" data-sc="copy"><div class="wrap"><h1>{s["h1"]}</h1><p class="lead">{E(s["lede"])}</p>
+<div class="ctas"><a class="btn" href="{s["see"][1]}" data-mag><span class="lbl">See the work →</span></a><a class="btn btn-ghost" href="#why"><span class="lbl">Why it matters</span></a></div>
+<p class="sc-pill">{E(s["pill"])}</p></div></div>
+<div class="sc-alt" data-sc="alt" aria-hidden="true"><small>{E(s["steps"][0])}</small><ol>{alts}</ol></div>
+<p class="sc-cap" data-sc="cap"></p>
+<p class="sc-hint" data-sc="hint" aria-hidden="true">Scroll to step in<span>↓</span></p>
+</div></div></section>'''
 
 
-def service_page(slug):
+def skill_page(slug):
     d = DK[slug]
-    if slug == 'ads-local':
-        top = shop_scene()
-        desc = 'Meta and Google ads, Google Business Profile and local search for small businesses, on a hard budget cap with a daily spend check.'
-    else:
-        top = hero(slug) + why(slug)
-        desc = S[slug]['lede']
-    body = top + svb(slug) + nx(slug)
-    return page(f'service-{slug}.html', f'{d["name"]} · Services · Joel Varghese', desc, body)
+    return page(f'skill-{slug}.html', f'{d["name"]} · Skills · Joel Varghese', S[slug]['lede'], film(slug) + why(slug) + svb(slug) + nx(slug))
 
 
 def build_hub():
@@ -202,36 +199,27 @@ def build_hub():
         num = f'{i+1:02d}'
         cards.append(f'<article class="hs-card" id="sail-{d["slug"]}"><div class="hs-art">{img(d["img"], d["alt"], 800, 1000)}</div><div class="hs-body">'
                      f'<div class="hs-top"><span class="hs-flap" aria-hidden="true"><span>{num[0]}</span><span>{num[1]}</span></span><div><small>Sailing {num}</small><b>{E(d["name"])}</b></div>'
-                     f'<span class="hs-st">{"Boarding" if i == 0 else "On time"}</span></div><p class="hs-bf">Best for</p><p class="hs-q">{E(d["q"])}</p><h3 class="hs-h">{d["hd"]}</h3><p class="hs-d">{E(d["d"])}</p>'
-                     f'<a class="btn" href="service-{d["slug"]}.html" data-mag><span class="lbl">Explore {E(d["name"])} →</span></a><p class="hs-tk">{tk}</p></div></article>')
-    tools = [
-        dict(cls='', badge='SG', tag=('Live on Aura Films', 'live'), h='Spend <em>guard.</em>',
-             p='A daily check of what each campaign has spent against one total cap, so a small budget can’t run away from you.',
-             li=['One cap across Google and Meta', 'A spend read-out every day', 'Pause rules agreed in advance', 'Nothing new runs without a yes'],
-             link=('See it on Aura Films →', 'case-aura-films.html')),
-        dict(cls=' d', badge='AI', tag=('In use', ''), h='AI search <em>kit.</em>',
-             p='The markup and files that help search engines and AI assistants understand who you are, what you do and where you do it.',
-             li=['Business and service schema', 'FAQ markup', 'An llms.txt summary', 'Honest sitemap dates'],
-             link=('See AI & automation →', 'service-ai-automation.html')),
-    ]
-    tc = ''.join(f'<article class="pr-card{t["cls"]}" data-rv style="transition-delay:{k*110}ms"><div class="pr-top"><span class="pr-badge" aria-hidden="true">{"".join(f"<span>{ch}</span>" for ch in t["badge"])}</span>'
-                 f'<span class="tagpill{" " + t["tag"][1] if t["tag"][1] else ""}">{E(t["tag"][0])}</span></div><h3>{t["h"]}</h3><p>{E(t["p"])}</p>'
-                 f'<ul class="pr-list">{"".join(f"<li>{E(x)}</li>" for x in t["li"])}</ul><a class="arrow-link" href="{t["link"][1]}">{E(t["link"][0])}</a></article>' for k, t in enumerate(tools))
-    body = f'''<section class="sv-hero" data-theme="light" aria-labelledby="sv-h">{eb("Services")}<div class="sv-row"><div><h1 class="h-xl" id="sv-h" data-split>Five ways I can <em>help.</em></h1>
-<p class="lede" data-rv>Each skill feeds the next: research shapes the pages, the pages carry the ads, and the ads and posts show what to fix next. Bring me in for one, or for the whole loop.</p></div>
+                     f'<span class="hs-st">{"Boarding" if i == 0 else "On time"}</span></div><p class="hs-bf">When it helps</p><p class="hs-q">{E(d["q"])}</p><h3 class="hs-h">{d["hd"]}</h3><p class="hs-d">{E(d["d"])}</p>'
+                     f'<a class="btn" href="skill-{d["slug"]}.html" data-mag><span class="lbl">Explore {E(d["name"])} →</span></a><p class="hs-tk">{tk}</p></div></article>')
+    spend = ''.join(f'<li>{E(x)}</li>' for x in ['One cap for the month or the project', 'A daily check against it', 'An early flag when things run hot', 'A plain-language update, no spreadsheet needed'])
+    body = f'''<section class="sv-hero" data-theme="light" aria-labelledby="sv-h"><div class="sv-row"><div><h1 class="h-xl" id="sv-h" data-split>Five skills, one <em>crew.</em></h1>
+<p class="lede" data-rv>Each one feeds the next. Research shapes the page, design gives it a look, content brings people to it, and AI keeps the small jobs moving.</p></div>
 <p class="sv-pick" data-rv><b aria-hidden="true">↓</b>Pick a sailing, or scroll</p></div>
 <div class="sb sb-big" data-rv><div class="sb-top"><p class="sb-name"><i aria-hidden="true">{mark(' width="15" height="15"')}</i>Sailings</p><p class="sb-time"><span>Kingston<br>local time</span><b data-kclock="tiles">--:--</b></p></div>
 <div class="sb-cols" aria-hidden="true"><span>Dock</span><span>Sailing to</span><span>Calling at</span><span>Status</span><span></span></div>{"".join(rows)}
-<p class="sb-foot"><span>All sailings run on <b>one loop</b></span><span>Departing Kingston, Ontario · or scroll, every skill is below ↓</span></p></div></section>
+</div></section>
 <section class="hs" data-theme="light" aria-label="The five skills, one by one"><div class="hs-stage"><p class="hs-hint" aria-hidden="true">Keep scrolling →</p><div class="hs-track">{"".join(cards)}</div>
 <div class="hs-prog" aria-hidden="true"><i></i></div></div></section>
-<section class="pr dark" data-theme="dark" aria-labelledby="pr-h"><div class="pr-in"><div class="pr-head"><div>{eb("In the toolbox")}<h2 class="h-l" id="pr-h" data-split>Two tools in every <em>project.</em></h2></div>
-<p class="lede" data-rv>Small, practical systems I built for my own client work. They come along on every project.</p></div><div class="pr-grid">{tc}</div></div></section>'''
-    return page('services.html', 'Services · Joel Varghese', 'UX and web, ads and local search, social content, brand partnerships and AI automation, from Kingston, Ontario.', body)
+<section class="pr dark" data-theme="dark" aria-labelledby="pr-h"><div class="pr-in"><div class="pr-one"><div><h2 class="h-l" id="pr-h" data-split>On my desk <em>right now.</em></h2>
+<p class="lede" data-rv>I’m building Spend guard with the help of AI. It’s a small tool that watches a budget, so nobody finds out about a problem at the end of the month.</p></div>
+<article class="pr-card" data-rv><div class="pr-top"><span class="pr-badge" aria-hidden="true"><span>S</span><span>G</span></span><span class="tagpill live">In progress</span></div>
+<h3>Spend <em>guard.</em></h3><p>It compares what’s been spent with the cap, every day, and says what it sees in one or two sentences.</p><ul class="pr-list">{spend}</ul>
+<a class="arrow-link" href="skill-ai-automation.html">See AI & automation →</a></article></div></div></section>'''
+    return page('skills.html', 'Skills · Joel Varghese', 'UX and web, design and brand, social content, partnerships and AI in marketing, by Joel Varghese in Kingston, Ontario.', body)
 
 
 def build_services():
-    out = {'services.html': build_hub()}
+    out = {'skills.html': build_hub()}
     for s in SLUGS:
-        out[f'service-{s}.html'] = service_page(s)
+        out[f'skill-{s}.html'] = skill_page(s)
     return out
