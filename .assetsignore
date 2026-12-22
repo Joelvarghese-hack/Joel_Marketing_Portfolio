@@ -5,6 +5,7 @@ _build
 .wrangler
 node_modules
 Joel_Applications
+tools
 wrangler.jsonc
 .assetsignore
 .gitignore
