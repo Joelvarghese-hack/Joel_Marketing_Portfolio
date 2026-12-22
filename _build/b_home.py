@@ -192,26 +192,26 @@ def hero():
 
 
 def deck():
+    """Skills: five tall cards in a row. The open card is wide, the rest are slim strips with vertical names."""
     n = len(DECK)
-    slots = []
+    cards = []
     for i, c in enumerate(DECK):
         chips = ''.join(f'<li>{E(x)}</li>' for x in c['chips'])
-        slots.append(f'<li class="dk-slot"><article class="dk-card"><div class="dk-face"><div class="dk-art">{img(c["img"], c["alt"], 800, 1000, extra=" draggable=\"false\"")}</div>'
-                     f'<div class="dk-shade"></div><div class="dk-dim"></div><div class="dk-glare"></div><span class="dk-tag" aria-hidden="true"><b>{i+1:02d}</b>{E(c["name"])}</span>'
-                     f'<div class="dk-body"><h3 class="dk-name"><b>{i+1:02d}<i>/ {n:02d}</i></b><span>{E(c["name"])}</span></h3><p class="dk-bf">Best for</p><p class="dk-q">{E(c["q"])}</p>'
-                     f'<p class="dk-hd">{c["hd"]}</p><p class="dk-d">{E(c["d"])}</p><ul class="dk-chips" aria-label="What you get">{chips}</ul>'
-                     f'<a class="dk-go" href="service-{c["slug"]}.html">Explore {E(c["name"])} <i aria-hidden="true">→</i></a></div></div>'
-                     f'<div class="dk-face dk-bk" aria-hidden="true"><span class="dk-bt"><span>Skill {i+1:02d} / {n:02d}</span>{mark()}</span><span class="dk-bnum">{i+1:02d}</span><span class="dk-bname">{E(c["name"])}</span></div></article></li>')
-    roll = ''.join(f'<b>{i+1:02d}</b>' for i in range(n))
-    rail = ''.join(f'<li><button type="button"><b>{i+1:02d}</b><span>{E(c["name"])}</span></button></li>' for i, c in enumerate(DECK))
-    sh = '<span class="dk-sh"></span>' * n
-    return f'''<section class="dk" id="skills" data-theme="light" aria-label="What I do"><div class="dk-stage" data-theme="light"><div class="dk-night" aria-hidden="true"></div><div class="dk-glow" aria-hidden="true"></div>
-<div class="dk-intro"><div class="dk-intro-in">{eb("What I do")}<h2 class="dk-h2" data-split>Five skills. <em>One</em> system.</h2>
-<p class="dk-lead" data-rv>Each skill feeds the next, so the work adds up instead of starting over. Bring me in for one, or for the whole loop.</p><p class="dk-hint" aria-hidden="true"><i></i>Scroll to deal the deck</p></div></div>
-<div class="dk-floor" aria-hidden="true">{sh}</div>
-<ol class="dk-deck" aria-label="The five skills">{"".join(slots)}</ol>
-<div class="dk-hud"><div class="dk-hud-row"><div class="dk-cnt"><span class="dk-roll"><span>{roll}</span></span><small aria-hidden="true">/ {n:02d}</small><span class="vh dk-sr">Skill 1 of {n}</span></div>
-<span class="dk-cap">Five skills,<br>one system</span><ul class="dk-rail">{rail}</ul></div><div class="dk-bar"><i></i></div></div></div></section>'''
+        cards.append(
+            f'<li class="kd-p{" open" if i == 0 else ""}" data-theme="dark" style="--o:{1 if i == 0 else 0}">'
+            f'<div class="kd-art">{img(c["img"], c["alt"], 800, 1000, extra=" draggable=\"false\"")}</div><div class="kd-shade"></div><div class="kd-dim"></div>'
+            f'<button class="kd-tab" type="button" aria-expanded="{"true" if i == 0 else "false"}" aria-controls="kd-c{i}"><b>{i+1:02d}</b><span>{E(c["name"])}</span><i aria-hidden="true">+</i></button>'
+            f'<div class="kd-ct" id="kd-c{i}"{"" if i == 0 else " inert"}><div class="kd-in"><p class="kd-lab"><b>Card {i+1} of {n}</b> · {E(c["name"])}</p>'
+            f'<p class="kd-bf">Best for</p><p class="kd-q">{E(c["q"])}</p><h3 class="kd-h">{c["hd"]}</h3><p class="kd-d">{E(c["d"])}</p>'
+            f'<ul class="kd-chips" aria-label="What you get">{chips}</ul>'
+            f'<p class="kd-cta"><a class="kd-go" href="service-{c["slug"]}.html" data-mag><span class="lbl">Explore {E(c["name"])} <i aria-hidden="true">→</i></span></a></p></div></div></li>')
+    segs = ''.join('<span class="kd-seg"><i></i></span>' for _ in range(n))
+    return f'''<section class="kd" id="skills" data-theme="light" aria-labelledby="kd-h2"><div class="kd-stage">
+<div class="kd-hd"><h2 class="kd-h2" id="kd-h2" data-split>What I do, card <em>by card.</em></h2>
+<p class="kd-lead" data-rv>UX, ads, content, partnerships and AI, each one handing off to the next. Hire me for one card or the whole hand.</p></div>
+<ol class="kd-row" aria-label="The five skills">{"".join(cards)}</ol>
+<div class="kd-rail"><span class="kd-num" aria-live="polite"><b>Card 1</b> of {n}</span><span class="kd-segs" aria-hidden="true">{segs}</span><span class="kd-hint" aria-hidden="true">Scroll, or tap a card</span></div>
+</div></section>'''
 
 
 def wk_media(w):
