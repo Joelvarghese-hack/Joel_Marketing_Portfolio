@@ -11,3 +11,11 @@
 /* notes, legal pages and the 404 page open on the same sky blue */
 .ar-head{position:relative;isolation:isolate}.ar-head:before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:linear-gradient(180deg,var(--sky-2),var(--sky) 55%,var(--stone))}
 .nf{background:linear-gradient(180deg,var(--sky-2),var(--sky) 60%,#eef4f7)}
+/* footer: the copyright line, then the two links under it */
+.ft-bottom{flex-direction:column;align-items:flex-start;gap:6px;font-size:16px}
+.ft-bottom a,.ft-bottom button{font-size:16px;padding:8px 0}
+@media (max-width:600px){.ft-bottom{padding-right:0}.ft-bottom .links{flex-wrap:nowrap;white-space:nowrap}.ft-bottom a,.ft-bottom button{font-size:15px}.ft-bottom .links>*+*:before{margin:0 .5em}}
+@media (max-width:374px){.ft-bottom a,.ft-bottom button{font-size:13.5px}}
+/* plates on phones: the button stays on one line */
+.pl-go .btn{white-space:nowrap}
+@media (max-width:600px){.pl-go .btn{font:700 calc(var(--u,1)*17px)/1 var(--f-sans);letter-spacing:-.005em;text-transform:none;padding-inline:calc(var(--u,1)*20px)}}

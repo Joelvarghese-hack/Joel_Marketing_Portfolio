@@ -23,6 +23,7 @@ function draw(x,idle,A){if(!film)return;const g=film.img;
   let a=Math.floor(x),b=a+1;while(a>=0&&!g(a))a--;while(b<=LAST&&!g(b))b++;const p=g(a),n=b<=LAST?g(b):null;if(!p&&!n)return;
   const t=(x-a)/(b-a);if(!p){put(n,A);return}put(n&&t>.5?n:p,A)}
 /* scroll */
+const PAN=[30,72,38,68,72];let pan=-1;
 let shown=-1,lw=1,vh=1,on=false,raf=0,last=0,still=-1,since=0;const sm=new JV.Smooth(15),spot=i=>.04+(i+.5)*.92/N;
 function show(i){shown=i;const s=stops[i];f.title.textContent=s.title;f.no.textContent=`Stop ${i+1} of ${N}`;f.when.textContent=s.note;f.desc.textContent=s.desc;f.get.textContent=s.get;
   root.dataset.side=i%2?'l':'r';buoys.forEach((b,k)=>{b.classList.toggle('on',k<=i);b.classList.toggle('cur',k===i)})}
@@ -31,6 +32,8 @@ function paint(s,now){
   /* picture */
   const x=leg?lerp(AT[i],AT[i+1],t):AT[i];let idle=0;
   if(!leg&&!JV.calm){if(still!==i){still=i;since=now}const j=Math.floor((now-since)/1000*FPS)%(IDLE+1);idle=j?i*IDLE+j:0}else if(still>=0){still=-1;soft=now+110}
+  /* narrow phones crop the sides of the film, so the picture leans towards the dock it is at */
+  if(base==='p'){const o=leg?lerp(PAN[i],PAN[i+1],ss(t)):PAN[i];if(o!==pan){pan=o;cv.style.objectPosition=o.toFixed(1)+'% 50%'}}else if(pan>=0){pan=-1;cv.style.objectPosition=''}
   const key=idle?1e4+idle:x;if(key!==at||soft){const mix=soft&&now<soft;draw(x,idle,mix?.45:1);at=key;if(!mix)soft=0}
   /* boarding pass: it leaves with the boat and the next one is handed over as the dock comes up */
   const w=leg&&t>.5?i+1:i,r=!leg?1:t>.5?ss(clamp((t-.84)/.15,0,1)):1-ss(clamp(t/.1,0,1));if(w!==shown)show(w);

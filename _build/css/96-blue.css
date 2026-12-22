@@ -19,3 +19,6 @@
 @media (min-width:901px){.wa.as-list .wa-b{width:100%;flex:1;grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr) 270px}}
 .hx-num{color:#8fd0f2}
 .hx-go{background-color:var(--buoy-fill)}
+.in-meta .new,.new{color:#a5380a}
+/* the highlighted row brightens, it no longer steps sideways */
+.vals li:hover b,.vals li.on b{transform:none;color:#fff}
