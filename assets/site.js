@@ -169,17 +169,18 @@ function initFooter(){const ft=$('.ft');if(!ft)return;const k=$('.ft-kip [data-k
   new IntersectionObserver(([e])=>{ft.classList.toggle('off',!e.isIntersecting);if(e.isIntersecting){ft.classList.add('seen');if(k&&!waved){waved=true;setTimeout(()=>kipWave(k),900)}}},{rootMargin:'0px 0px -15% 0px'}).observe(ft)}
 
 /* Kip: eyes follow the pointer, happy eyes and a wave on hover, a little boing on tap */
-function kipWave(k,ms=1900){if(!k||reduce||!k.classList.contains('kip'))return;k.classList.remove('wave');void k.offsetWidth;k.classList.add('wave','happy');clearTimeout(k._wt);k._wt=setTimeout(()=>{if(!k.matches(':hover'))k.classList.remove('wave','happy');else k.classList.remove('wave')},ms)}
+function kipWave(k,ms=1900){if(!k||reduce||!k.classList.contains('kip')||k.classList.contains('busy'))return;k.classList.remove('wave');void k.offsetWidth;k.classList.add('wave','happy');clearTimeout(k._wt);k._wt=setTimeout(()=>{if(!k.matches(':hover'))k.classList.remove('wave','happy');else k.classList.remove('wave')},ms)}
 function initKip(){const bots=$$('[data-kip]');if(!bots.length)return;let mx=innerWidth/2,my=innerHeight*.4,raf=0;
   const upd=()=>{raf=0;for(const b of bots){const scr=$$('.kip-scr',b).find(x=>getComputedStyle(x).opacity!=='0')||$('.kip-scr',b);if(!scr)continue;const r=scr.getBoundingClientRect();
       if(!r.width||r.bottom<-50||r.top>innerHeight+50)continue;const dx=(mx-(r.left+r.width/2))/Math.max(260,innerWidth*.42),dy=(my-(r.top+r.height/2))/Math.max(220,innerHeight*.42);
       b.style.setProperty('--ex',clamp(dx,-1,1).toFixed(3));b.style.setProperty('--ey',clamp(dy,-1,1).toFixed(3))}};
   if(fine)addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
   addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
-  bots.forEach(b=>{b.addEventListener('pointerenter',()=>{if(b.classList.contains('kip'))kipWave(b,1400);else b.classList.add('happy')});
+  /* Kip's own gestures (spin, smile, tip over) live in 55-kip.js; the desk scene on the contact page just smiles */
+  bots.forEach(b=>{const isKip=b.classList.contains('kip');
+    b.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;if(isKip)kipWave(b,1400);else b.classList.add('happy')});
     b.addEventListener('pointerleave',()=>{if(!b.classList.contains('wave'))b.classList.remove('happy')});
-    b.addEventListener('click',()=>{b.classList.remove('boing');void b.offsetWidth;b.classList.add('boing');b.classList.add('happy');setTimeout(()=>b.classList.remove('boing'),800);
-      if(!fine){clearTimeout(b._ht);b._ht=setTimeout(()=>b.classList.remove('happy'),1600)}})});
+    if(!isKip)b.addEventListener('click',()=>{b.classList.add('happy');if(!fine){clearTimeout(b._ht);b._ht=setTimeout(()=>b.classList.remove('happy'),1600)}})});
   upd()}
 
 /* scroll pill: nudges you down, then offers the way back up once you are past halfway */
@@ -734,6 +735,86 @@ if(tg){const knob=tg.querySelector('i');tg.addEventListener('click',()=>{const l
 apply();
 });
 
+/* Kip's gestures: swipe sideways and he spins all the way round, tap and he smiles and hops,
+   double tap and he tips over, sees stars, then gets back up. His screen lights a dot face only when he reacts. */
+(window.__scenes=window.__scenes||[]).push(function(JV){
+  const {clamp,$,$$,reduce}=JV,W=window,D=document;
+  const bots=$$('.kip');if(!bots.length)return;
+  const FACES={
+    smile:['.............','.............','..#.......#..','.#.#.....#.#.','.............','.............','.............','..#.......#..','...#.....#...','....#####....','.............'],
+    dizzy:['.............','.#...#.#...#.','..#.#...#.#..','...#.....#...','..#.#...#.#..','.#...#.#...#.','.............','.....###.....','....#...#....','.....###.....','.............']};
+  const SRC='media/robot/kip-spin.webp';let sheet=0; /* 0 not asked, 1 loading, 2 ready */
+  function loadSheet(){if(sheet)return;sheet=1;const im=new Image();im.decoding='async';
+    im.onload=()=>{sheet=2;bots.forEach(b=>b.classList.add('ready-spin'))};im.onerror=()=>{sheet=0};im.src=SRC}
+  /* warm the sprite once a Kip is close to the screen */
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){JV.whenMedia(loadSheet);io.disconnect()}},{rootMargin:'300px 0px'});
+  bots.forEach(b=>io.observe(b));
+  const ei=t=>t*t*t,eo=t=>1-Math.pow(1-t,3),bk=t=>{const c=1.9;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+
+  bots.forEach(b=>{
+    const bod=$('.kip-bod',b),spin=$('.kip-spin',b),scrA=$('.kip-scr[data-pose=a]',b);
+    let st=null,tapT=0,tapTimer=0,ang=0,anim=0,faceT=0;
+    const busy=on=>b.classList.toggle('busy',on),isBusy=()=>b.classList.contains('busy');
+    function frame(a){a=((a%360)+360)%360;const k=Math.round(a/7.5)%48;spin.style.backgroundPosition=`${((k%8)*100/7).toFixed(3)}% ${(Math.floor(k/8)*100/5).toFixed(3)}%`}
+    function led(){let s=$('.kip-led',b);if(s||!scrA)return s;s=D.createElementNS('http://www.w3.org/2000/svg','svg');
+      s.setAttribute('viewBox','0 0 130 110');s.setAttribute('class','kip-led');s.setAttribute('aria-hidden','true');scrA.appendChild(s);return s}
+    function face(name,ms){const s=led();clearTimeout(faceT);
+      if(s&&name&&s.__f!==name){s.__f=name;const F=FACES[name];let g='',h='';
+        for(let r=0;r<11;r++)for(let c=0;c<13;c++){const x=c*10+5,y=r*10+5;
+          if(F[r][c]==='#'){g+=`<circle class="gw" cx="${x}" cy="${y}" r="6.6"/>`;h+=`<circle class="on" cx="${x}" cy="${y}" r="3.7"/>`}else h+=`<circle cx="${x}" cy="${y}" r="3.2"/>`}
+        s.innerHTML=g+h}
+      if(name){b.classList.remove('led');void b.offsetWidth;b.classList.add('led')}else b.classList.remove('led');
+      if(name&&ms)faceT=setTimeout(()=>face(null),ms)}
+    function glow(){b.classList.remove('glow');void b.offsetWidth;b.classList.add('glow');clearTimeout(b.__gt);b.__gt=setTimeout(()=>b.classList.remove('glow'),650)}
+    function hop(){if(reduce)return;b.classList.remove('boing');void b.offsetWidth;b.classList.add('boing');clearTimeout(b.__bt);b.__bt=setTimeout(()=>b.classList.remove('boing'),800)}
+    function calm(){clearTimeout(b._wt);b.classList.remove('wave','happy')}
+
+    function smile(){calm();glow();face('smile',1700);hop()}
+
+    function release(vel){const rate=vel*360/(b.clientWidth*2.4)*1000,proj=ang+rate*.22;
+      const target=Math.abs(proj)<70?0:Math.sign(proj)*360*Math.max(1,Math.round(Math.abs(proj)/360));
+      const a0=ang,dur=clamp(Math.abs(target-a0)*2.4,360,1150),t0=performance.now();let swapped=false;
+      const step=n=>{const u=clamp((n-t0)/dur,0,1);ang=a0+(target-a0)*eo(u);frame(ang);
+        /* swap back to the still pose while he is still turning, so the change hides in the motion */
+        if(!swapped&&(u>.8||Math.abs(target-ang)<16)){swapped=true;b.classList.remove('spinning')}
+        if(u<1)anim=requestAnimationFrame(step);else{ang=0;busy(false);if(Math.abs(target)>=360){glow();face('smile',1100)}hop()}};
+      anim=requestAnimationFrame(step)}
+
+    function fall(){if(isBusy())return;busy(true);calm();glow();
+      if(reduce){face('dizzy');setTimeout(()=>{face('smile',900);busy(false)},1400);return}
+      let stars=$('.kip-stars',b);if(!stars){stars=D.createElement('span');stars.className='kip-stars';stars.innerHTML='<i></i><i></i><i></i>';bod.appendChild(stars)}
+      const S=$$('i',stars),T={fall:420,bounce:870,up0:2300,up1:3000},t0=performance.now();face('dizzy');
+      const step=n=>{const t=n-t0;let a;
+        if(t<T.fall)a=-82*ei(t/T.fall);
+        else if(t<T.bounce){const v=(t-T.fall)/(T.bounce-T.fall);a=-82+7*Math.sin(Math.PI*v)*(1-v*.4)}
+        else if(t<T.up0)a=-82;
+        else if(t<T.up1)a=-82*(1-bk((t-T.up0)/(T.up1-T.up0)));
+        else a=0;
+        bod.style.transform=a?`rotate(${a.toFixed(2)}deg)`:'';
+        b.classList.toggle('dizzy',t>T.fall-60&&t<T.up0+80);
+        S.forEach((s,j)=>{const q=t/1000*5.2+j*2.094;s.style.left=(50+40*Math.cos(q)).toFixed(1)+'%';s.style.top=(50+30*Math.sin(q)).toFixed(1)+'%';s.style.transform=`scale(${(.75+.25*Math.sin(q)).toFixed(2)})`});
+        if(t<T.up1)anim=requestAnimationFrame(step);else{bod.style.transform='';busy(false);face('smile',900)}};
+      anim=requestAnimationFrame(step)}
+
+    b.addEventListener('pointerenter',loadSheet);
+    b.addEventListener('pointerdown',e=>{if(isBusy()||e.button>0)return;loadSheet();
+      st={id:e.pointerId,x0:e.clientX,y0:e.clientY,lx:e.clientX,lt:performance.now(),v:0,spin:false,w:b.clientWidth}});
+    b.addEventListener('pointermove',e=>{if(!st||e.pointerId!==st.id)return;const dx=e.clientX-st.x0,dy=e.clientY-st.y0;
+      if(!st.spin){if(reduce||sheet!==2||Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)*1.2)return;
+        st.spin=true;try{b.setPointerCapture(st.id)}catch(_){}cancelAnimationFrame(anim);calm();face(null);busy(true);b.classList.add('spinning')}
+      const n=performance.now(),dt=Math.max(1,n-st.lt);st.v=.65*st.v+.35*(-(e.clientX-st.lx)/dt);st.lx=e.clientX;st.lt=n;
+      ang=-dx*360/(st.w*2.4);frame(ang)});
+    const up=e=>{if(!st||e.pointerId!==st.id)return;const s=st;st=null;
+      if(s.spin){release(s.v);return}
+      if(e.type!=='pointerup'||isBusy())return;
+      const n=performance.now();
+      if(n-tapT<330){clearTimeout(tapTimer);tapT=0;fall();return}
+      tapT=n;tapTimer=setTimeout(()=>{tapT=0;smile()},250)};
+    b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);
+    b.addEventListener('dragstart',e=>e.preventDefault());
+  });
+});
+
 /* About: the vector Kingston scene draws itself frame by frame as you scroll, then the billboard lights up with Joel's poster */
 (window.__scenes=window.__scenes||[]).push(function(JV){
 'use strict';
@@ -879,4 +960,68 @@ $$('.tab-dev').forEach(t=>watch(t,()=>{const r=t.getBoundingClientRect(),p=ss(cl
 
 /* values: the line nearest the middle of the screen lights up */
 $$('.vals ol').forEach(ol=>{const lis=$$('li',ol);watch(ol,()=>{let best=null,bd=1e9;lis.forEach(li=>{const r=li.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-innerHeight*.5);if(d<bd){bd=d;best=li}});lis.forEach(li=>li.classList.toggle('on',li===best))})});
+});
+
+/* 404: Kip walks in with his bindle, stops, shakes his head, sighs and heads off fast.
+   The compass in the 0 hunts while he searches, then swings to point at "Take me home" (and at "See my portfolio" while you hover it).
+   Kip comes back for another lap every so often; the compass only hunts the first time. */
+(window.__scenes=window.__scenes||[]).push(function(JV){
+  const {clamp,$,reduce}=JV;const st=$('.nf');if(!st)return;
+  const sc=$('.nf-scene',st),kip=$('.nf-kip',st),sh=$('.nf-sh',st),bub=$('.nf-bub',st),zero=$('.nf-zero',st),cn=$('.nf-zero .cn',st),
+        hw=$('.nf-hw',st),home=$('.nf-home',st),port=$('.nf-port',st);
+  const T={in0:.45,stop:2.9,shake0:3.15,shake1:4.35,go0:4.75,go1:7.15,find:6.2,ping:7.2,end:7.4},C=T.end+4.2,STOPX=.17,LEFT=-.14,RIGHT=1.16;
+  const rp=(t,a,b)=>clamp((t-a)/(b-a),0,1),eo=t=>1-Math.pow(1-t,3);
+  let W=0,KW=0,KH=0,BW=0,aims={home:0,port:0},want='home';
+  function measure(){W=sc.clientWidth;KW=kip.offsetWidth;KH=kip.offsetHeight;BW=bub.offsetWidth;
+    const z=zero.getBoundingClientRect(),zx=z.left+z.width/2,zy=z.top+z.height/2;
+    const ang=el=>{const r=el.getBoundingClientRect();return Math.atan2(r.left+r.width/2-zx,-(r.top+r.height/2-zy))*57.2958};
+    aims.home=ang(home);aims.port=ang(port)}
+  /* Kip's centre as a fraction of the dock width */
+  function kx(t){if(t<T.in0)return LEFT;
+    if(t<T.stop){const u=rp(t,T.in0,T.stop);return LEFT+(STOPX-LEFT)*(u<.85?u/.85*.92:.92+.08*eo((u-.85)/.15))}
+    if(t<T.go0)return STOPX;
+    const u=rp(t,T.go0,T.go1),a=.18,f=u<a?u*u/(2*a):u-a/2;return STOPX+(RIGHT-STOPX)*f/(1-a/2)}
+  function walk(t){if(t>=T.in0&&t<T.stop)return t>T.stop-.25?rp(T.stop-t,0,.25):1;if(t>=T.go0&&t<T.go1)return rp(t,T.go0,T.go0+.22);return 0}
+  function drawKip(t){const x=kx(t),w=walk(t),ph=t*Math.PI*(t>T.go0?3.5:2.9);
+    let bob=-Math.abs(Math.sin(ph))*.032*w,tilt=Math.sin(ph)*3.6*w,sq=1-.025*w*Math.abs(Math.cos(ph));
+    if(t>=T.stop&&t<T.go0)sq*=1+.006*Math.sin(t*4.2);                         /* breathing while he stands */
+    let shake=0;if(t>=T.shake0&&t<T.shake1){const u=rp(t,T.shake0,T.shake1);shake=Math.sin(u*Math.PI*6)*5*(1-u)}
+    const sigh=Math.sin(Math.PI*rp(t,T.shake1-.05,T.go0));sq*=1-.05*sigh;
+    const px=x*W-KW*.45;
+    kip.style.transform=`translate3d(${px.toFixed(1)}px,${(bob*KH).toFixed(1)}px,0) rotate(${(tilt+shake-2.5*sigh).toFixed(2)}deg) scaleY(${sq.toFixed(3)})`;
+    sh.style.transform=`translate3d(${(x*W-KH*.28).toFixed(1)}px,0,0) scaleX(${(1+bob*3).toFixed(3)})`;sh.style.opacity=(1+bob*6).toFixed(2);
+    const bo=Math.min(rp(t,T.shake0+.1,T.shake0+.35),1-rp(t,T.go0-.15,T.go0+.1));
+    bub.style.opacity=bo.toFixed(2);
+    bub.style.transform=`translate3d(${clamp(x*W+KW*.06,8,W-BW-8).toFixed(1)}px,${((1-bo)*8).toFixed(1)}px,0) scale(${(.85+.15*bo).toFixed(3)})`}
+
+  /* compass needle: a spring that hunts at random, then settles on the button it is told to point at */
+  let ang=0,vel=0,tgt=0,nxt=0,kk=0,found=false;
+  const setNeedle=(a,j)=>{cn.style.transform=`rotate(${(a+(j||0)).toFixed(2)}deg)`};
+  function needle(t,dt){if(!found&&t>=T.find)found=true;
+    if(!found){if(t>=nxt){kk++;tgt=(Math.random()*2-1)*150+(kk%3?40:-60)+kk*25;nxt=t+.18+Math.random()*.3}}
+    else{const g=aims[want];tgt=g+Math.round((ang-g)/360)*360}
+    const k=found?260:520,d=found?9:13;let n=Math.max(1,Math.ceil(dt/(1/240)));const h=dt/n;
+    while(n--){vel+=(k*(tgt-ang)-d*vel)*h;ang+=vel*h}
+    setNeedle(ang,found?0:Math.sin(t*70)*1.6);return found&&Math.abs(tgt-ang)<.05&&Math.abs(vel)<.05}
+
+  if(reduce){const still=()=>{measure();drawKip(T.stop);bub.style.opacity=0;setNeedle(aims[want])};
+    for(const [el,w] of [[home,'home'],[port,'port']]){el.addEventListener('pointerenter',()=>{want=w;still()});el.addEventListener('focus',()=>{want=w;still()});
+      el.addEventListener('pointerleave',()=>{want='home';still()});el.addEventListener('blur',()=>{want='home';still()})}
+    addEventListener('resize',still);document.fonts.ready.then(still);still();return}
+
+  let raf=0,last=0,t0=0,pinged=false;
+  function frame(now){raf=0;const dt=Math.min(.05,(now-last)/1000||0);last=now;
+    const t=(now-t0)/1000;
+    drawKip(t<C?t:(t-C)%C);                       /* every lap: he walks on, gives up, walks off, then a pause off screen */
+    if(!pinged&&t>=T.ping){pinged=true;hw.classList.add('ping');setTimeout(()=>hw.classList.remove('ping'),3200)}
+    needle(t,dt);
+    raf=requestAnimationFrame(frame)}
+  const point=w=>{want=w;found=true};             /* any hover or focus ends the hunt at once */
+  for(const [el,w] of [[home,'home'],[port,'port']]){el.addEventListener('pointerenter',()=>point(w));el.addEventListener('focus',()=>point(w));
+    el.addEventListener('pointerleave',()=>point('home'));el.addEventListener('blur',()=>point('home'))}
+  addEventListener('resize',measure,{passive:true});
+  measure();document.fonts.ready.then(measure);     /* the buttons move a little once the fonts arrive, so aim again then */
+  JV.onReady(()=>{t0=last=performance.now();if(!raf)raf=requestAnimationFrame(frame)});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;st.__hid=performance.now()}
+    else if(!raf){if(st.__hid){t0+=performance.now()-st.__hid;st.__hid=0}last=performance.now();raf=requestAnimationFrame(frame)}});
 });

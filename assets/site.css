@@ -748,7 +748,10 @@ body.menu-open .pm-d i:last-child{transform:rotate(-45deg)}
 .mm.open .mm-kip{transform:none;transition:transform .9s var(--e-spring) .38s}
 @media (max-height:760px) and (min-width:821px){.mm-svc{padding:.5rem 0;min-height:2.5rem}}
 @media (max-width:860px){.mm-kip{width:92px;right:.5rem}}
-@media (max-width:820px){.mm-inner{grid-template-columns:1fr;overflow-y:auto;gap:2rem}.mm-word{font-size:clamp(2.3rem,10vw,3.2rem)}}
+@media (max-width:820px){.mm-inner{grid-template-columns:1fr;gap:2rem}.mm-word{font-size:clamp(2.3rem,10vw,3.2rem)}
+  /* phones: the whole menu scrolls and Kip stands at the end of it, so he never covers a link */
+  .mm-body{overflow-y:auto;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(#0000 3.6rem,#000 5.2rem);mask-image:linear-gradient(#0000 3.6rem,#000 5.2rem)}.mm-inner{height:auto;padding-bottom:1.25rem}
+  .mm-kip{position:relative;right:auto;bottom:auto;width:86px;margin:0 var(--gutter) 1.4rem auto}}
 .mq{white-space:nowrap;width:max-content;animation:mqscroll var(--dur,28s) linear infinite;display:flex}
 .mq>span{padding-right:.5em;display:block}
 .mq.rev{animation-direction:reverse}
@@ -846,26 +849,53 @@ body.menu-open .pm-d i:last-child{transform:rotate(-45deg)}
 @media (max-width:760px){.ft-main{grid-template-columns:1fr 1fr}.ft-kip{grid-column:2;grid-row:auto;width:118px}.ft-col:nth-of-type(3){grid-column:1}}
 @media (max-width:640px){.ft{border-radius:22px}.ft-say{right:70%;max-width:150px;font-size:12.5px}}
 
-/* ===== Kip, the TV-head robot (menu, footer, contact, modal) ===== */
-.kip{position:relative;aspect-ratio:551/760;width:100%;user-select:none;-webkit-user-select:none;transform-origin:50% 92%;cursor:pointer}
-.kip img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;transition:opacity .26s ease}
-.kip .kip-b,.kip>.kip-scr[data-pose=b]{opacity:0}
-.kip.wave .kip-a,.kip.wave>.kip-scr[data-pose=a]{opacity:0}
-.kip.wave .kip-b,.kip.wave>.kip-scr[data-pose=b]{opacity:1}
-.kip.wave{animation:kip-wiggle .95s var(--e-std) 2}
+/* ===== Kip, the TV-head robot (menu, footer) =====
+   .kip holds the charging pad and the body; the body is what hops, wiggles, spins and tips over */
+.kip{position:relative;aspect-ratio:551/760;width:100%;user-select:none;-webkit-user-select:none;cursor:pointer;touch-action:pan-y}
+.kip-bod{position:absolute;inset:0;transform-origin:50% 92%}
+.kip img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;transition:opacity .2s ease}
+.kip .kip-b,.kip .kip-scr[data-pose=b]{opacity:0}
+.kip.wave .kip-a,.kip.wave .kip-scr[data-pose=a]{opacity:0}
+.kip.wave .kip-b,.kip.wave .kip-scr[data-pose=b]{opacity:1}
+.kip.wave .kip-bod{animation:kip-wiggle .95s var(--e-std) 2}
 @keyframes kip-wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-2.6deg)}70%{transform:rotate(2.1deg)}}
-.kip.boing{animation:kip-boing .75s var(--e-spring)}
+.kip.boing .kip-bod{animation:kip-boing .75s var(--e-spring)}
 @keyframes kip-boing{0%{transform:none}22%{transform:scale(1.07,.9)}52%{transform:scale(.95,1.07) translateY(-7%)}100%{transform:none}}
-.kip-scr{position:absolute;container-type:size;border-radius:17%/21%;overflow:hidden;mix-blend-mode:screen;pointer-events:none;transition:opacity .26s ease}
+/* charging pad: a dark disc under his feet, the orange ring breathes */
+.kip-pad{position:absolute;left:50%;top:92.6%;width:96%;aspect-ratio:4.6;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,#3a4248,#262c31 70%,#1c2125);box-shadow:0 10px 18px -8px #0009}
+.kip-pad:before{content:"";position:absolute;inset:16% 13%;border-radius:50%;border:1.5px solid #ff7a45;box-shadow:0 0 8px #ff7a45,inset 0 0 8px #ff7a4599;animation:kip-charge 2.6s ease-in-out infinite}
+.kip-pad:after{content:"";position:absolute;inset:-34% -8%;border-radius:50%;background:radial-gradient(closest-side,#ff7a4538,#ff7a4500);animation:kip-charge 2.6s ease-in-out infinite}
+@keyframes kip-charge{0%,100%{opacity:.45}50%{opacity:1}}
+/* spin: 48 frames of one full turn, swapped in only while he turns */
+.kip-spin{position:absolute;left:5.99%;top:-.13%;width:78.44%;height:95.33%;background:no-repeat 0 0/800% 600%;opacity:0;pointer-events:none;transition:opacity .16s linear}
+.kip.ready-spin .kip-spin{background-image:url(../media/robot/kip-spin.webp)}
+.kip.spinning .kip-spin{opacity:1}
+.kip.spinning img,.kip.spinning .kip-scr{opacity:0!important;transition-duration:.16s}
+/* antenna flash */
+.kip-ant{position:absolute;left:50.3%;top:3.6%;width:10%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(#fff3d6,#ffb347 52%,#ffb34700 72%);opacity:0;transition:opacity .6s}
+.kip.glow .kip-ant{opacity:1;transition-duration:.06s}
+.kip-scr{position:absolute;container-type:size;border-radius:17%/21%;overflow:hidden;mix-blend-mode:screen;pointer-events:none;transition:opacity .2s ease}
 .kip-scr:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0 2px,#00000047 2px 3px)}
-.kip-face{position:absolute;left:50%;top:50%;width:56%;height:38%;display:flex;justify-content:space-between;align-items:center;transform:translate(calc(-50% + var(--ex,0)*22%),calc(-50% + var(--ey,0)*26%));transition:transform .38s var(--e-std)}
+.kip-face{position:absolute;left:50%;top:50%;width:56%;height:38%;display:flex;justify-content:space-between;align-items:center;transform:translate(calc(-50% + var(--ex,0)*22%),calc(-50% + var(--ey,0)*26%));transition:transform .38s var(--e-std),opacity .15s}
 .kip-eye{width:30%;height:100%;border-radius:44%;background:radial-gradient(62% 56% at 50% 42%,#fff1d2,#ffb347 52%,#ff8a1f);box-shadow:0 0 6cqw #ffb347d9,0 0 16cqw #ff8a1f8c;transform-origin:50% 60%;animation:kip-blink 5.4s infinite}
 .kip-eye+.kip-eye{animation-delay:.05s}
 @keyframes kip-blink{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.08)}}
 .kip.happy .kip-eye,.room.happy .kip-eye{background:none;box-shadow:none;height:52%;margin-top:-8%;border:5.5cqw solid #ffc06a;border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0;filter:drop-shadow(0 0 3cqw #ffb347);animation:none}
+/* LED face: a 13 by 11 grid of amber dots that lights only when he reacts */
+.kip-led{position:absolute;left:9%;top:8%;width:82%;height:84%;opacity:0;transition:opacity .2s}
+.kip-led circle{fill:#ffb34714}.kip-led .on{fill:#ffc56a}.kip-led .gw{fill:#ffb347;opacity:.3}
+.kip.led .kip-led{opacity:1;animation:kip-flick .24s steps(1) 1}
+.kip.led .kip-face{opacity:0}
+@keyframes kip-flick{0%{opacity:.35}30%{opacity:1}55%{opacity:.4}80%{opacity:1}}
+/* tipped over: three stars circle his head */
+.kip-stars{position:absolute;left:20%;top:-6%;width:60%;height:18%;pointer-events:none;opacity:0;transition:opacity .25s}
+.kip.dizzy .kip-stars{opacity:1}
+.kip-stars i{position:absolute;width:12%;aspect-ratio:1;margin:-6% 0 0 -6%;border-radius:50%;background:#ffc56a;box-shadow:0 0 6px #ffb347}
 .room{position:relative;cursor:pointer}
 .room img{display:block;width:100%;height:auto}
-@media (prefers-reduced-motion:reduce){.kip,.kip.wave,.kip.boing,.kip-eye{animation:none}.kip-face{transition:none}}
+@media (prefers-reduced-motion:reduce){.kip .kip-bod,.kip-eye,.kip-pad:before,.kip-pad:after,.kip.led .kip-led{animation:none!important}.kip-face{transition:none}}
 
 /* ===== Scroll badge: turns slowly, "Scroll · All aboard", then "Back to the top" past halfway ===== */
 .scrl{position:fixed;right:clamp(14px,2.2vw,28px);bottom:clamp(14px,2.6vh,26px);z-index:58;display:grid;place-items:center;width:78px;height:78px;border-radius:50%;background:var(--night);color:var(--stone);box-shadow:0 14px 30px -14px #000c;opacity:0;pointer-events:none;transform:translateY(14px) scale(.9);transition:opacity .5s,transform .6s var(--e-out),background .25s}
@@ -1646,3 +1676,47 @@ body.menu-open .scrl,html.md-open .scrl{opacity:0;pointer-events:none}
 .ar-src li::marker{color:var(--buoy);font:700 13px var(--f-mono)}
 .ar-src a{color:var(--night);text-decoration:underline;text-decoration-color:#e1531e80;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere;transition:text-decoration-color .25s}
 .ar-src a:hover{text-decoration-color:var(--buoy)}
+
+/* ===== 404: the page has sailed =====
+   The scene strip is reserved below the words, so Kip, his bubble and the dock never sit on top of the text or buttons */
+.nf-page{background:#f1ebdf}
+.nf{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;
+  background:radial-gradient(90% 70% at 50% 30%,#fbf8f2,#f1ebdf 70%,#e9e1d2);
+  --kh:clamp(108px,min(21svh,34vw),240px);--wat:clamp(38px,7svh,78px);--dkh:clamp(13px,2.3svh,24px)}
+.nf-in{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(var(--navh) + 4px) var(--gutter) clamp(6px,1.4svh,18px)}
+.nf-num{display:flex;align-items:baseline;justify-content:center;font:850 clamp(104px,min(20svh,29vw),240px)/.8 var(--f-sans);letter-spacing:-.05em;color:var(--night);margin-bottom:clamp(16px,3svh,34px)}
+.nf-zero{display:inline-block;position:relative;width:.66em;height:.73em;margin:0 .03em 0 .04em;color:var(--night)}
+.nf-zero .cmp{position:absolute;left:50%;top:50%;width:.76em;height:.76em;transform:translate(-50%,-50%);--cmp-hub:#fbf8f2}
+.nf-tag{display:inline-flex;gap:.6em;align-items:center;background:#fff;border-radius:99px;padding:.72em 1.2em;font:700 clamp(10.5px,.78vw,13px)/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--night);box-shadow:inset 0 0 0 1px #13171a1f}
+.nf-tag b{color:var(--buoy-ink)}
+.nf-h{font:850 clamp(36px,4vw,76px)/1.02 var(--f-sans);letter-spacing:-.04em;color:var(--night);margin:clamp(12px,1.9svh,22px) 0 clamp(10px,1.5svh,16px);text-wrap:balance}
+.nf-h em{font:500 italic 1.05em/1 var(--f-serif);letter-spacing:-.02em;color:var(--buoy)}
+.nf-p{font:500 clamp(15px,1.12vw,19px)/1.5 var(--f-sans);color:var(--body);max-width:31em;margin:0 auto clamp(16px,2.4svh,28px);text-wrap:pretty}
+.nf-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.nf-hw{position:relative;display:inline-flex}
+.nf-ring{position:absolute;inset:0;border-radius:99px;border:2px solid var(--buoy);opacity:0;pointer-events:none}
+.nf-hw.ping .nf-ring{animation:nf-ping 1.5s var(--e-out) 2}
+@keyframes nf-ping{0%{opacity:.95;transform:none}100%{opacity:0;transform:scale(1.16,1.75)}}
+.nf-home .lbl i{display:inline-block;font-style:normal;transition:transform .5s var(--e-spring)}
+.nf-home:hover .lbl i,.nf-home:focus-visible .lbl i{transform:translateX(4px)}
+/* the dock */
+.nf-scene{position:relative;flex:none;height:calc(var(--kh)*1.16 + var(--wat) + var(--dkh))}
+.nf-water{position:absolute;left:0;right:0;bottom:0;height:var(--wat);background:linear-gradient(#8cc3cf,#5b9fb0);overflow:hidden}
+.nf-water i{position:absolute;left:0;top:var(--y);width:var(--w);height:2px;border-radius:2px;background:#ffffff8c;
+  animation:nf-drift var(--d) linear infinite;animation-delay:calc(var(--d) * var(--x) / -100)}
+@keyframes nf-drift{from{transform:translateX(-8vw)}to{transform:translateX(104vw)}}
+.nf-post{position:absolute;bottom:calc(var(--wat)*.22);width:clamp(9px,1.05vw,17px);height:calc(var(--wat)*.78 + 2px);border-radius:2px;background:linear-gradient(90deg,#7d5634,#a8784a 50%,#7d5634)}
+.nf-dock{position:absolute;left:0;right:0;bottom:var(--wat);height:var(--dkh);background:linear-gradient(#c99a68,#a8784a);box-shadow:0 4px 0 #7d5634}
+.nf-dock:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000 0 clamp(52px,5.6vw,96px),#7d563455 0 calc(clamp(52px,5.6vw,96px) + 2px))}
+.nf-bol{position:absolute;left:84%;bottom:calc(var(--wat) + var(--dkh));width:clamp(18px,2.1vw,34px);height:calc(var(--kh)*.13);border-radius:6px 6px 2px 2px;background:linear-gradient(90deg,#2a3035,#4a535a 45%,#2a3035)}
+.nf-bol:before{content:"";position:absolute;left:-18%;right:-18%;top:-14%;height:34%;border-radius:50%;background:linear-gradient(90deg,#2a3035,#59636b 45%,#2a3035)}
+.nf-kip{position:absolute;left:0;bottom:calc(var(--wat) + var(--dkh) - 2px);height:var(--kh);aspect-ratio:385/520;transform-origin:50% 98%;transform:translate3d(-120%,0,0);will-change:transform}
+.nf-kip img{display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none}
+.nf-sh{position:absolute;left:0;bottom:calc(var(--wat) + var(--dkh) - 7px);width:calc(var(--kh)*.56);height:14px;border-radius:50%;background:radial-gradient(closest-side,#13171a55,#13171a00);transform:translate3d(-120%,0,0)}
+.nf-bub{position:absolute;left:0;bottom:calc(var(--wat) + var(--dkh) + var(--kh)*1.0);display:flex;gap:6px;align-items:center;background:#fff;border-radius:99px;padding:11px 14px;box-shadow:0 8px 18px -10px #13171a66;opacity:0;transform-origin:20% 100%}
+.nf-bub i{width:7px;height:7px;border-radius:50%;background:var(--night);animation:nf-dot 1.2s steps(1) infinite}
+.nf-bub i:nth-child(2){animation-delay:.2s}.nf-bub i:nth-child(3){animation-delay:.4s}
+@keyframes nf-dot{0%,60%{opacity:.25}20%{opacity:1}}
+.nf-bub:after{content:"";position:absolute;left:24%;bottom:-8px;width:9px;height:9px;border-radius:50%;background:#fff}
+/* no motion: Kip simply stands at the end of the dock, the needle already points home */
+@media (prefers-reduced-motion:reduce){.nf-water i,.nf-bub i,.nf-hw.ping .nf-ring{animation:none}.nf-water i{left:calc(var(--x) * 1%)}}

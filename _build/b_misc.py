@@ -1,6 +1,6 @@
 """About (Kingston scene that draws itself), Insights + three notes, Contact, Privacy, Terms, Cookies."""
 import re
-from b_core import E, eb, img, sk, page, mark, wordmark, room, EMAIL, PHONE, TEL, LINKEDIN, ARROW
+from b_core import E, eb, img, sk, page, mark, wordmark, room, EMAIL, PHONE, TEL, LINKEDIN, ARROW, head, nav, menu, modal, LOADER_JS
 
 # ---------------------------------------------------------------- notes
 NOTES = [
@@ -433,8 +433,35 @@ def build_legal():
     }
 
 
+def build_404():
+    """Page not found. Kip packs a bindle, walks the dock, shakes his head and heads off; the compass in the 0 finds the way home.
+    It can be served at any depth (/a/b/missing), so a <base> written first makes every relative link point at the site root."""
+    base = ('<script>(function(){var b="/",s=location.pathname.split("/")[1];'
+            'if(/\\.github\\.io$/.test(location.hostname)&&s)b="/"+s+"/";document.write(\'<base href=\'+JSON.stringify(b)+\'>\')})()</script>')
+    water = ''.join(f'<i style="--y:{18 + (i * 29) % 62}%;--w:{3 + (i * 37) % 5}%;--d:{50 / (.6 + ((i * 13) % 7) / 10):.1f}s;--x:{(i * 71) % 100}"></i>' for i in range(14))
+    posts = ''.join(f'<i class="nf-post" style="left:{x}%"></i>' for x in (12, 38, 64, 90))
+    body = (f'<section class="nf" data-theme="light" aria-labelledby="nf-h"><div class="nf-in">'
+            f'<p class="nf-num" aria-hidden="true"><span>4</span><span class="nf-zero">{mark(big=True)}</span><span>4</span></p>'
+            '<p class="nf-tag"><b>Error 404</b> · Page not found</p>'
+            '<h1 class="nf-h" id="nf-h">This page has <em>sailed.</em></h1>'
+            '<p class="nf-p">Kip checked every dock and couldn’t find it. The link may be old, or the page has moved. Let’s get you back on course.</p>'
+            '<p class="nf-btns"><span class="nf-hw"><a class="btn nf-home" href="index.html" data-mag><span class="lbl">Take me home <i aria-hidden="true">→</i></span></a><i class="nf-ring" aria-hidden="true"></i></span>'
+            '<a class="btn btn-ghost nf-port" href="portfolio.html" data-mag><span class="lbl">See my portfolio</span></a></p></div>'
+            f'<div class="nf-scene" aria-hidden="true"><div class="nf-water">{water}</div>{posts}<i class="nf-dock"></i><i class="nf-bol"></i><i class="nf-sh"></i>'
+            '<div class="nf-kip"><img src="media/robot/kip-bindle.webp" alt="" width="385" height="520" loading="lazy" decoding="async" draggable="false"></div>'
+            '<div class="nf-bub"><i></i><i></i><i></i></div></div></section>')
+    h = head('Page not found · Joel Varghese', 'This page has sailed. Head back to Joel Varghese’s portfolio.', '<meta name="robots" content="noindex">\n')
+    # the site's own css and js are written by script, after the <base>, so the browser never fetches them from the wrong folder first
+    late = lambda tag: '<script>document.write(' + repr(tag).replace('</', '<\\/') + ')</script>'
+    h = (h.replace(f'<script>{LOADER_JS}</script>\n', '', 1).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + base, 1)
+          .replace('<link rel="stylesheet" href="assets/site.css">', late('<link rel="stylesheet" href="assets/site.css">'), 1)
+          .replace('<script defer src="assets/site.js"></script>', late('<script defer src="assets/site.js"></script>'), 1))
+    return (h + '\n<body class="nf-page">\n' + nav() + '\n' + menu('404.html') + '\n'
+            + f'<main id="main">\n{body}\n</main>\n' + modal() + '\n</body>\n</html>\n')
+
+
 def build_misc():
-    out = {'about.html': build_about(), 'insights.html': build_insights(), 'contact.html': build_contact(), **build_legal()}
+    out = {'about.html': build_about(), 'insights.html': build_insights(), 'contact.html': build_contact(), **build_legal(), '404.html': build_404()}
     for n in NOTES:
         out[f'note-{n["slug"]}.html'] = note_page(n)
     return out

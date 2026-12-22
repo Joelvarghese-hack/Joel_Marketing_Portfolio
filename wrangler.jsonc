@@ -3,7 +3,8 @@
   "name": "joel-marketing-portfolio",
   "compatibility_date": "2025-12-01",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "not_found_handling": "404-page"
   },
   "workers_dev": true,
   "preview_urls": true

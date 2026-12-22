@@ -169,17 +169,18 @@ function initFooter(){const ft=$('.ft');if(!ft)return;const k=$('.ft-kip [data-k
   new IntersectionObserver(([e])=>{ft.classList.toggle('off',!e.isIntersecting);if(e.isIntersecting){ft.classList.add('seen');if(k&&!waved){waved=true;setTimeout(()=>kipWave(k),900)}}},{rootMargin:'0px 0px -15% 0px'}).observe(ft)}
 
 /* Kip: eyes follow the pointer, happy eyes and a wave on hover, a little boing on tap */
-function kipWave(k,ms=1900){if(!k||reduce||!k.classList.contains('kip'))return;k.classList.remove('wave');void k.offsetWidth;k.classList.add('wave','happy');clearTimeout(k._wt);k._wt=setTimeout(()=>{if(!k.matches(':hover'))k.classList.remove('wave','happy');else k.classList.remove('wave')},ms)}
+function kipWave(k,ms=1900){if(!k||reduce||!k.classList.contains('kip')||k.classList.contains('busy'))return;k.classList.remove('wave');void k.offsetWidth;k.classList.add('wave','happy');clearTimeout(k._wt);k._wt=setTimeout(()=>{if(!k.matches(':hover'))k.classList.remove('wave','happy');else k.classList.remove('wave')},ms)}
 function initKip(){const bots=$$('[data-kip]');if(!bots.length)return;let mx=innerWidth/2,my=innerHeight*.4,raf=0;
   const upd=()=>{raf=0;for(const b of bots){const scr=$$('.kip-scr',b).find(x=>getComputedStyle(x).opacity!=='0')||$('.kip-scr',b);if(!scr)continue;const r=scr.getBoundingClientRect();
       if(!r.width||r.bottom<-50||r.top>innerHeight+50)continue;const dx=(mx-(r.left+r.width/2))/Math.max(260,innerWidth*.42),dy=(my-(r.top+r.height/2))/Math.max(220,innerHeight*.42);
       b.style.setProperty('--ex',clamp(dx,-1,1).toFixed(3));b.style.setProperty('--ey',clamp(dy,-1,1).toFixed(3))}};
   if(fine)addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
   addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
-  bots.forEach(b=>{b.addEventListener('pointerenter',()=>{if(b.classList.contains('kip'))kipWave(b,1400);else b.classList.add('happy')});
+  /* Kip's own gestures (spin, smile, tip over) live in 55-kip.js; the desk scene on the contact page just smiles */
+  bots.forEach(b=>{const isKip=b.classList.contains('kip');
+    b.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;if(isKip)kipWave(b,1400);else b.classList.add('happy')});
     b.addEventListener('pointerleave',()=>{if(!b.classList.contains('wave'))b.classList.remove('happy')});
-    b.addEventListener('click',()=>{b.classList.remove('boing');void b.offsetWidth;b.classList.add('boing');b.classList.add('happy');setTimeout(()=>b.classList.remove('boing'),800);
-      if(!fine){clearTimeout(b._ht);b._ht=setTimeout(()=>b.classList.remove('happy'),1600)}})});
+    if(!isKip)b.addEventListener('click',()=>{b.classList.add('happy');if(!fine){clearTimeout(b._ht);b._ht=setTimeout(()=>b.classList.remove('happy'),1600)}})});
   upd()}
 
 /* scroll pill: nudges you down, then offers the way back up once you are past halfway */

@@ -153,10 +153,12 @@ def kip_screen(box, pose=''):
 def kip(cls=''):
     # standalone Kip: idle and waving poses stacked, glowing eyes drawn on the screen so they can follow the cursor
     c = f' {cls}' if cls else ''
-    return (f'<div class="kip{c}" data-kip aria-hidden="true">'
+    # the pad stays put; the body (.kip-bod) is what hops, spins and tips over
+    return (f'<div class="kip{c}" data-kip aria-hidden="true"><i class="kip-pad"></i><div class="kip-bod">'
             '<img class="kip-a" src="media/robot/kip.webp" alt="" width="551" height="760" loading="lazy" decoding="async" draggable="false">'
             '<img class="kip-b" src="media/robot/kip-wave.webp" alt="" width="551" height="760" loading="lazy" decoding="async" draggable="false">'
-            f'{kip_screen(KIP_SCREENS["a"], "a")}{kip_screen(KIP_SCREENS["b"], "b")}</div>')
+            f'{kip_screen(KIP_SCREENS["a"], "a")}{kip_screen(KIP_SCREENS["b"], "b")}'
+            '<i class="kip-spin"></i><i class="kip-ant"></i></div></div>')
 
 
 def room(cls='', lazy=True, sizes='(max-width: 860px) 100vw, 50vw'):
@@ -176,7 +178,8 @@ def menu(current):
         links.append(f'<a class="mm-link" href="{f}" style="--i:{i}"{cur}><span class="mm-word"><b>{w}</b><em>{w}</em></span>'
                      f'<small class="mm-n">{E(cnt)}</small></a>')
     svcs = ''.join(f'<a class="mm-svc" href="service-{s}.html"><i>{k + 1}</i>{E(n)}<span>↗</span></a>' for k, (s, n, _) in enumerate(SKILLS))
-    return (f'<div class="mm" id="menu" aria-hidden="true"><div class="mm-body"><div class="mm-inner">'
+    # data-lenis-prevent: smooth scroll is paused while the menu is open, so let the menu scroll natively on small screens
+    return (f'<div class="mm" id="menu" aria-hidden="true"><div class="mm-body" data-lenis-prevent><div class="mm-inner">'
             f'<nav aria-label="Pages">{"".join(links)}</nav>'
             f'<div class="mm-right"><p class="mm-h">Services</p>{svcs}'
             f'<a class="mm-pill" href="#start" data-start>Work with me <b>→</b></a>'
