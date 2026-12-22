@@ -47,7 +47,8 @@ def keep_names(h):
 MOVED = {'services.html': 'skills.html', 'service-ux-web.html': 'skill-ux-web.html', 'service-ads-local.html': 'skill-design-brand.html',
          'service-social-content.html': 'skill-social-content.html', 'service-ai-automation.html': 'skill-ai-automation.html',
          'service-brand-partnerships.html': 'skill-brand-partnerships.html', 'cookies.html': 'privacy.html',
-         'note-daily-ad-check.html': 'note-ai-in-marketing.html', 'case-impact-2k26.html': 'case-design.html'}
+         'note-daily-ad-check.html': 'note-ai-in-marketing.html', 'case-impact-2k26.html': 'case-design.html',
+         'note-ai-search-answers.html': 'insights.html', 'note-local-search-kingston.html': 'insights.html'}
 
 
 def main():

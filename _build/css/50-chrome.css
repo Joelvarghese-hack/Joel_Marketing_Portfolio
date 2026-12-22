@@ -12,7 +12,7 @@ html:not(.ld-on) .ld{display:none}
 .ld-cap{position:absolute;left:0;right:0;bottom:12%;text-align:center;font:700 12px/1 var(--f-mono);letter-spacing:.22em;text-transform:uppercase;color:#988f7d;opacity:0}
 .ld-skip{position:absolute;left:50%;bottom:clamp(18px,3.4vh,32px);transform:translateX(-50%);pointer-events:auto;font:700 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--stone);background:#13171ad9;border-radius:99px;padding:11px 15px;transition:background .2s}
 .ld-skip:hover{background:var(--buoy-fill)}
-html.ld-quick .ld-cap,html.ld-quick .ld-skip{display:none}
+html.ld-quick .ld-cap,html.ld-quick .ld-skip,html.ld-none .ld{display:none}
 html.ld-on .nav .brand .wm-o .cmp{visibility:hidden}
 html.ld-on .nav .nav-r{opacity:0}
 
@@ -106,7 +106,7 @@ body.menu-open .pm-d i:last-child{transform:rotate(-45deg)}
 .mq>span{padding-right:.5em;display:block}
 .mq.rev{animation-direction:reverse}
 @keyframes mqscroll{to{transform:translate(-50%)}}
-.no-motion .mq{animation:none}
+.calm .mq{animation:none}
 
 /* ===== Start-a-project modal ===== */
 .md{z-index:140;visibility:hidden;pointer-events:none;perspective:1400px;justify-content:center;align-items:center;padding:1rem;transition:visibility 0s linear .45s;display:flex;position:fixed;inset:0}
@@ -151,8 +151,8 @@ body.menu-open .pm-d i:last-child{transform:rotate(-45deg)}
 /* ===== Closing call to action: a map card ===== */
 .cta{padding:clamp(1rem,2vw,1.5rem) clamp(1rem,2vw,1.5rem) 0;background:var(--stone)}
 .cta-card{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--rad-2);background:var(--stone-2);padding:clamp(80px,11vw,150px) 18px clamp(70px,9.5vw,130px);text-align:center}
-.cta-map{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.cta-map path,.cta-map ellipse{fill:none;stroke:var(--lake);stroke-opacity:.22;stroke-width:1.4;vector-effect:non-scaling-stroke}
+.cta-wall{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none}
+.cta-card:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(58% 62% at 50% 48%,#f4f0e7e0,#f4f0e78c 62%,#f4f0e747)}
 .cta-in{position:relative;max-width:1100px;margin:0 auto}
 .cta-h{max-width:15ch;margin:0 auto;font:850 clamp(46px,7.6vw,122px)/.95 var(--f-sans);letter-spacing:-.05em;color:var(--night);text-wrap:balance;opacity:0;transform:translateY(24px)}
 .cta-h.in{opacity:1;transform:none;transition:opacity .8s var(--e-std),transform 1s var(--e-out)}

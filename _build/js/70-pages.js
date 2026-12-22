@@ -11,19 +11,21 @@ function watch(el,fn,margin){const j={el,fn,on:false};jobs.push(j);new Intersect
 addEventListener('scroll',kick,{passive:true});addEventListener('resize',()=>{jobs.forEach(j=>j.fn())});
 
 /* sideways sailings: the cards slide past while the section is pinned */
-$$('.hs').forEach(root=>{const stage=$('.hs-stage',root),track=$('.hs-track',root),bar=$('.hs-prog i',root),cards=$$('.hs-card',root),arts=cards.map(c=>$('.hs-art img',c));
-  let span=0,flat=false;
+$$('.hs').forEach(root=>{const stage=$('.hs-stage',root),track=$('.hs-track',root),bar=$('.hs-prog i',root),cards=$$('.hs-card',root),arts=cards.map(c=>$('.hs-art img',c)),N=cards.length;
+  /* every card stops in the exact middle of the screen, holds there, then hands over to the next one */
+  const LEAD=.03,SPAN=.94,HOLD=.24;let X=[],span=0,flat=false,cur=-1;
   const size=()=>{flat=RM||innerWidth<=820;root.classList.toggle('flat',flat);if(flat){root.style.height='';track.style.transform='';return}
-    span=Math.max(0,track.scrollWidth-innerWidth);root.style.height=(span+innerHeight)+'px'};
-  const paint=()=>{if(flat)return;const r=root.getBoundingClientRect(),p=span>0?clamp(-r.top/span,0,1):0;track.style.transform=`translate3d(${(-p*span).toFixed(1)}px,0,0)`;
-    if(bar)bar.style.transform=`scaleX(${p.toFixed(4)})`;
-    cards.forEach((c,i)=>{const cr=c.getBoundingClientRect(),m=(cr.left+cr.width/2-innerWidth/2)/innerWidth;if(arts[i])arts[i].style.transform=`translate3d(${(m*-6).toFixed(2)}%,0,0) scale(1.08)`})};
+    X=cards.map(c=>innerWidth/2-c.offsetLeft-c.offsetWidth/2);span=(N-1)*innerHeight*.95;root.style.height=(span+innerHeight)+'px'};
+  const paint=()=>{if(flat)return;const r=root.getBoundingClientRect(),p=span>0?clamp(-r.top/span,0,1):0,u=clamp((p-LEAD)/SPAN,0,1)*(N-1),k=Math.min(N-2,Math.floor(u)),pos=k+JV.io(clamp((u-k-HOLD)/(1-2*HOLD),0,1)),x=X[k]+(X[k+1]-X[k])*(pos-k);
+    track.style.transform=`translate3d(${x.toFixed(1)}px,0,0)`;if(bar)bar.style.transform=`scaleX(${((pos+1)/N).toFixed(4)})`;
+    cards.forEach((c,i)=>{const m=i-pos,d=Math.min(1,Math.abs(m));c.style.opacity=(1-.45*d).toFixed(3);c.style.transform=`scale(${(1-.06*d).toFixed(4)})`;if(arts[i])arts[i].style.transform=`translate3d(${(clamp(m,-1,1)*-4).toFixed(2)}%,0,0) scale(1.03)`});
+    const q=Math.round(pos);if(q!==cur){cur=q;cards.forEach((c,i)=>c.classList.toggle('on',i===q))}};
   size();addEventListener('resize',()=>{size();paint()});if(D.fonts&&D.fonts.ready)D.fonts.ready.then(()=>{size();paint()});
   watch(root,paint,'200px 0px');
   // board rows jump straight to their card
   $$('a[href^="#sail-"]').forEach(a=>a.addEventListener('click',e=>{const c=D.getElementById(a.getAttribute('href').slice(1));if(!c||!root.contains(c))return;e.preventDefault();
     if(flat){scrollToY(c.getBoundingClientRect().top+scrollY-90);return}
-    const top=root.getBoundingClientRect().top+scrollY,p=span>0?clamp((c.offsetLeft-parseFloat(getComputedStyle(track).paddingLeft))/span,0,1):0;scrollToY(top+p*span+2)}))});
+    scrollToY(root.getBoundingClientRect().top+scrollY+(LEAD+SPAN*cards.indexOf(c)/(N-1))*span+2)}))});
 
 /* split-flap text */
 const CH=' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:·-&+/'.split('');
@@ -35,7 +37,7 @@ $$('.flap[data-text]').forEach(el=>{const txt=el.dataset.text.toUpperCase();el.t
   new IntersectionObserver(([e],ob)=>{if(e.isIntersecting){setTimeout(run,(+el.dataset.delay||0));ob.disconnect()}},{threshold:.3}).observe(el)});
 
 /* looping art videos outside the big scenes: load once near the screen, play only while visible */
-$$('video[loop]').forEach(v=>{if(RM||v.closest('.mm,.md,.ft,.hx,.rd,.sc'))return;new IntersectionObserver(([e])=>{if(e.isIntersecting){JV.loadVideo(v);v.play().catch(()=>{})}else v.pause()},{rootMargin:'150px 0px'}).observe(v)});
+$$('video[loop]').forEach(v=>{if(JV.calm||v.closest('.mm,.md,.ft,.hx,.rd,.sc'))return;new IntersectionObserver(([e])=>{if(e.isIntersecting){JV.loadVideo(v);v.play().catch(()=>{})}else v.pause()},{rootMargin:'150px 0px'}).observe(v)});
 
 /* live Kingston clock */
 const fmt=new Intl.DateTimeFormat('en-CA',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Toronto'});

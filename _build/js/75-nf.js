@@ -2,7 +2,7 @@
    The compass in the 0 hunts while he searches, then swings to point at "Take me home" (and at "See my portfolio" while you hover it).
    Kip comes back for another lap every so often; the compass only hunts the first time. */
 (window.__scenes=window.__scenes||[]).push(function(JV){
-  const {clamp,$,reduce}=JV;const st=$('.nf');if(!st)return;
+  const {clamp,$,calm:reduce}=JV;const st=$('.nf');if(!st)return;
   const sc=$('.nf-scene',st),kip=$('.nf-kip',st),sh=$('.nf-sh',st),bub=$('.nf-bub',st),zero=$('.nf-zero',st),cn=$('.nf-zero .cn',st),
         hw=$('.nf-hw',st),home=$('.nf-home',st),port=$('.nf-port',st);
   const T={in0:.45,stop:2.9,shake0:3.15,shake1:4.35,go0:4.75,go1:7.15,find:6.2,ping:7.2,end:7.4},C=T.end+4.2,STOPX=.17,LEFT=-.14,RIGHT=1.16;

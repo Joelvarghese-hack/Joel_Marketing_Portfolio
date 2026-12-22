@@ -6,3 +6,4 @@ node_modules/
 # thumbnail render outputs (sources live in _build/thumbs/src)
 _build/thumbs/*.html
 _build/thumbs/*.png
+_build/boards/tmp/

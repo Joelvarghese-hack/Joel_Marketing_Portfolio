@@ -30,8 +30,8 @@ DECK = [
          chips=['Audience research', 'Sponsorship decks', 'Brand pitches', 'Launch plans']),
     dict(slug='ai-automation', name='AI & automation', img='media/svc/ai.webp', alt='Kip the robot running a small conveyor belt that sorts letters and blocks',
          q='The same small marketing jobs eat the whole week.', hd='AI that handles the <em>busywork.</em>',
-         d='Content drafts, images and video, report summaries and AI search setup, with a person checking every result.',
-         chips=['Content workflows', 'AI image & video', 'Report summaries', 'AI search setup']),
+         d='Content drafts, images and video, monthly reports and customer feedback, with a person checking every result.',
+         chips=['Content workflows', 'AI image & video', 'Report summaries', 'Customer feedback']),
 ]
 
 WORK = [  # home "recent work" chrome-tab cards

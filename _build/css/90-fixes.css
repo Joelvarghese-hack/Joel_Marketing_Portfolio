@@ -1,10 +1,12 @@
 /* ===== Header: a soft blur that fades into the page while scrolling ===== */
-.nav:before{content:"";position:absolute;inset:0 0 -30px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .45s var(--e-std);
-  background:linear-gradient(#f4f0e7c7,#f4f0e78f 45%,#f4f0e700);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  -webkit-mask:linear-gradient(#000 48%,#0000);mask:linear-gradient(#000 48%,#0000)}
-.nav.on-dark:before{background:linear-gradient(#13171abf,#13171a85 45%,#13171a00)}
-.nav.scrolled:before{opacity:1}
-body.menu-open .nav:before{opacity:0}
+.nav-b{position:absolute;inset:0 0 auto;height:calc(var(--navh) + 34px);z-index:-1;pointer-events:none;opacity:0;transition:opacity .45s var(--e-std)}
+/* four thin layers of blur, each softer and longer than the last, so it melts into the page with no edge */
+.nav-b i{position:absolute;inset:0;--m:linear-gradient(#000 0,#000c calc(var(--l)*.35),#0008 calc(var(--l)*.6),#0003 calc(var(--l)*.82),#0000 var(--l));-webkit-mask:var(--m);mask:var(--m);-webkit-backdrop-filter:blur(var(--b));backdrop-filter:blur(var(--b))}
+.nav-b i:nth-child(1){--b:1px;--l:100%}.nav-b i:nth-child(2){--b:2.5px;--l:84%}.nav-b i:nth-child(3){--b:5px;--l:68%}.nav-b i:nth-child(4){--b:8px;--l:52%}
+.nav-b:after{content:"";position:absolute;inset:0;background:linear-gradient(#f4f0e7a6 0,#f4f0e780 26%,#f4f0e74a 50%,#f4f0e71c 74%,#f4f0e700 100%);transition:opacity .4s}
+.nav.on-dark .nav-b:after{background:linear-gradient(#13171aa6 0,#13171a78 26%,#13171a42 50%,#13171a17 74%,#13171a00 100%)}
+.nav.scrolled .nav-b{opacity:1}
+body.menu-open .nav-b{opacity:0}
 
 /* ===== What I work by ===== */
 /* the split-word spans must never pick up small label styles from their section */
@@ -121,3 +123,54 @@ body.menu-open .nav:before{opacity:0}
   .scrl{width:46px;height:46px}}
 @media (min-width:761px) and (max-aspect-ratio:4/5){.rd-film picture,.rd-vid{top:-20%;bottom:auto;height:120%}}
 .ct-f legend{margin-bottom:12px}
+
+/* ---- skill films: four steps you can read while the camera moves */
+.sc-steps{position:absolute;left:var(--gutter);top:50%;width:min(430px,34vw);transform:translateY(-50%);padding:28px 30px 26px;border-radius:22px;background:#13171ae6;color:var(--on-dark);box-shadow:0 30px 70px -30px #000c;opacity:0;visibility:hidden}
+.sc-st{margin:0 0 18px;font:600 16px/1.3 var(--f-sans);color:#f1ece1b8}
+.sc-steps ol{display:grid;margin:0;padding:0;list-style:none}
+.sc-step{grid-area:1/1;opacity:0;transform:translateY(22px);transition:opacity .28s,transform .5s var(--e-std)}
+.sc-step.past{transform:translateY(-22px)}
+.sc-step.on{opacity:1;transform:none;transition-delay:.1s}
+.sc-step b{display:block;font:600 clamp(30px,2.9vw,44px)/1.04 var(--f-sans);letter-spacing:-.035em}
+.sc-step p{margin:14px 0 0;font-size:clamp(17px,1.3vw,19px);line-height:1.5;color:#f1ece1db}
+.sc-segs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:24px}
+.sc-segs span{height:4px;border-radius:4px;background:#f1ece12e;overflow:hidden}
+.sc-segs i{display:block;height:100%;background:var(--buoy-hi);transform-origin:0 50%;transform:scaleX(0)}
+.sc.reduce .sc-steps{position:relative;opacity:1;visibility:visible;left:auto;top:auto;transform:none;width:auto;margin:24px var(--gutter)}
+.sc.reduce .sc-step{grid-area:auto;opacity:1;transform:none;margin-bottom:18px}.sc.reduce .sc-segs,.sc.reduce .sc-film{display:none}
+@media (max-aspect-ratio:4/5){.sc-steps{left:var(--gutter);right:var(--gutter);width:auto;top:calc(var(--navh) + 18px);transform:none;padding:20px 20px 18px;border-radius:20px}
+  .sc-st{margin-bottom:12px}.sc-step b{font-size:clamp(28px,7.6vw,44px)}.sc-step p{margin-top:8px;font-size:clamp(16.5px,4.3vw,20px)}.sc-segs{margin-top:16px}}
+/* ---- home skill cards: words on the left, the whole picture on the right, Kip in the middle of it */
+.kd-p{--A:calc(var(--E,62cqw)*.56);background:#14191c}
+.kd-art{left:calc((100% - var(--A))*(.5 + .5*var(--o)));width:var(--A);transform:none}
+.kd-art img{object-position:50% 50%}
+.kd-shade{background:linear-gradient(90deg,#14191c 0,#14191c 43.5%,#14191c00 60%)}
+.kd-ct{top:0;bottom:0;display:flex;align-items:center;width:calc(var(--E,62cqw)*.46 - max(2.6cqw,24px))}
+.kd.acc .kd-art{inset:0 0 auto;width:100%;height:calc(var(--E,60cqh)*.6)}
+.kd.acc .kd-art img{object-position:50% 64%}
+.kd.acc .kd-shade{background:linear-gradient(#14191c00 0,#14191c00 38%,#14191cb8 52%,#14191c 59.5%)}
+.kd.acc .kd-ct{top:auto;display:block;width:auto}
+/* on a phone the open card is Kip first, then one idea and one button; the chips live on the skill page */
+.kd.acc .kd-chips{display:none}.kd.acc .kd-d{margin-bottom:16px}
+/* ---- sideways skill cards: each one stops dead centre */
+.hs-track{padding-inline:0}
+.hs-card{transition:box-shadow .4s}
+.hs-art img{object-position:50% 50%}
+.hs.flat .hs-track{padding-inline:var(--gutter)}
+.hs.flat .hs-card{opacity:1!important;transform:none!important}
+.hs.flat .hs-art{aspect-ratio:1/1}.hs.flat .hs-art img{object-position:50% 62%;transform:none!important}
+@media (min-width:600px){.hs.flat .hs-card{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.hs.flat .hs-art{aspect-ratio:auto;min-height:480px}}
+/* ---- what's happening now: figures with their sources */
+.why-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:clamp(32px,4vw,52px) 0 0;padding:0;list-style:none}
+.why-st.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.why-st li{display:flex;flex-direction:column;padding:26px 26px 24px;border-radius:20px;background:var(--night);color:var(--on-dark)}
+.why-st b{font:600 clamp(46px,5vw,76px)/1 var(--f-sans);letter-spacing:-.05em;color:var(--buoy-hi)}
+.why-st p{margin:14px 0 18px;font-size:17px;line-height:1.5;color:#f1ece1e0;max-width:44ch}
+.why-st a{margin-top:auto;font-size:14.5px;line-height:1.4;color:#f1ece1b3;text-decoration:underline;text-underline-offset:3px}
+.why-st a:hover{color:var(--on-dark)}
+.why-st+.why-grid{margin-top:16px}
+.why-card .tx{padding:26px 26px 28px}.why-card b{font-size:21px}.why-card p{font-size:16.5px}
+.why-src{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font-size:14.5px}
+@media (max-width:900px){.why-st,.why-st.n2{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:640px) and (max-width:980px){.why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lede+div>.in-meta,p+div>.in-meta{margin-top:22px}

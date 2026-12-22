@@ -90,7 +90,7 @@ CASES = [  # (slug, short name): order used in menus, "next" links and the foote
 ]
 TOOLS = ['Figma', 'Miro', 'Photoshop', 'Premiere Pro', 'Canva', 'CapCut', 'Claude', 'Claude Code', 'Gemini', 'Hootsuite']
 
-LOADER_JS = ('try{var d=document.documentElement;if(matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("ld-skip");'
+LOADER_JS = ('try{var d=document.documentElement;if(matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("ld-none");'
              'else{d.classList.add("ld-on");if(sessionStorage.getItem("jv:ld"))d.classList.add("ld-quick")}}catch(e){}')
 
 
@@ -127,7 +127,7 @@ def loader():
 
 def nav():
     return (f'<a class="skip" href="#main">Skip to content</a>\n'
-            f'<header class="nav"><a class="brand" href="index.html" aria-label="Joel Varghese, home">{wordmark()}</a>'
+            f'<header class="nav"><div class="nav-b" aria-hidden="true"><i></i><i></i><i></i><i></i></div><a class="brand" href="index.html" aria-label="Joel Varghese, home">{wordmark()}</a>'
             f'<div class="nav-r"><a class="pill pill-go" href="#start" data-mag><span class="lbl">Let’s talk →</span></a>'
             f'<button class="pill pill-menu" type="button" data-menu aria-expanded="false" aria-controls="menu">'
             f'<span class="lbl"><span class="pm-t">Menu</span><span class="pm-t">Close</span></span><span class="pm-d" aria-hidden="true"><i></i><i></i></span></button></div></header>')
@@ -200,17 +200,13 @@ def modal():
             f'<div class="md-art" aria-hidden="true">{room(sizes="(max-width: 720px) 1px, 540px")}</div></div></div>')
 
 
-CONTOURS = ('<svg class="cta-map" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
-            '<path d="M-20 92C150 40 300 118 470 88S760 22 930 70 1130 128 1230 96"/><path d="M-20 128C160 82 310 150 480 122S770 62 940 104 1140 160 1230 132"/>'
-            '<path d="M-20 400C170 430 330 368 520 392S820 456 1000 420 1170 386 1230 404"/><path d="M-20 438C180 462 340 404 530 428S830 490 1010 456 1180 424 1230 442"/>'
-            '<ellipse cx="150" cy="300" rx="120" ry="58"/><ellipse cx="150" cy="300" rx="78" ry="34"/>'
-            '<ellipse cx="1060" cy="282" rx="128" ry="62"/><ellipse cx="1060" cy="282" rx="86" ry="38"/><ellipse cx="1060" cy="282" rx="42" ry="16"/></svg>')
+WALL = '<img class="cta-wall" src="media/wall/limestone.webp" alt="" width="1800" height="1012" loading="lazy" decoding="async">'
 PIN = ('<svg class="cta-pin" viewBox="0 0 32 44" aria-hidden="true"><path d="M16 1C7.7 1 1 7.6 1 15.8 1 27 16 43 16 43S31 27 31 15.8C31 7.6 24.3 1 16 1Z"/>'
        '<circle cx="16" cy="15.5" r="6.2"/><circle class="in" cx="16" cy="15.5" r="2.6"/></svg>')
 
 
 def cta():
-    return (f'<section class="cta" data-theme="light" aria-labelledby="cta-h"><div class="cta-card">{CONTOURS}'
+    return (f'<section class="cta" data-theme="light" aria-labelledby="cta-h"><div class="cta-card">{WALL}'
             f'<div class="cta-in"><h2 class="cta-h" id="cta-h" data-rv>Put me on your <em>map.{PIN}</em></h2>'
             f'<p class="cta-sub" data-rv>If you’re hiring for marketing, content, design or UX, I’d like to hear about the team and the work.</p>'
             f'<div class="cta-row" data-rv><a class="cta-go" href="#start" data-mag><span class="lbl">Let’s talk <span class="arr">→</span></span></a>'

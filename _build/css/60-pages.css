@@ -683,7 +683,7 @@
 .rt-certs span{margin-top:auto;padding-top:6px;font:700 14px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:#6c675e}
 @media (max-width:900px){.rt-grid{grid-template-columns:1fr}.rt-side{position:static}.rt-now{display:none}.rt-certs ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.rt-certs ul{grid-template-columns:1fr}.rt-line{padding-left:40px}.rt-stop i{left:-36px}.rt-city:before{left:-34px}}
-@media (prefers-reduced-motion:reduce){.rt-stop{opacity:1;transform:none;transition:none}.rt-line:after{transform:none}.rt-now span{transition:none}}
+.no-motion .rt-stop{opacity:1;transform:none;transition:none}.no-motion .rt-line:after{transform:none}.no-motion .rt-now span{transition:none}
 
 /* ===== About: showreel in the tablet ===== */
 .tab-dev.reel{aspect-ratio:16/10;max-width:1000px}

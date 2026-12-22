@@ -1,7 +1,7 @@
 /* Kip's gestures: swipe sideways and he spins all the way round, tap and he smiles and hops,
    double tap and he tips over, sees stars, then gets back up. His screen lights a dot face only when he reacts. */
 (window.__scenes=window.__scenes||[]).push(function(JV){
-  const {clamp,$,$$,reduce}=JV,W=window,D=document;
+  const {clamp,$,$$,calm:reduce}=JV,W=window,D=document;
   const bots=$$('.kip');if(!bots.length)return;
   const FACES={
     smile:['.............','.............','..#.......#..','.#.#.....#.#.','.............','.............','.............','..#.......#..','...#.....#...','....#####....','.............'],

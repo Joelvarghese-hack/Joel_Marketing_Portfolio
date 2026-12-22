@@ -5,55 +5,47 @@ from b_core import E, eb, img, sk, page, mark, wordmark, room, EMAIL, PHONE, TEL
 # ---------------------------------------------------------------- notes
 NOTES = [
     # Researched notes (December 2026). Every figure and rule below was checked against the source in the note's 'src' list.
-    dict(slug='ai-search-answers', k='search', chip='AI search', ph='Ai', img='media/insights/ai-search-answers.webp',
-         title='When the answer comes <em>before</em> the click.',
-         ex='AI summaries are taking clicks from search results. Here’s what Google and OpenAI actually say about getting included, minus the hype.',
-         lede='AI summaries are taking clicks from search results. Here’s what Google and OpenAI say about getting included, and what a small business can do about it.',
-         alt='Clay-style scene of a laptop on a desk at dusk showing an answer card with three small source tiles, with limestone buildings outside',
-         body=[('h2', 'Fewer clicks, more answers'),
-               ('p', 'In March 2025, Pew Research Center studied the Google searches of 900 US adults. When an AI summary appeared, people clicked a regular search result in 8% of visits. When there was no summary, they clicked in 15% of visits. Links inside the summary itself were clicked in just 1% of visits.'),
-               ('p', 'For a small business, that changes the goal. Ranking still matters, but being named or linked inside the answer matters more, because many people never get past it.'),
-               ('h2', 'What Google says it takes'),
-               ('p', 'Google’s guide to its generative AI search features is refreshingly plain. To show up as a link in AI Overviews or AI Mode, a page must be indexed and eligible to appear in Google Search with a snippet. Google says structured data isn’t required, there’s no special schema markup to add, and you don’t need new AI text files or a special writing style. What it does recommend is the basics:'),
-               ('ul', ['Make sure your pages can be crawled.', 'Keep important information accurate and up to date.', 'Organize content in a way that helps readers.', 'Add high-quality images and video.', 'Create valuable, original content instead of generic filler.']),
-               ('p', 'So if someone sells you a special AI trick, ask what it does that these basics don’t.'),
-               ('h2', 'ChatGPT has its own switch'),
-               ('p', 'OpenAI runs separate crawlers for separate jobs. OAI-SearchBot finds pages for ChatGPT’s search features, and OpenAI says sites that block it won’t be shown in ChatGPT search answers. GPTBot collects content that may be used to train its AI models. Your robots.txt file can allow the first and block the second, and OpenAI says changes can take about 24 hours to apply.'),
-               ('p', 'If a developer blocked “all AI bots” to be safe, check whether that also hid your business from ChatGPT search.'),
-               ('h2', 'What helps an AI answer name you'),
-               ('ul', ['A clear page for each service: what you do, where, for whom, and when you’re open.', 'The same business name, address and phone number on your site and on every listing.', 'Answers to the questions customers actually ask, written on your own site, not only in DMs.', 'Fresh, specific reviews. BrightLocal’s 2026 survey of US consumers found 45% now use ChatGPT or other AI tools for local recommendations, up from 6% a year earlier.']),
-               ('h2', 'How to tell if it’s working'),
-               ('p', 'Google’s guide points site owners to a Generative AI performance report in Search Console. Among other things, it shows how often AI responses for a group of searches included a link to your site. Set up Search Console if you haven’t, then check it once a month next to the numbers that pay the bills: calls, bookings and visits.'),
-               ('note', 'Researched in December 2026 from the sources below. AI search changes quickly, so check the latest guidance before acting.'),
-               ('src', [('Pew Research Center: Google users are less likely to click on links when an AI summary appears in the results (July 2025)', 'https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/'),
-                        ('Google Search Central: Optimizing your website for generative AI features on Google Search', 'https://developers.google.com/search/docs/appearance/ai-features'),
-                        ('OpenAI: Overview of OpenAI crawlers', 'https://developers.openai.com/api/docs/bots'),
-                        ('BrightLocal: Local Consumer Review Survey 2026', 'https://www.brightlocal.com/research/local-consumer-review-survey/')])]),
-    dict(slug='local-search-kingston', k='search', chip='Search', ph='Se', img='media/insights/local-search-kingston.webp',
-         title='Getting found on the <em>map</em> in Kingston.',
-         ex='What Google says decides local rankings, what a 2026 review survey found, and a 15-minute weekly routine any small business can keep.',
-         lede='Google’s own rules for local results, what a 2026 review survey found, and a weekly routine that fits a small business.',
-         alt='Clay-style scene of a phone showing a map pin and gold stars on a café table, with a limestone street outside the window',
-         body=[('h2', 'What Google says it looks at'),
-               ('p', 'Google’s help page for Business Profiles says local results are mainly based on relevance, distance and prominence, which the same page also calls popularity. Relevance is how well your profile matches what someone searched for. Distance is how far you are from them. Prominence is how well known your business is.'),
-               ('p', 'You can’t change where a customer is standing, and Google says there’s no way to request or pay for a better local ranking. So the work is relevance and prominence.'),
-               ('h2', 'Relevance: say exactly what you do'),
-               ('p', 'Google says businesses with complete and accurate information are more likely to show up in local results. In practice, that means:'),
-               ('ul', ['Choose the primary category that matches your main service, and add others only where they’re true.', 'Describe your services in the words customers use, like “wedding photos” or “furnace repair”, not slogans.', 'Keep hours current, including special hours for holidays. If your hours change with the tourist season or the school year, update them when they change.', 'Add real photos and short videos of your space, your team and your work.']),
-               ('p', 'One rule catches people out. Google’s guidelines say your business name should reflect your real-world name, as used on your storefront and website. Adding unnecessary information to the name, like a tagline, isn’t permitted and can get a profile suspended.'),
-               ('h2', 'Prominence: reviews, and replies'),
-               ('p', 'Google says more reviews and positive ratings can help a business’s local ranking, and that replying to reviews shows you value feedback. BrightLocal’s 2026 survey of US consumers shows why customers care too:'),
-               ('ul', ['74% only care about reviews written in the last three months.', '47% won’t use a business with fewer than 20 reviews.', '89% expect owners to respond to reviews, and 80% are likely to use a business that responds to all of them.', 'Generic, templated replies put off half of consumers.']),
-               ('p', 'It’s a US survey, so treat the exact numbers with care here in Canada. The direction is still clear: a steady flow of fresh reviews, each with a short, specific reply, beats a burst of reviews once a year.'),
-               ('h2', 'Be on more than one map'),
-               ('p', 'The same survey found that Google’s share of people reading reviews fell from 83% to 71% in a year, while Apple Maps rose from 14% to 27%. If you’ve only set up Google, claim your location on Apple Maps too. Apple now does this through Apple Business, a free service that replaced Apple Business Connect in April 2026 and carried existing listings over. Keep your name, address, phone number and hours identical on every listing.'),
-               ('h2', 'A 15-minute weekly routine'),
-               ('ul', ['Reply to every new review by name, and mention what they bought or booked.', 'Ask two or three happy customers for a review, with a direct link.', 'Add one new photo or short video.', 'Check your hours and any upcoming holiday closures.', 'Post a short update about something new: a product, an event or a seasonal offer.']),
-               ('note', 'Researched in December 2026. The survey figures come from US consumers, published by BrightLocal in October 2026. Google’s and Apple’s tools can change, so check their help pages before acting.'),
-               ('src', [('Google Business Profile Help: Tips to improve your local ranking on Google', 'https://support.google.com/business/answer/7091?hl=en'),
-                        ('Google Business Profile Help: Guidelines for representing your business on Google', 'https://support.google.com/business/answer/3038177?hl=en'),
-                        ('BrightLocal: Local Consumer Review Survey 2026', 'https://www.brightlocal.com/research/local-consumer-review-survey/'),
-                        ('Apple Newsroom: Introducing Apple Business (March 2026)', 'https://www.apple.com/ca/newsroom/2026/03/introducing-apple-business-a-new-all-in-one-platform-for-businesses-of-all-sizes/')])]),
+    dict(slug='kingston-on-screen', k='kingston', chip='Kingston', ph='Ki', img='media/insights/kingston-on-screen.webp',
+         title='Kingston is having a <em>film moment.</em>',
+         ex='A Muhammad Ali series at the old penitentiary, Netflix on the streets and 34 productions in one year. Here’s what’s going on, and what it means for the rest of us.',
+         lede='A Muhammad Ali series at the old penitentiary, Netflix on the streets and 34 productions in one year. Here’s what’s going on, and what local businesses can do with it.',
+         alt='Kip the robot filming a street of limestone buildings at dusk',
+         body=[('h2', 'You’ve probably seen the trucks'),
+               ('p', 'Tourism Kingston’s 2025 annual report counts 34 productions in the city that year. Six of them were big ones that stayed longer than a week. Together they brought $10.4 million in economic impact and 248 hires of local vendors and crew.'),
+               ('h2', 'What was filmed here'),
+               ('p', 'Visit Kingston’s 2025 recap reads like a streaming menu:'),
+               ('ul', ['The Greatest, an Amazon series about Muhammad Ali, filmed at the Kingston Penitentiary.', 'I Will Find You, a Netflix mini-series.', 'Devil in Disguise: John Wayne Gacy, a mini-series for Peacock.', 'The Amazing Race Canada, for CTV.', 'Burps, Butts and Bones, a children’s show for TVO.']),
+               ('h2', 'Why Kingston'),
+               ('p', 'Limestone streets, a waterfront and a real, empty prison are hard to build on a set. The city also sits between Toronto, Ottawa and Montréal. And there’s a film office that helps crews find places and get permits.'),
+               ('h2', 'What’s being built'),
+               ('ul', ['A $20 million film studio with two large soundstages, announced in late 2024 for the east end.', 'Limestone Animations, an animation studio that’s making Kingston its home. YGK News reported that the City’s support includes free space and up to $250,000 toward start-up costs.', 'A plan from Kingston Economic Development to grow film work in mid-sized cities. It points to Victoria, B.C., which went from $3 million a year in production in 2014 to more than $50 million.']),
+               ('p', 'One caution: I couldn’t confirm that the east-end studio has opened, so treat it as a plan for now.'),
+               ('h2', 'What a small business can do with it'),
+               ('ul', ['Show your street. A short clip of a place people just saw on screen is an easy, honest post.', 'Get on the list. Crews need food, rooms, printing, flowers and storage. Ask the film office how local vendors are found.', 'Think like a location. Good light, a tidy shopfront and a few clear photos on your website help more than film crews.', 'Be careful with names. Talk about the place, not the show’s logo or its actors, unless you have permission.']),
+               ('note', 'Researched in December 2026 from the sources below.'),
+               ('src', [('Tourism Kingston: 2025 annual report', 'https://www.visitkingston.ca/media/images/2025-AnnualReport.pdf'),
+                        ('Visit Kingston: 2025 recap, productions in Kingston', 'https://www.visitkingston.ca/stories/2025-productions-in-kingston'),
+                        ('Global News: Kingston aims to become a film industry hub with $20M studio project', 'https://globalnews.ca/news/10903316/kingston-film-industry-hub-studio-project'),
+                        ('YGK News: New studio ready to turn Kingston into hub for animation', 'https://ygknews.ca/?p=75161'),
+                        ('Kingston Economic Development: Mid-sized cities and Ontario’s film industry (July 2025)', 'https://www.investkingston.ca/new-report-details-how-mid-sized-cities-like-kingston-are-key-to-future-proofing-ontarios-film-and-television-industry/')])]),
+    dict(slug='kingston-visitors', k='kingston', chip='Kingston', ph='Ki', img='media/insights/kingston-visitors.webp',
+         title='Millions visit Kingston. <em>Be ready</em> for them.',
+         ex='Close to 2.8 million people came in 2025 and spent more than half a billion dollars. A few simple habits help a local business get noticed by them.',
+         lede='Close to 2.8 million people came in 2025 and spent more than half a billion dollars. Here’s who they are, and a few simple habits that help a local business get noticed.',
+         alt='Kip the robot with a map and a small suitcase on the Kingston waterfront, City Hall behind',
+         body=[('h2', 'The size of it'),
+               ('p', 'Tourism Kingston’s 2025 annual report counts 2.8 million visitors who spent $566 million. Its website gives slightly lower figures for the same year: 2.65 million visitors and $538.9 million. Either way, it’s a lot of people for a city this size.'),
+               ('h2', 'Who’s coming'),
+               ('ul', ['46% stayed at least one night, according to the annual report. That’s dinner, breakfast and a second day to fill.', 'More than 14.5 million Canadians live within a three-hour drive, so many trips are planned late and close to home.', 'Sports bring crowds of their own. The report puts sport tourism at $44.8 million in 2025, with events like the Little League Canadian Championships.']),
+               ('h2', 'What visitors need from you'),
+               ('ul', ['Hours they can trust, holidays included, in the same words everywhere you list them.', 'One photo of the front door, so they know they’ve found it.', 'A short answer to “is it worth the walk?” Say what you’re known for in one sentence.', 'Parking, washrooms and whether kids are welcome. It isn’t glamorous, but it’s what people ask.']),
+               ('h2', 'Three posts worth making'),
+               ('ul', ['An honest afternoon: your place plus two neighbours you like, in walking order.', 'A rainy-day version of the same thing.', 'A “just off the ferry” or “just off the train” post, with how long it takes to reach you.']),
+               ('h2', 'Plan around the calendar'),
+               ('p', 'Move-in weekend, tournaments, festivals and the first warm Saturday all bring different people. Write the big dates down in January, then make one post for each, two weeks ahead.'),
+               ('note', 'Researched in December 2026. The two sets of 2025 figures both come from Tourism Kingston. The tips are mine.'),
+               ('src', [('Tourism Kingston: 2025 annual report', 'https://www.visitkingston.ca/media/images/2025-AnnualReport.pdf'),
+                        ('Visit Kingston: The impact of tourism in Kingston', 'https://www.visitkingston.ca/about/the-impact-of-tourism-in-kingston/')])]),
     dict(slug='reels-people-share', k='social', chip='Social', ph='So', img='media/insights/reels-people-share.webp',
          title='Make reels people <em>watch</em> and share.',
          ex='Meta publishes how Instagram ranks Reels. Read closely, it points to two habits that matter more than posting every day.',
@@ -155,7 +147,7 @@ def _words(n):
 for _n in NOTES:
     _n['rt'] = max(2, round(_words(_n) / 200))
 
-KCHIPS = [('all', 'All'), ('search', 'Search'), ('social', 'Social'), ('content', 'Content'), ('ai', 'AI'), ('ux', 'UX')]
+KCHIPS = [('all', 'All'), ('kingston', 'Kingston'), ('social', 'Social'), ('content', 'Content'), ('ai', 'AI'), ('ux', 'UX')]
 
 
 def byline(rt):
@@ -174,7 +166,7 @@ def build_insights():
 <p class="lede" data-rv>Short, useful write-ups on marketing, design and AI. The sources are linked, so you can check them.</p>
 <div class="in-bar" role="group" aria-label="Filter notes">{chips}</div><p class="in-count">Showing <span data-in-count>{len(NOTES)}</span> of {len(NOTES)} notes</p></section>
 <section class="in-wrap" data-theme="light" aria-label="Notes">{lead_html}<div class="in-grid">{cards}</div><p class="in-foot">That’s every note so far ✳ More on the way</p></section>'''
-    return page('insights.html', 'Insights · Joel Varghese', 'Notes on AI in marketing, AI search, local search, Instagram, working with creators and UX, with sources.', body)
+    return page('insights.html', 'Insights · Joel Varghese', 'Notes on Kingston, AI in marketing, Instagram, working with creators and UX, with sources.', body)
 
 
 def note_page(n):
@@ -204,24 +196,18 @@ def note_page(n):
 # ---------------------------------------------------------------- about
 # Where I've been: oldest first, grouped by city. (when, where, what, link, status)
 ROUTE = [('Mumbai, India', [
-            ('2020', 'University of Mumbai', 'BA, History and Philosophy', '', ''),
-            ('2023', 'University of Mumbai', 'MBA', '', ''),
             ('2023 to 2024', 'Alchemist Marketing and Talent Solutions', 'Project Associate: sponsorship decks, brand pitches and influencer campaigns', 'case-alchemist.html', '')]),
          ('Kingston, Ontario', [
-            ('2024 to 2025', 'St. Lawrence College', 'Digital Marketing Communications, graduated with distinction', '', ''),
-            ('2025 to now', 'Donald Gordon Hotel', 'Front desk concierge, and a daily lesson in listening to people', '', 'Now'),
-            ('2025 to 2026', 'St. Lawrence College', 'UX Design program, including a grants portal study with the City of Kingston', 'case-city-of-kingston.html', ''),
-            ('2026 to now', 'Aura Films', 'The website, social media and posts for a photography studio', 'case-aura-films.html', 'Now'),
-            ('2026', 'Bitlane Relocations', 'A seven-page website, designed and built with AI-assisted coding', 'case-bitlane.html', ''),
-            ('2026', 'IMPACT 2K26', 'Speaker banners, session posters and stage screens for a summer camp', 'case-design.html', ''),
-            ('Next', 'Your team?', 'A full-time marketing, content, design or UX role', 'contact.html', 'Open')])]
+            ('2025 to now', 'Donald Gordon Hotel', 'Front desk concierge: check-ins, guest questions and quick fixes', '', 'Now'),
+            ('2025 to 2026', 'St. Lawrence College', 'Lead UX researcher on a grants portal project with the City of Kingston', 'case-city-of-kingston.html', '')])]
 CERTS = [('Hootsuite', 'Platform Certification', 'Jan 2025', 'media/certs/hootsuite-platform.pdf'),
          ('Hootsuite', 'Social Media Marketing Certification', 'Jan 2025', 'media/certs/hootsuite-social.pdf'),
-         ('LinkedIn Learning', 'Five Digital Marketing Strategies to Drive Conversions', 'Feb 2025', 'media/certs/digital-marketing.pdf')]
+         ('LinkedIn Learning', 'Five Digital Marketing Strategies to Drive Conversions', 'Feb 2025', 'media/certs/digital-marketing.pdf'),
+         ('LinkedIn Learning', 'Advertising on Facebook', 'Jan 2025', 'media/certs/facebook-ads.pdf')]
 HATS = [('media/svc/ux.webp', 'Kip the robot with a laptop and a board of research notes', 'The researcher', 'UX · Interviews · Journey maps', 'Talks to people first, then designs the page.'),
         ('media/svc/design.webp', 'Kip the robot painting a colourful poster on an easel', 'The designer', 'Logos · Posters · Style guides', 'Keeps every piece looking like one family.'),
         ('media/svc/social.webp', 'Kip the robot filming a croissant with a phone and a ring light', 'The writer', 'Content · Captions · Reels', 'Writes posts that sound like a person, because a person wrote them.'),
-        ('media/svc/ai.webp', 'Kip the robot running a small conveyor belt that sorts letters', 'The automator', 'AI drafts · Reports · Search', 'Hands the busywork to AI, then checks its homework.')]
+        ('media/svc/ai.webp', 'Kip the robot running a small conveyor belt that sorts letters', 'The automator', 'AI drafts · Reports · Images', 'Hands the busywork to AI, then checks its homework.')]
 VALUES = [('Listen first', 'Interviews, reviews and comments come before any screen, slide or post.'),
           ('Keep it simple', 'One page, one job. One post, one ask.'),
           ('Say what’s true', 'College projects are labelled. Targets are called targets. Guesses are called guesses.'),
@@ -262,13 +248,13 @@ def build_about():
 <section class="ab-intro" data-theme="light"><div class="ab-in">{eb("The short version")}<div class="duo" style="margin-top:22px"><h2 class="h-l" data-split>One person, <em>start to finish.</em></h2><div class="body" data-rv>
 <p>I can take an idea from the first interview to the finished page and the posts that announce it. That makes me useful to a small team, and easy to work with in a big one, because I know what the next person needs from me.</p>
 <p>My background is a useful mix: a BA in history and philosophy and an MBA from the University of Mumbai, then digital marketing and UX design at St. Lawrence College in Kingston.</p>
-<p>Right now I look after the website, social media and posts for <strong>Aura Films</strong>, a Kingston photography studio. I also work the front desk at the <strong>Donald Gordon Hotel</strong>, where listening is the whole job.</p></div></div></div></section>
+<p>Right now I look after the website, social media and posts for <strong>Aura Films</strong>, a Kingston photography studio. I also work at the front desk of the <strong>Donald Gordon Hotel</strong>, checking guests in, answering questions and solving problems on the spot.</p></div></div></div></section>
 <section class="hats" data-theme="light" aria-labelledby="hats-h"><div class="ab-in"><div class="hats-head"><div>{eb("Four hats")}<h2 class="h-m" id="hats-h" data-split>Four hats, <em>one head.</em></h2></div>
 <p class="lede" data-rv>Most marketing jobs ask for a bit of everything. These are the hats I’m comfortable in.</p></div><div class="hats-grid">{hats}</div></div></section>
 <section class="tab" data-theme="light" aria-labelledby="tab-h"><small data-rv>A minute of my work</small><h2 class="h-l" id="tab-h" data-split>See it <em>moving.</em></h2>
 <div class="tab-dev reel"><div class="tab-scr"><video class="tab-vid" muted loop playsinline preload="none" poster="media/about/showreel.webp" aria-label="Showreel of my project work: Aura Films, Sandy Pines Wildlife Centre, Bitlane Relocations, City of Kingston, Kasador, IMPACT 2K26, Kingston Transit, Coolberg and Alchemist, ending on the compass logo"><source data-src="media/about/showreel-640.mp4" type="video/mp4" media="(max-width: 760px)"><source data-src="media/about/showreel.mp4" type="video/mp4"></video><a class="tab-pill" href="portfolio.html">See my portfolio →</a></div></div></section>
 <section class="vals dark" data-theme="dark" aria-labelledby="vals-h"><div class="ab-in"><div class="vals-head"><div>{eb("Values")}<h2 class="h-l" id="vals-h" data-split>What I <em>work by.</em></h2></div></div><ol>{vals}</ol></div></section>
-<section class="mis" data-theme="light"><div class="ab-in"><div data-rv>{sk("media/about/listen.webp", "Kip the robot with headphones on, listening to a shop owner on a Kingston dock at dusk", 1920, 1080)}</div>
+<section class="mis" data-theme="light"><div class="ab-in"><div data-rv>{sk("media/about/listen.webp", "Kip the robot with headphones on, listening to a young café owner on a Kingston dock at dusk", 1800, 1200)}</div>
 <div>{eb("Why I do this")}<h2 class="h-l" data-split>Marketing that <em>listens</em> before it <em>talks.</em></h2>
 <p class="lede" data-rv>Nobody needs more noise. The best line in a campaign is usually something a customer already said, so I ask questions first and write second.</p></div></div></section>
 {offices()}'''

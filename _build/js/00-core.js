@@ -8,9 +8,11 @@ const ramp=(x,a,b)=>clamp((x-a)/(b-a),0,1);
 const io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;      // cubic in-out
 const oc=t=>1-Math.pow(1-t,3);                          // cubic out
 const ss=t=>t*t*(3-2*t);                                // smoothstep
-const reduce=W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* the visitor's scrolling always drives the scenes; a device set to less motion only loses the things that move by themselves */
+const osCalm=W.matchMedia('(prefers-reduced-motion: reduce)').matches;let mPref=null;try{mPref=localStorage.getItem('jv-motion')}catch(e){}
+const reduce=mPref==='off',calm=reduce||osCalm;
 const fine=W.matchMedia('(hover:hover) and (pointer:fine)').matches;
-if(reduce) H.classList.add('no-motion');
+if(reduce) H.classList.add('no-motion');if(calm) H.classList.add('calm');
 const $=(s,r=D)=>r.querySelector(s), $$=(s,r=D)=>Array.from(r.querySelectorAll(s));
 const store={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
 
@@ -53,9 +55,19 @@ function loadVideo(v){if(!v)return;if(v.preload!=='auto')v.preload='auto';
   if(!u){plainLoad(v);return}
   blobOf(u).then(b=>{$$('source',v).forEach(s=>s.remove());v.src=b}).catch(()=>plainLoad(v))}
 
+/* scroll films: the frames are packed in two small script files (every fourth frame first, then the rest) and drawn on a canvas.
+   Nothing streams or seeks, so a film can't freeze on a slow host, a phone in low-power mode or a page that blocks video. */
+const films={};W.JVF=(k,idx,arr)=>{const f=films[k];if(f)f.put(idx,arr)};
+function film(base,n,ready){if(films[base]){if(films[base].got)ready();else films[base].cb.push(ready);return films[base]}
+  const fr=new Array(n),f=films[base]={n,got:0,cb:[ready],put(idx,arr){idx.forEach((i,j)=>{const im=new Image();im.onload=()=>{fr[i]=im;f.got++;if(f.got===1||f.got%6===0||f.got===n)f.cb.forEach(c=>c())};im.src='data:image/webp;base64,'+arr[j]})},
+    draw(cx,x){let a=Math.floor(x),b=a+1;while(a>=0&&!fr[a])a--;while(b<n&&!fr[b])b++;const A=fr[a],B=fr[b],w=cx.canvas.width,h=cx.canvas.height;if(!A&&!B)return;
+      cx.globalAlpha=1;cx.drawImage(A||B,0,0,w,h);if(A&&B){const t=(x-a)/(b-a);if(b-a===1){if(t>.5)cx.drawImage(B,0,0,w,h)}else if(t>.02){cx.globalAlpha=t;cx.drawImage(B,0,0,w,h);cx.globalAlpha=1}}}};
+  const add=(s,next)=>{const e=D.createElement('script');e.src=base+s;e.async=true;e.onload=next||null;D.head.appendChild(e)};
+  add('.a.js',()=>add('.b.js'));return f}
+
 /* smooth scroll */
 let lenis=null;
-function initLenis(){if(reduce||!W.Lenis)return;lenis=new W.Lenis({lerp:.1,smoothWheel:true,wheelMultiplier:1});W.__lenis=lenis;
+function initLenis(){if(calm||!W.Lenis)return;lenis=new W.Lenis({lerp:.1,smoothWheel:true,wheelMultiplier:1});W.__lenis=lenis;
   const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
 function scrollToY(y,immediate){if(lenis)lenis.scrollTo(y,immediate?{immediate:true,force:true}:{duration:.9,easing:e=>1-Math.pow(1-e,3)});else W.scrollTo({top:y,behavior:immediate||reduce?'auto':'smooth'})}
 
@@ -252,7 +264,7 @@ function startNeedle(a0){const g=$('.nav .brand .cn');if(!g)return;let a=((a0%36
   set();if(reduce){a=0;set()}else kick()}
 
 /* expose helpers to the scene scripts */
-W.JV={clamp,lerp,ramp,io,oc,ss,reduce,fine,$,$$,Smooth,Scrub,whenMedia,loadVideo,scrollToY,glider,progress,store,onReady,kipWave,get lenis(){return lenis}};
+W.JV={clamp,lerp,ramp,io,oc,ss,reduce,calm,osCalm,film,fine,$,$$,Smooth,Scrub,whenMedia,loadVideo,scrollToY,glider,progress,store,onReady,kipWave,get lenis(){return lenis}};
 
 function boot(){initLenis();initReveal();initNav();initMagnetic();initMenu();initModal();initFaq();initFooter();initKip();initScrollPill();initSkeleton();loader();
   $$('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
