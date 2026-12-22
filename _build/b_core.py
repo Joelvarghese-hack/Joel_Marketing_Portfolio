@@ -59,14 +59,14 @@ def wordmark():
     return f'<span class="wm"><span>j</span><span class="wm-o">{mark()}</span><span>el</span></span>'
 
 
-_FAV = mark(colors=dict(k1='#4a535a', k2='#13171a', n1='#e1531e', n2='#a93a14', hb='#f4f0e7', bg='#f4f0e7'))
+_FAV = mark(colors=dict(k1='#3b6b8e', k2='#0b2438', n1='#e1531e', n2='#a93a14', hb='#f4f0e7', bg='#f4f0e7'))
 FAVICON = ('data:image/svg+xml,' + _FAV.replace('class="cmp" ', '').replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"')
            .replace('#', '%23').replace('<', '%3C').replace('>', '%3E').replace('"', "'"))
 
 PAGES = [  # (file, word, live count shown beside it in the menu)
     ('index.html', 'Home', 'Start here'),
     ('portfolio.html', 'Portfolio', '22 projects'),
-    ('skills.html', 'Skills', '5 skills'),
+    ('skills.html', 'Skills', '6 skills'),
     ('about.html', 'About', 'Kingston, ON'),
     ('insights.html', 'Insights', '7 notes'),
     ('contact.html', 'Contact', 'Replies in 1 day'),
@@ -75,6 +75,7 @@ SKILLS = [  # (slug, name, short)
     ('ux-web', 'UX & web', 'UX & web'),
     ('design-brand', 'Design & brand', 'Design & brand'),
     ('social-content', 'Social & content', 'Social & content'),
+    ('influencer', 'Influencer marketing', 'Influencer marketing'),
     ('brand-partnerships', 'Partnerships', 'Brand partnerships'),
     ('ai-automation', 'AI & automation', 'AI & automation'),
 ]
@@ -105,7 +106,7 @@ def head(title, desc, extra_head=''):
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#13171a">
+<meta name="theme-color" content="#0b2438">
 <link rel="icon" href="{FAVICON}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

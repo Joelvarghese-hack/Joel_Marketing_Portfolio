@@ -4,7 +4,7 @@
 .nav-b i{position:absolute;inset:0;--m:linear-gradient(#000 0,#000c calc(var(--l)*.35),#0008 calc(var(--l)*.6),#0003 calc(var(--l)*.82),#0000 var(--l));-webkit-mask:var(--m);mask:var(--m);-webkit-backdrop-filter:blur(var(--b));backdrop-filter:blur(var(--b))}
 .nav-b i:nth-child(1){--b:1px;--l:100%}.nav-b i:nth-child(2){--b:2.5px;--l:84%}.nav-b i:nth-child(3){--b:5px;--l:68%}.nav-b i:nth-child(4){--b:8px;--l:52%}
 .nav-b:after{content:"";position:absolute;inset:0;background:linear-gradient(#f4f0e7a6 0,#f4f0e780 26%,#f4f0e74a 50%,#f4f0e71c 74%,#f4f0e700 100%);transition:opacity .4s}
-.nav.on-dark .nav-b:after{background:linear-gradient(#13171aa6 0,#13171a78 26%,#13171a42 50%,#13171a17 74%,#13171a00 100%)}
+.nav.on-dark .nav-b:after{background:linear-gradient(#0b2438a6 0,#0b243878 26%,#0b243842 50%,#0b243817 74%,#0b243800 100%)}
 .nav.scrolled .nav-b{opacity:1}
 body.menu-open .nav-b{opacity:0}
 
@@ -30,7 +30,7 @@ body.menu-open .nav-b{opacity:0}
 .cs-ch .duo{margin-top:0}
 
 /* ===== Case pages ===== */
-.cs-back{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:99px;font:600 17px/1 var(--f-sans);letter-spacing:-.005em;text-transform:none;color:var(--night);box-shadow:inset 0 0 0 1.5px #13171a40;transition:background .25s,color .25s}
+.cs-back{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:99px;font:600 17px/1 var(--f-sans);letter-spacing:-.005em;text-transform:none;color:var(--night);box-shadow:inset 0 0 0 1.5px #0b243840;transition:background .25s,color .25s}
 .cs-back:hover{background:var(--night);color:var(--stone)}
 .cs-meta dt{font:600 15px/1.2 var(--f-sans);letter-spacing:0;text-transform:none}
 .cs-meta dd{font-size:17px}
@@ -39,7 +39,7 @@ body.menu-open .nav-b{opacity:0}
 .cs-cap{font:500 16px/1.45 var(--f-sans);letter-spacing:0;text-transform:none;color:var(--body)}
 .cs-gl{padding:0 var(--gutter) clamp(56px,6vw,88px)}
 .cs-gl dl{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.cs-gl dl>div{padding:26px 24px 30px;border-radius:18px;background:var(--sheet,#fff);box-shadow:0 0 0 1px #13171a14}
+.cs-gl dl>div{padding:26px 24px 30px;border-radius:18px;background:var(--sheet,#fff);box-shadow:0 0 0 1px #0b243814}
 .cs-gl dt{font:700 22px/1.1 var(--f-sans);letter-spacing:-.02em;color:var(--buoy-ink,var(--buoy))}
 .cs-gl dd{margin:12px 0 0;font-size:17px;line-height:1.55;color:var(--night)}
 @media (max-width:1040px){.cs-gl dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -47,7 +47,7 @@ body.menu-open .nav-b{opacity:0}
 .cs-nums{padding:clamp(48px,5.4vw,80px) var(--gutter)}
 .cs-nums ul{margin-top:0;gap:clamp(24px,3.6vw,60px)}
 .cs-nums b{font-size:clamp(44px,4.7vw,70px);line-height:1;letter-spacing:-.04em;white-space:nowrap}
-.cs-nums .nu{display:inline-block;font-size:.62em;font-weight:500;letter-spacing:0;margin:0 .1em;transform:translateY(-.22em)}
+.cs-nums .nu{display:inline-block;font-size:.62em;font-weight:500;letter-spacing:0;margin:0 .26em;transform:translateY(-.22em)}
 .cs-nums .nu:first-child{margin-left:0}
 .cs-nums small{font-size:17px;line-height:1.45;color:#f1ece1cc;max-width:26ch}
 .cs-nums-note{margin-top:clamp(28px,3vw,40px);font:400 17px/1.55 var(--f-sans);letter-spacing:0;text-transform:none;color:#f1ece1cc;max-width:74ch}
@@ -108,24 +108,16 @@ body.menu-open .nav-b{opacity:0}
 .btn{font-size:14px}
 .pill{font-size:14px;letter-spacing:.05em}
 .tagpill{font:600 14px/1 var(--f-sans);letter-spacing:0;text-transform:none;padding:6px 11px}
-.kd-tab b,.kd-num{font-size:max(1cqw,14px)}
-.kd-lab{font-size:max(.95cqw,13px)}
-.kd-bf{font-size:max(.95cqw,13px);letter-spacing:.06em}
-.kd-chips li{font-size:max(.95cqw,14px)}
-.kd.acc .kd-lab{font-size:13px}.kd.acc .kd-chips li{font-size:14px}
 .ct-f label,.ct-f legend{font-size:16px}.ct-f label small,.ct-f legend small{font-size:14px}
 @media (max-width:600px){.pill{font-size:12.5px;letter-spacing:.03em}}
 
 .pf-note .tagpill{color:var(--stone);box-shadow:inset 0 0 0 1px #f4f0e766}
 @media (min-width:1180px){.dd-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-/* phones: lift the ferry so the whole hull clears the boarding pass */
-@media (max-width:760px){.rd-film picture,.rd-vid{top:-18%;bottom:auto;height:118%}
-  .scrl{width:46px;height:46px}}
-@media (min-width:761px) and (max-aspect-ratio:4/5){.rd-film picture,.rd-vid{top:-20%;bottom:auto;height:120%}}
+@media (max-width:760px){.scrl{width:46px;height:46px}}
 .ct-f legend{margin-bottom:12px}
 
 /* ---- skill films: four steps you can read while the camera moves */
-.sc-steps{position:absolute;left:var(--gutter);top:50%;width:min(430px,34vw);transform:translateY(-50%);padding:28px 30px 26px;border-radius:22px;background:#13171ae6;color:var(--on-dark);box-shadow:0 30px 70px -30px #000c;opacity:0;visibility:hidden}
+.sc-steps{position:absolute;left:var(--gutter);top:50%;width:min(430px,34vw);transform:translateY(-50%);padding:28px 30px 26px;border-radius:22px;background:#0b2438e6;color:var(--on-dark);box-shadow:0 30px 70px -30px #000c;opacity:0;visibility:hidden}
 .sc-st{margin:0 0 18px;font:600 16px/1.3 var(--f-sans);color:#f1ece1b8}
 .sc-steps ol{display:grid;margin:0;padding:0;list-style:none}
 .sc-step{grid-area:1/1;opacity:0;transform:translateY(22px);transition:opacity .28s,transform .5s var(--e-std)}
@@ -140,18 +132,6 @@ body.menu-open .nav-b{opacity:0}
 .sc.reduce .sc-step{grid-area:auto;opacity:1;transform:none;margin-bottom:18px}.sc.reduce .sc-segs,.sc.reduce .sc-film{display:none}
 @media (max-aspect-ratio:4/5){.sc-steps{left:var(--gutter);right:var(--gutter);width:auto;top:calc(var(--navh) + 18px);transform:none;padding:20px 20px 18px;border-radius:20px}
   .sc-st{margin-bottom:12px}.sc-step b{font-size:clamp(28px,7.6vw,44px)}.sc-step p{margin-top:8px;font-size:clamp(16.5px,4.3vw,20px)}.sc-segs{margin-top:16px}}
-/* ---- home skill cards: words on the left, the whole picture on the right, Kip in the middle of it */
-.kd-p{--A:calc(var(--E,62cqw)*.56);background:#14191c}
-.kd-art{left:calc((100% - var(--A))*(.5 + .5*var(--o)));width:var(--A);transform:none}
-.kd-art img{object-position:50% 50%}
-.kd-shade{background:linear-gradient(90deg,#14191c 0,#14191c 43.5%,#14191c00 60%)}
-.kd-ct{top:0;bottom:0;display:flex;align-items:center;width:calc(var(--E,62cqw)*.46 - max(2.6cqw,24px))}
-.kd.acc .kd-art{inset:0 0 auto;width:100%;height:calc(var(--E,60cqh)*.6)}
-.kd.acc .kd-art img{object-position:50% 64%}
-.kd.acc .kd-shade{background:linear-gradient(#14191c00 0,#14191c00 38%,#14191cb8 52%,#14191c 59.5%)}
-.kd.acc .kd-ct{top:auto;display:block;width:auto}
-/* on a phone the open card is Kip first, then one idea and one button; the chips live on the skill page */
-.kd.acc .kd-chips{display:none}.kd.acc .kd-d{margin-bottom:16px}
 /* ---- sideways skill cards: each one stops dead centre */
 .hs-track{padding-inline:0}
 .hs-card{transition:box-shadow .4s}

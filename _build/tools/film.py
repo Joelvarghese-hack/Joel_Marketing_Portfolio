@@ -1,14 +1,20 @@
-"""Pack a clip as scroll frames: python3 tools/film.py clip.mp4 media/skills/ux-web/fly 66 [quality]
+"""Pack a clip or a set of rendered frames as scroll frames: python3 tools/film.py clip.mp4 media/skills/ux-web/fly 66 [quality]
 Writes <out>.a.js (every fourth frame, loads first), <out>.b.js (the rest) and <out>.json (frame count)."""
 import base64, glob, json, os, subprocess, sys, tempfile
 src, out, n = sys.argv[1], sys.argv[2], int(sys.argv[3])
 q = sys.argv[4] if len(sys.argv) > 4 else '58'
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 t = tempfile.mkdtemp()
-info = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v', '-show_entries', 'stream=nb_read_frames,width,height', '-of', 'json', src], capture_output=True, text=True).stdout)['streams'][0]
-total, tall = int(info['nb_read_frames']), int(info['height']) > int(info['width'])
-size = '720:1280' if tall else '1280:720'
-subprocess.run(['ffmpeg', '-v', 'error', '-i', src, '-vf', f'scale={size}:force_original_aspect_ratio=increase:flags=lanczos,crop={size}', '-fps_mode', 'passthrough', f'{t}/%04d.png'], check=True)
+if '*' in src:      # finished frames, for example 'studio/d_*.png'
+    files = sorted(glob.glob(src))
+    total = len(files)
+    for i, f in enumerate(files):
+        os.symlink(os.path.abspath(f), f'{t}/{i + 1:04d}.png')
+else:
+    info = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v', '-show_entries', 'stream=nb_read_frames,width,height', '-of', 'json', src], capture_output=True, text=True).stdout)['streams'][0]
+    total, tall = int(info['nb_read_frames']), int(info['height']) > int(info['width'])
+    size = '720:1280' if tall else '1280:720'
+    subprocess.run(['ffmpeg', '-v', 'error', '-i', src, '-vf', f'scale={size}:force_original_aspect_ratio=increase:flags=lanczos,crop={size}', '-fps_mode', 'passthrough', f'{t}/%04d.png'], check=True)
 pick = [round(i * (total - 1) / (n - 1)) + 1 for i in range(n)]
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image

@@ -60,6 +60,9 @@
       if(tall)wc=Math.min(.86*Wd,room/.625);else{const drop=R*(1-Math.cos(2*stepDeg*Math.PI/180));wc=Math.min(.31*Wd,Math.max(.2*Wd,(room-drop*.62)/.625))}
       ws=wc*(tall?.86:.68);if(!tall)cw=Math.min(cw,wc*.76);
       WY=top+(tall?Math.max(wc*.625,Math.min(room,wc*.625))/2+Math.max(0,(room-wc*.625)/2):wc*.3125+10);put(ui,'--wy',f2(WY)+'px')}
+    /* the outer cards must stop above the project text: same spread, flatter arc when the screen is short */
+    if(!tall){const S=R*Math.sin(2*stepDeg*Math.PI/180),bot=panel.offsetTop-22;for(let k=0;k<4;k++){const th=2*stepDeg*.55*Math.PI/180,hh=ws*.3125*Math.cos(th)+ws*.5*Math.sin(th),d=clamp(bot-WY-hh,Ht*.02,R*(1-Math.cos(2*stepDeg*Math.PI/180)));stepDeg=Math.atan(d/S)*180/Math.PI;R=S/Math.sin(2*stepDeg*Math.PI/180)}
+      stepPx=R*Math.sin(stepDeg*Math.PI/180)}
     CWb=wc;CHb=wc*.625;put(ui,'--chh',f2(CHb/2)+'px');
     put(cardsEl,'--cw',f2(CWb)+'px');put(cardsEl,'--ch',f2(CHb)+'px');put(cardsEl,'--cr',f2(Math.max(8,CWb*.035))+'px');
     morph.setAttribute('viewBox',`0 0 ${Wd} ${Ht}`);
@@ -146,7 +149,7 @@
     put(copy,'opacity',f2(co));put(copy,'--cx',f2(-cp*40)+'px');put(copy,'visibility',co>0?'visible':'hidden');put(haze,'opacity',f2(co));
     /* dark */
     const dk=reduce?(t>0?1:0):ramp(t,T.push1-.25,T.push1);
-    put(dark,'opacity',f2(dk));
+    put(dark,'opacity',f2(dk));put(dark,'--g',f2(reduce?1:ramp(t,T.rel0+.4,T.rel0+1.1)));
     const cx0=fcx+dx,cy0=fcy+dy;let dkN=0;
     for(const [x,y] of LPS){const d=Math.hypot(x-(cx0+CK.x*s),y-(cy0+CK.y*s));
       if(Math.abs(x-cx0)<=fW/2*s&&Math.abs(y-cy0)<=fH/2*s){dkN++;continue}

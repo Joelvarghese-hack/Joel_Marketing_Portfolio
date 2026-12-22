@@ -1,0 +1,13 @@
+/* Reading sizes: sentences at 17px or more on a computer, labels never under 14px */
+.wa-d,.hat p,.in-card p,.ofc-card p,.pr-list li,.ar-src a,.bb-p{font-size:17px;line-height:1.5}
+.cs-meta dt,.dd-tag span,.wk-go,.in-meta span,.k{font-size:16px}
+.tagpill,.hs-top small,.hs-st,.hs-bf,.rt-yr,.rt-city span,.svn a,.pl-tabs button,.in-bar button,.wk-tag,.nt-chip,.nt-rt,.hat small,.ofc-card small,.rd-top span,.rd-tt,.rd-get b,.ab-in small{font-size:15px}
+.hs-tk span{font-size:14.5px}.wa-chips button{font-size:15px}.hx-chips button{font-size:14.5px}
+.cta-trust,.cta-trust p,.bb-meta,.bb-meta span,.bb-meta b,.bb-open{font-size:14.5px}
+@media (min-width:821px){.sb-row .det,.sb-big .sb-row .det{font-size:13px;letter-spacing:.06em}}
+@media (max-width:760px){.wa-d,.hat p,.in-card p,.ofc-card p,.pr-list li,.ar-src a,.bb-p{font-size:16.5px}}
+/* case studies open on sky blue as well */
+.cs-head{position:relative;isolation:isolate}.cs-head:before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:linear-gradient(180deg,var(--sky-2),var(--sky) 60%,var(--stone))}
+/* notes, legal pages and the 404 page open on the same sky blue */
+.ar-head{position:relative;isolation:isolate}.ar-head:before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:linear-gradient(180deg,var(--sky-2),var(--sky) 55%,var(--stone))}
+.nf{background:linear-gradient(180deg,var(--sky-2),var(--sky) 60%,#eef4f7)}

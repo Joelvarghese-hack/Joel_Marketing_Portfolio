@@ -58,12 +58,12 @@ function loadVideo(v){if(!v)return;if(v.preload!=='auto')v.preload='auto';
 /* scroll films: the frames are packed in two small script files (every fourth frame first, then the rest) and drawn on a canvas.
    Nothing streams or seeks, so a film can't freeze on a slow host, a phone in low-power mode or a page that blocks video. */
 const films={};W.JVF=(k,idx,arr)=>{const f=films[k];if(f)f.put(idx,arr)};
-function film(base,n,ready){if(films[base]){if(films[base].got)ready();else films[base].cb.push(ready);return films[base]}
+function film(base,n,ready,parts='ab'){if(films[base]){films[base].cb.push(ready);if(films[base].got)setTimeout(ready,0);return films[base]}
   const fr=new Array(n),f=films[base]={n,got:0,cb:[ready],put(idx,arr){idx.forEach((i,j)=>{const im=new Image();im.onload=()=>{fr[i]=im;f.got++;if(f.got===1||f.got%6===0||f.got===n)f.cb.forEach(c=>c())};im.src='data:image/webp;base64,'+arr[j]})},
     draw(cx,x){let a=Math.floor(x),b=a+1;while(a>=0&&!fr[a])a--;while(b<n&&!fr[b])b++;const A=fr[a],B=fr[b],w=cx.canvas.width,h=cx.canvas.height;if(!A&&!B)return;
       cx.globalAlpha=1;cx.drawImage(A||B,0,0,w,h);if(A&&B){const t=(x-a)/(b-a);if(b-a===1){if(t>.5)cx.drawImage(B,0,0,w,h)}else if(t>.02){cx.globalAlpha=t;cx.drawImage(B,0,0,w,h);cx.globalAlpha=1}}}};
-  const add=(s,next)=>{const e=D.createElement('script');e.src=base+s;e.async=true;e.onload=next||null;D.head.appendChild(e)};
-  add('.a.js',()=>add('.b.js'));return f}
+  const add=k=>{if(k>=parts.length)return;const e=D.createElement('script');e.src=base+'.'+parts[k]+'.js';e.async=true;e.onload=e.onerror=()=>add(k+1);D.head.appendChild(e)};
+  f.img=i=>fr[i];add(0);return f}
 
 /* smooth scroll */
 let lenis=null;

@@ -156,7 +156,7 @@ def byline(rt):
 
 def build_insights():
     lead, rest = NOTES[0], NOTES[1:]
-    chips = ''.join(f'<button type="button" data-k="{k}" aria-pressed="{"true" if k == "all" else "false"}">{lab}<span>{len(NOTES) if k == "all" else sum(n["k"] == k for n in NOTES)}</span></button>' for k, lab in KCHIPS)
+    chips = ''.join(f'<button type="button" data-k="{k}" aria-pressed="{"true" if k == "all" else "false"}">{lab}</button>' for k, lab in KCHIPS)
     meta = lambda n, new=False: f'<p class="in-meta"><span class="k">{n["chip"]}</span><span>Dec 2026</span>{"<span class=new>New</span>" if new else ""}</p>'
     lead_html = (f'<a class="in-lead in-item" data-k="{lead["k"]}" href="note-{lead["slug"]}.html">{sk(lead["img"], lead["alt"], 1200, 800, lazy=False)}<div>{meta(lead, True)}'
                  f'<h2>{lead["title"]}</h2><p>{E(lead["ex"])}</p>{byline(lead["rt"])}<span class="in-read">Read the note <b aria-hidden="true">→</b></span></div></a>')
@@ -226,7 +226,7 @@ def offices(title='Based in Kingston, at home across <em>Ontario.</em>'):
 def build_about():
     def stop(w, a, b, href, st):
         tag = f'<span class="rt-st{" open" if st == "Open" else ""}">{st}</span>' if st else ''
-        name = f'<a href="{href}">{E(a)} <span aria-hidden="true">→</span></a>' if href else E(a)
+        name = f'<a href="{href}">{E(a.rpartition(" ")[0])} <span>{E(a.rpartition(" ")[2])}&nbsp;→</span></a>' if href else E(a)
         return f'<li class="rt-stop"><i aria-hidden="true"></i><p class="rt-yr">{E(w)}{tag}</p><b>{name}</b><p class="rt-what">{E(b)}</p></li>'
     route = ''.join(f'<li class="rt-city" data-city="{k}"><span>{E(city)}</span></li>' + ''.join(stop(*s) for s in stops)
                     for k, (city, stops) in enumerate(ROUTE))
@@ -236,7 +236,7 @@ def build_about():
     vals = ''.join(f'<li><i>{k+1:02d}</i><b>{E(t)}</b><p>{E(p)}</p></li>' for k, (t, p) in enumerate(VALUES))
     body = f'''<section class="ab-hero" data-frames="91" data-base="media/about/frames/" data-theme="light" aria-labelledby="ab-h"><div class="ab-stage"><canvas aria-hidden="true"></canvas><div class="ab-dim"></div>
 <div class="ab-copy">{eb("About", rv=False)}<h1 class="h-xl" id="ab-h">Hi, I’m <em>Joel.</em></h1><p class="lede">A marketer and UX designer in Kingston, Ontario. I came from Mumbai to study here, and stayed to make things people notice, understand and use.</p></div>
-<p class="ab-cue" aria-hidden="true">Scroll and Kingston draws itself ↓</p>
+<p class="ab-cue" aria-hidden="true">Scroll to switch it on ↓</p>
 <div class="ab-board"><div class="bb" data-theme="light"><figure class="bb-ph">{img("media/about/joel.webp", "Joel Varghese smiling on a park bench at night", 1200, 1600)}</figure>
 <div class="bb-tx"><p class="bb-open"><span aria-hidden="true"></span>Open to full-time roles</p><p class="bb-h">Mumbai-made.<br><em>Kingston-based.</em></p>
 <p class="bb-p">I research the audience, design the page, write the words, make the posts, and let AI take the busywork.</p>
@@ -262,7 +262,7 @@ def build_about():
 
 
 # ---------------------------------------------------------------- contact
-NEEDS = ['UX & web', 'Design & brand', 'Social & content', 'Partnerships', 'AI in marketing']
+NEEDS = ['UX & web', 'Design & brand', 'Social & content', 'Influencer marketing', 'Partnerships', 'AI in marketing']
 
 
 def build_contact():

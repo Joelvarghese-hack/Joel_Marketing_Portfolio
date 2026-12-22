@@ -1,0 +1,21 @@
+/* the big dark areas are clearly blue: lake water, not near-black */
+:root{--bay:#10395a}
+.fq:not(.light),.dark,.pf,.wa,.cs-next,.nx-in,.mm,.mm-body,.lg-card,.ofc,.svb,.dd{background-color:var(--bay);--buoy-hi:#ff8a57}
+.svb{background:linear-gradient(180deg,var(--bay),#0d2f4b)}
+.ft{background:linear-gradient(180deg,#134567,#0c2c45);--buoy-hi:#ff8a57}
+.hx-stage,.hx-dark{background:#113f61;--buoy-hi:#ff8a57}.hx-dark:after{content:"";position:absolute;inset:0;background:radial-gradient(90% 85% at 50% 48%,#185a88,#113f61 52%,#0c2d47);opacity:var(--g,0)}
+.hx-head h2 em,.fq:not(.light) h2 em,.dark h2 em,.pf h1 em,.cs-next em,.nx-in em,.ofc h2 em,.ft em,.mm em{color:#ff8a57}
+.hx-face{background:#113f61}.hx-beat em{color:#ff8a57}.hx-beat small{color:#b4cddc}
+@media (max-height:800px) and (min-width:900px){.hx-beat{bottom:4.4vh}}
+@media (max-height:800px) and (min-aspect-ratio:2/1){.hx-beat{bottom:2.6vh}}
+:root{--buoy-fill:#cc4612}
+.cs-light .cs-card i,.cs-card>i,.hs-st,.hs-bf{color:var(--buoy-ink)}.dark .cs-card>i{color:#ff8a57}
+.fq:not(.light) .fq-n{color:#b4cddc}
+.x3[data-theme=dark] .x3-cap p,.x3[data-theme=dark] .x3-cap a{color:#fff}.x3[data-theme=dark] .x3-side h2 em{color:#ffb593}
+.sv-hero em,.in-hero em,.ct h1 em,.cs-h1 em,.ar-head h1 em{color:var(--buoy-fill)}
+.hx-btn:not(.o){background-color:var(--buoy-fill)}
+.in-meta .k,.in-meta .new,.in-card h3 em,.nt-c h3 em,.in-lead h2 em{color:var(--buoy-ink)}
+/* list view: the three columns line up from row to row */
+@media (min-width:901px){.wa.as-list .wa-b{width:100%;flex:1;grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr) 270px}}
+.hx-num{color:#8fd0f2}
+.hx-go{background-color:var(--buoy-fill)}

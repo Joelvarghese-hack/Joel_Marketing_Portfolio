@@ -568,7 +568,7 @@ C['design'] = dict(
               'Built one system around the truck letter. One loud red does the pointing, near-black does the reading, and every size of the logo has its own version.',
               'An eight-page identity. The logo, colours and type are the ones the Bitlane website I built uses.'),
           ('shelf', '', [[T('img', f'{D}/bitlane-1.webp', 'Bitlane brand identity cover: a white logo on red', 1800, 1012), T('img', f'{D}/bitlane-2.webp', 'The Bitlane logo, with the truck-shaped E marked', 1800, 1012)],
-                         [T('img', f'{D}/bitlane-3.webp', 'Four versions of the Bitlane logo: on white, on black, on red and the truck alone', 1800, 1012), T('img', f'{D}/bitlane-4.webp', 'Bitlane colours: red #FE4436, black #231F20 and their support shades', 1800, 1012)],
+                         [T('img', f'{D}/bitlane-3.webp', 'Four versions of the Bitlane logo: on white, on black, on red and the truck alone', 1800, 1012), T('img', f'{D}/bitlane-4.webp', 'Bitlane colours: red #FE4436, black #163f60 and their support shades', 1800, 1012)],
                          [T('img', f'{D}/bitlane-5.webp', 'Bitlane type: Montserrat ExtraBold for titles, Open Sauce Sans for the rest', 1800, 1012), T('img', f'{D}/bitlane-6.webp', 'The Bitlane truck wrapped in packing-tape lettering, seen from both sides', 1800, 1012)],
                          [T('img', f'{D}/bitlane-7.webp', 'The Bitlane identity on a website, a phone and an app icon', 1800, 1012), T('img', f'{D}/bitlane-8.webp', 'Bitlane photo style and brand lines', 1800, 1012)]], ''),
           sec('brand-kit', 'My first brand kit', 'The brand guide I made for myself before this website.',
@@ -646,7 +646,7 @@ def build_work():
     for i, f in enumerate(FILES):
         src, w, h = f['img']
         shot = f'<span class="wa-shot sk">{img(src, "", w, h)}</span>'
-        inner = f'{shot}<span class="wa-b"><span class="wa-t">{E(f["t"])}</span><span class="wa-d">{E(f["d"])}</span><span class="wa-meta">{tagpills(f["tags"])}</span></span>'
+        inner = f'{shot}<span class="wa-b"><span class="wa-t">{E(f["t"]).replace(" · ","\u00a0· ")}</span><span class="wa-d">{E(f["d"])}</span><span class="wa-meta">{tagpills(f["tags"])}</span></span>'
         ext = ' target="_blank" rel="noopener"' if f.get('ext') else ''
         cards.append(f'<li class="wa-item" data-kind="{f["kind"]}" data-rv style="transition-delay:{(i % 5) * 70}ms"><a class="wa-card" href="{f["href"]}"{ext}>{inner}</a></li>')
     dd = []
