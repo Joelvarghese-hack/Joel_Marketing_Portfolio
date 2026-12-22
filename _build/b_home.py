@@ -1,5 +1,6 @@
 """Home page: ferry-window hero with a departures board -> five-skill deck -> recent work -> ferry ride -> FAQ -> notes."""
 import json
+import os
 from b_core import E, mark, eb, img, sk, faq, ARROW, page
 
 WHEEL = [
@@ -45,38 +46,28 @@ WORK = [  # home "recent work" chrome-tab cards
          tag='Agency · Mumbai', title='Alchemist · Au-ntourage', desc='Sponsorship decks for the Anoushka Shankar India Tour 2024 and the Delhi Theatre Festival, plus brand pitches.'),
 ]
 
-ART = {
-    'discover': '<path d="M6 72h308"/><path d="M26 72V50h24v22M38 50v-7M31 43h14l-7-8z"/><path d="M72 72V54c0-10 8-18 18-18s18 8 18 18v18M90 36v-7M86 29h8"/><path d="M62 72V58h10M108 58h10v14"/><path d="M140 72V46h20v26M146 52h8M146 60h8"/><circle cx="236" cy="40" r="16"/><path d="m248 52 18 18"/><path d="M228 40h16" opacity=".5"/>',
-    'design': '<path d="M6 72h308"/><rect x="40" y="14" width="120" height="54" rx="5"/><path d="M40 24h120M50 34h44M50 42h70M50 50h30"/><rect x="110" y="32" width="38" height="26" rx="3" opacity=".6"/><path d="m214 66 46-46 8 8-46 46-12 4z"/><path d="m252 28 8 8"/>',
-    'build': '<path d="M6 72h308"/><rect x="40" y="48" width="40" height="24"/><rect x="80" y="48" width="40" height="24"/><rect x="60" y="24" width="40" height="24"/><path d="M200 72V14h4M204 14h70l-12 8M232 14v22"/><rect x="224" y="36" width="16" height="12"/><path d="M188 72h30"/>',
-    'launch': '<path d="M6 66c14-6 26 6 40 0s26 6 40 0 26 6 40 0 26 6 40 0 26 6 40 0 26 6 40 0 26 6 40 0"/><path d="M80 58h150l-16 10H96z"/><rect x="118" y="40" width="58" height="18" rx="3"/><path d="M128 46h8M144 46h8M160 46h8M196 40V22l20 6-20 6"/>',
-    'grow': '<path d="M6 72h308"/><path d="M30 64 86 48l40 10 56-28 48 6 54-26"/><circle cx="86" cy="48" r="3.5"/><circle cx="126" cy="58" r="3.5"/><circle cx="182" cy="30" r="3.5"/><circle cx="230" cy="36" r="3.5"/><path d="m272 10 12 0 0 12"/><circle cx="56" cy="22" r="9" opacity=".6"/>',
-}
-
-
-def art(k):
-    return f'<svg viewBox="0 0 320 80" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ART[k]}</svg>'
-
-
 STOPS = [
-    dict(title='Discover', note='Week 1', art='discover', pier='stop-1', w=1882,
+    dict(title='Discover', note='Week 1', side='r',
          desc='I learn your audience, your numbers and what’s already working before I touch a single page or ad.',
          get='A one-page brief: the audience, the goal and the number we’ll track.'),
-    dict(title='Design', note='Week 2', art='design', pier='stop-2', w=1795,
+    dict(title='Design', note='Week 2', side='l',
          desc='Journey maps and wireframes for the path people actually take, with the real copy roughed in.',
          get='Wireframes and a content plan you can react to.'),
-    dict(title='Build', note='Weeks 3 and 4', art='build', pier='stop-3', w=1822,
-         desc='Pages, posters, reels and ad sets get made and tracked, and each piece is tracked from the first day.',
+    dict(title='Build', note='Weeks 3 and 4', side='r',
+         desc='Pages, posters, reels and ad sets get made, and each piece is tracked from the first day.',
          get='Live pages and campaigns, tracked from day one.'),
-    dict(title='Launch', note='Week 5', art='launch', pier='stop-4', w=1489,
+    dict(title='Launch', note='Week 5', side='l',
          desc='A fixed budget with a daily spend check. Nothing is spent without your OK.',
          get='A launch checklist and a daily budget check.'),
-    dict(title='Grow', note='Ongoing', art='grow', pier='stop-5', w=1617,
+    dict(title='Grow', note='Ongoing', side='r',
          desc='A plain monthly read-out: what moved, what didn’t, and what we try next.',
          get='A monthly read-out and clear next steps.'),
 ]
 
-FERRY = '<svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h34l-5 6H8z" fill="#ea5f27" stroke="#ea5f27"/><rect x="11" y="7" width="18" height="8" rx="1.5" fill="#f4f0e7"/><path d="M24 7V2"/></svg>'
+BOAT = ('<svg viewBox="0 0 34 19" aria-hidden="true"><path d="M1.5 11.5h31l-4 6.2H5.2z" fill="#f4f0e7"/>'
+        '<path d="M3.6 14.5h27" stroke="#e1531e" stroke-width="1.3"/><rect x="7" y="6.8" width="20" height="4.7" rx="1" fill="#f4f0e7"/>'
+        '<path d="M9 9.2h16" stroke="#13171a" stroke-width="1.6" stroke-dasharray="1.6 1.4"/><rect x="10.5" y="3.2" width="12.5" height="3.6" rx=".8" fill="#f4f0e7"/>'
+        '<rect x="16.4" y="0" width="3.6" height="3.6" fill="#e1531e"/><rect x="16.4" y="1.3" width="3.6" height="1" fill="#f4f0e7"/></svg>')
 
 HOME_FAQ = [
     ('Are you freelance, or looking for a full-time role?', 'Both are open. I take on project work for small businesses, and I’m open to full-time marketing, UX and business development roles in Ontario.'),
@@ -234,42 +225,33 @@ def work_cards(items, title='Four projects, told <em>straight.</em>', lead='A li
             f'<ul class="wk-grid">{"".join(lis)}</ul></div></section>')
 
 
-CLOUD = '<svg viewBox="0 0 160 66" aria-hidden="true"><path fill="url(#rdcl)" d="M16 64C3 64 2 45 17 45C15 30 33 24 43 32C47 13 76 9 84 28C94 17 115 22 115 38C129 33 143 44 137 56C144 58 144 64 136 64Z"/></svg>'
-CLOUD_DEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rdcl" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#deebf3"/></linearGradient></defs></svg>'
-GULL = '<svg viewBox="0 0 24 10" aria-hidden="true"><path d="M1 7Q6 1 12 6Q18 1 23 7" fill="none" stroke="#33414e" stroke-width="1.7" stroke-linecap="round"/></svg>'
-VWAKE = ('<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="rdvw" x1="0" y1="0" x2="0" y2="1">'
-         '<stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".55" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'
-         '<path d="M48.8 0h2.4L59 100H41z" fill="url(#rdvw)" opacity=".75"/><path d="M49.7 0h.6L9 100H6z" fill="url(#rdvw)" opacity=".55"/><path d="M49.7 0h.6L94 100h-3z" fill="url(#rdvw)" opacity=".55"/></svg>')
+# the ride film: frame numbers of the start and of each stop come from the encode step (media/ride/ride.json)
+RIDE_PQ = '(max-aspect-ratio: 4/5)'
+RIDE_T = dict(lead=.35, leg=1, hold=.55, end=.8, fade=.18)
 
 
 def ride():
     n = len(STOPS)
-    rows = ''.join(f'<span class="rd-dot{" on" if i == 0 else ""}"><em>{s["title"]}</em></span>' for i, s in enumerate(STOPS))
-    data = json.dumps([dict(title=s['title'], note=s['note'], desc=s['desc'], get=s['get'], art=art(s['art'])) for s in STOPS], ensure_ascii=False)
+    cut = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'media', 'ride', 'ride.json')))
+    tall = 'p' in cut   # phones and portrait tablets get the 9:16 film once it exists
+    units = RIDE_T['lead'] + n * RIDE_T['leg'] + (n - 1) * RIDE_T['hold'] + RIDE_T['end']
+    data = json.dumps(dict(t=RIDE_T, stops=[dict(title=s['title'], note=s['note'], desc=s['desc'], get=s['get'], side=s['side']) for s in STOPS], **cut), ensure_ascii=False)
     s0 = STOPS[0]
-    piers = ''.join(f'<div class="rd-pier" style="--i:{i};--a:{s["w"] / 720:.4f}"><img src="media/ride/{s["pier"]}.webp" alt="" width="{s["w"]}" height="720" loading="lazy" decoding="async" draggable="false"><i></i></div>'
-                    for i, s in enumerate(STOPS))
-    clouds = ''.join(f'<i class="rd-cloud" style="left:{x}%;top:{y}%;width:{w}%;--d:{dur}s">{CLOUD}</i>'
-                     for x, y, w, dur in ((4, 6, 11, 70), (29, 2.5, 7, 90), (52, 8, 9, 80), (78, 3.5, 12, 100), (104, 7, 8, 75), (128, 3, 10, 95)))
-    gulls = ''.join(f'<i class="rd-gull" style="left:{x}%;top:{y}%;--d:{d}s;--f:{f}s">{GULL}</i>' for x, y, d, f in ((18, 17, 46, .9), (23, 14, 52, 1.1), (64, 21, 60, 1)))
-    lst = ''.join(f'<li><div class="rd-li-art">{img(f"media/ride/{s['pier']}.webp", "", s["w"], 720)}</div><div><small>{E(s["note"])}</small><b>{i+1:02d} · {E(s["title"])}</b><p>{E(s["desc"])}</p><p><b>You get:</b> {E(s["get"])}</p></div></li>' for i, s in enumerate(STOPS))
-    pic = lambda m, d, w, h, k: (f'<picture><source media="(max-width: 760px)" srcset="media/ride/{m}"><img src="media/ride/{d}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async" draggable="false"{k}></picture>')
-    return f'''<header class="rd-intro" data-theme="light"><div class="rd-intro-in"><div class="rd-intro-l"><h2 class="rd-intro-h" data-split>One crossing, <em>five</em> stops.</h2></div>
-<p class="rd-intro-sub" data-rv>Like the Wolfe Island ferry: same route every time, no surprises. Keep scrolling and the boat makes every stop.</p></div></header>
-<section class="rd" style="--stops:{n}" data-theme="light" aria-label="How I work, step by step"><div class="rd-stage" data-rd="stage">
-<div class="rd-scene" aria-hidden="true"><i class="rd-sky"></i><div class="rd-clouds" data-rd="clouds">{CLOUD_DEFS}{clouds}</div>
-<div class="rd-shore" data-rd="shore">{pic("shore-m.webp", "shore.webp", 6000, 750, "")}</div>
-<i class="rd-water"></i><div class="rd-gulls">{gulls}</div><div class="rd-rip rd-rip-mid" data-rd="rip1"></div>
-<div class="rd-world" data-rd="world">{piers}</div>
-<div class="rd-ferry" data-rd="ferry"><div class="rd-fb"><div class="rd-fp" data-rd="pitch"><img src="media/ride/ferry.webp" alt="" width="1200" height="511" loading="lazy" decoding="async" draggable="false"></div></div></div>
-<i class="rd-near"></i><div class="rd-rip rd-rip-near" data-rd="rip2"></div>
-<div class="rd-wake" data-rd="wake"><i class="rd-trail" data-rd="trail"></i><i class="rd-bow" data-rd="bow"></i><i class="rd-lap"></i></div>
-<i class="rd-warm" data-rd="warm"></i>
-<div class="rd-end" data-rd="end"><div class="rd-end-bg" data-rd="endbg">{pic("end-m.webp", "end.webp", 1920, 1080, "")}</div><div class="rd-vw" data-rd="vw">{VWAKE}</div>
-<div class="rd-stern" data-rd="stern"><div class="rd-sb"><img src="media/ride/stern.webp" alt="" width="617" height="700" loading="lazy" decoding="async" draggable="false"></div></div></div></div>
-<article class="rd-card" data-rd="card" aria-live="polite"><div class="rd-frame"><div class="rd-paper"><span class="rd-bul" data-rd="bul">01</span><h3 data-rd="title">{s0["title"]}</h3><span class="rd-note" data-rd="note">{s0["note"]}</span>
-<p class="rd-desc" data-rd="desc">{E(s0["desc"])}</p><p class="rd-get" data-rd="get"><b>You get</b><span>{E(s0["get"])}</span></p><div class="rd-art" data-rd="art">{art(s0["art"])}</div></div></div><i class="rd-base" aria-hidden="true"></i></article>
-<div class="rd-map" data-rd="map" aria-hidden="true"><div class="rd-track"><i class="rd-fill" data-rd="fill"></i>{rows}<b class="rd-mk" data-rd="mk">{FERRY}</b></div></div>
+    buoys = ''.join(f'<span class="rd-buoy" style="--x:{(i + 1) * 100 / n:g}%"><em>{s["title"]}</em></span>' for i, s in enumerate(STOPS))
+    lst = ''.join(f'<li><div class="rd-li-art">{img(f"media/ride/st{i + 1}.webp", "", 640, 367)}</div><div><small>{E(s["note"])}</small><b>{i + 1:02d} · {E(s["title"])}</b>'
+                  f'<p>{E(s["desc"])}</p><p><b>You get:</b> {E(s["get"])}</p></div></li>' for i, s in enumerate(STOPS))
+    poster = (f'<source media="{RIDE_PQ}" srcset="media/ride/poster-p.webp" width="720" height="1280">' if tall else '')
+    srcs = ((f'<source data-src="media/ride/ride-p.mp4" type="video/mp4" media="{RIDE_PQ}">' if tall else '')
+            + '<source data-src="media/ride/ride-480.mp4" type="video/mp4" media="(max-width: 900px) and (max-height: 500px)"><source data-src="media/ride/ride.mp4" type="video/mp4">')
+    return f'''<header class="rd-intro" data-theme="light"><div class="rd-intro-in"><div class="rd-intro-l"><h2 class="rd-intro-h" data-split>Same route, <em>every</em> project.</h2></div>
+<p class="rd-intro-sub" data-rv>Like the Wolfe Island ferry, it runs on a timetable. Here is mine, stop by stop.</p></div></header>
+<section class="rd" style="--units:{units:g}" data-theme="light"{f' data-pq="{RIDE_PQ}"' if tall else ''} aria-label="How I work, step by step"><div class="rd-stage" data-rd="stage">
+<div class="rd-film" aria-hidden="true"><picture>{poster}<img src="media/ride/poster.webp" alt="" width="1256" height="720" loading="lazy" decoding="async" draggable="false"></picture>
+<video class="rd-vid" data-rd="video" muted playsinline preload="none">{srcs}</video></div>
+<article class="rd-card{" l" if s0["side"] == "l" else ""}" data-rd="card" aria-live="polite"><div class="rd-main"><p class="rd-top"><span aria-hidden="true">Boarding pass</span><span aria-hidden="true">Kingston, ON</span></p>
+<h3 data-rd="title">{s0["title"]}</h3><dl class="rd-fields"><div><dt>Stop</dt><dd data-rd="no">01 of {n:02d}</dd></div><div><dt>When</dt><dd data-rd="when">{E(s0["note"])}</dd></div></dl>
+<p class="rd-desc" data-rd="desc">{E(s0["desc"])}</p></div><div class="rd-stub"><p class="rd-get"><b>You get</b><span data-rd="get">{E(s0["get"])}</span></p><i class="rd-bar" aria-hidden="true"></i></div></article>
+<div class="rd-route" aria-hidden="true"><div class="rd-line" data-rd="line"><i class="rd-dots"></i><i class="rd-dots rd-done" data-rd="done"></i><i class="rd-start"></i>{buoys}<b class="rd-boat" data-rd="boat">{BOAT}</b></div></div>
 <div class="rd-hint" data-rd="hint" aria-hidden="true">All aboard <span>↓</span></div></div>
 <ol class="rd-list">{lst}</ol>
 <script type="application/json" data-rd="data">{data}</script></section>'''
