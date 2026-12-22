@@ -31,6 +31,7 @@ ul,ol{list-style:none}
 input,textarea,select{font:inherit;color:inherit}
 ::selection{background:var(--buoy);color:var(--stone)}
 :focus-visible{outline:2px solid var(--lake);outline-offset:3px}
+.nw{white-space:nowrap}
 em{font-family:var(--f-serif);font-style:italic;font-weight:500;letter-spacing:-.015em}
 .vh{clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}
 .skip{position:fixed;left:16px;top:-80px;z-index:200;background:var(--night);color:var(--stone);padding:12px 18px;border-radius:99px;font:600 15px/1 var(--f-sans);transition:top .3s var(--e-std)}
@@ -88,6 +89,8 @@ main{display:block}
 /* reduced motion */
 .no-motion [data-rv],.no-motion .w-word{opacity:1!important;clip-path:none!important;transition:none!important;transform:none!important}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.grain{animation:none}}
+/* small phones: a long button label wraps inside the pill instead of pushing the page sideways */
+@media (max-width:400px){.btn{white-space:normal;text-align:center;line-height:1.3;padding:12px 20px}}
 
 /* Skills: five tall cards in a row. Scrolling opens the next card and a tap opens any card.
    Each card gets --o (0 shut, 1 open) from 20-deck.js; everything inside reads it.
@@ -385,7 +388,7 @@ main{display:block}
 .hx-ms{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none}
 
 /* copy, on the fogged left side of the glass */
-.hx-copy{position:absolute;left:24.2%;top:50%;width:28.6%;z-index:9;color:var(--night);transform:translate3d(0,-50%,0)}
+.hx-copy{position:absolute;left:24.2%;top:50%;width:28.6%;z-index:9;color:var(--night);transform:translate3d(var(--cx,0px),-50%,0)}
 .hx-copy h1{margin:0;font:850 max(34px,3.6cqw)/1 var(--f-sans);letter-spacing:-.04em}
 .hx-copy h1 em{font:500 italic 1.07em/1 var(--f-serif);color:var(--buoy);letter-spacing:-.015em}
 .hx-sub{margin:max(12px,1.1cqw) 0 0;font:500 max(15px,1.13cqw)/1.48 var(--f-sans);color:#2b3034;max-width:26.5cqw}
@@ -394,7 +397,7 @@ main{display:block}
 .hx-go{background:var(--buoy);color:#fff;box-shadow:0 10px 24px -12px #e1531ecc}.hx-go:hover{background:var(--buoy-ink)}
 .hx-ghost{background:#fff;color:var(--night);box-shadow:inset 0 0 0 1.5px #13171a26}.hx-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--lake);color:var(--lake)}
 .hx-loc{display:inline-flex;align-items:center;gap:max(9px,.72cqw);margin:max(16px,1.35cqw) 0 0;padding:max(11px,.85cqw) max(18px,1.35cqw) max(11px,.85cqw) max(13px,1cqw);border-radius:99px;background:#fff;color:#1d2226;font:600 max(15px,1.12cqw)/1 var(--f-sans);white-space:nowrap;box-shadow:0 .6cqw 1.6cqw -.8cqw #0007}
-.hx-loc b{font-weight:800}.hx-loc span{color:var(--lake);font-weight:800}
+.hx-loc b{font-weight:800}.hx-loc .sep{color:var(--lake);font-weight:800}
 .hx-loc i{position:relative;flex:none;width:max(10px,.78cqw);height:max(10px,.78cqw);border-radius:50%;background:var(--go)}
 .hx-loc i:after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--go);animation:hx-ping 2.2s cubic-bezier(.2,.6,.3,1) infinite}
 @keyframes hx-ping{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(3);opacity:0}}
@@ -457,6 +460,51 @@ main{display:block}
 .hx-skip svg{animation:hx-bob 1.6s ease-in-out infinite}
 @keyframes hx-bob{50%{transform:translateY(3px)}}
 
+/* ===== Phones and portrait tablets: the portrait painting, the board up high, the copy on the fogged lower glass ===== */
+@media (max-aspect-ratio:4/5){
+  .hx-cv{width:max(100cqw,56.25cqh);height:max(100cqh,177.778cqw);left:calc(50cqw - max(100cqw,56.25cqh)/2);top:calc(50cqh - max(100cqh,177.778cqw)/2)}
+  .hx-scene,.hx-win{transform-origin:64.8% 24.25%}
+  .hx-board{left:42.4444%;top:15.75%;width:42.6667%;height:34%}
+  .hx-face{left:48.3111%;top:19.25%;width:32.9778%;height:10%}
+  .hx-lane,.hx-glints{display:none}
+  .hx-sun{left:-11.8%;top:.5%;width:66%;height:30%}
+  /* the fog sits over the window frame too, so the copy never lands on the dark seal */
+  .hx-haze{z-index:9;background:linear-gradient(180deg,#f4f0e700 49%,#f4f0e7d6 58%,#f4f0e7f5 67%)}
+  /* the copy is laid out against the screen, not the painting, and sits just above Skip the intro */
+  .hx-copy{left:calc(50% - min(100vw - 40px,560px)/2);width:min(calc(100vw - 40px),560px);top:auto;
+    bottom:calc((100% - 100svh)/2 + clamp(18px,3.6vh,34px) + 54px);transform:translate3d(var(--cx,0px),0,0)}
+  .hx-copy h1{font-size:clamp(34px,8.8vw,56px)}
+  .hx-sub{max-width:none;font-size:clamp(15px,2.3vw,18px);margin-top:12px}
+  .hx-ctas{margin-top:16px}
+  .hx-loc{margin-top:14px}
+}
+/* phones: the location becomes a two-line card at full size rather than shrinking to fit one line */
+@media (max-aspect-ratio:4/5) and (max-width:480px){
+  .hx-loc{display:inline-grid;grid-template-columns:auto auto;justify-content:start;column-gap:10px;row-gap:5px;border-radius:18px;white-space:normal;padding:12px 18px 13px 15px;line-height:1.15}
+  .hx-loc .sep{display:none} .hx-loc .open{grid-column:2} }
+@media (max-aspect-ratio:4/5) and (max-height:700px){
+  .hx-copy h1{font-size:31px}.hx-sub{font-size:14px;line-height:1.42}
+  .hx-ctas{margin-top:13px}.hx-loc{margin-top:11px}
+}
+/* ===== Phones: the dark screen and the wheel ===== */
+@media (max-width:760px){
+  .hx-beat{bottom:calc(8.5vh + 44px)}
+  .hx-head{top:calc(var(--navh) + 2px)}
+  .hx-head h2{font-size:clamp(28px,8.6vw,38px)}
+  .hx-chips{display:flex;flex-wrap:nowrap;justify-content:flex-start;margin:14px calc(-1 * var(--gutter)) 0;padding:2px var(--gutter);
+    overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y;
+    -webkit-mask:linear-gradient(90deg,#0000,#000 var(--gutter),#000 calc(100% - var(--gutter)),#0000);mask:linear-gradient(90deg,#0000,#000 var(--gutter),#000 calc(100% - var(--gutter)),#0000)}
+  .hx-chips::-webkit-scrollbar{display:none}
+  .hx-chips button{flex:none;padding:8px 12px;font-size:10.5px}
+  .hx-panel{right:calc(var(--gutter) + 70px);width:auto;bottom:clamp(18px,2.6vh,26px)}
+  .hx-panel h3{font-size:clamp(24px,7vw,30px);margin:8px 0 4px}
+  .hx-res{font-size:14px}
+  .hx-btns{margin-top:12px}
+  .hx-btn{padding:11px 15px;font-size:13px}
+  .hx-ctl{right:auto;left:50%;bottom:auto;top:calc(42% + var(--chh,90px) + 16px);transform:translateX(-50%)}
+  .hx-ctl button{width:42px;height:42px}
+}
+
 /* reduced motion: no push-in, the board and the wheel simply swap with a fade */
 .hx.rm .hx-dark,.hx.rm .hx-ui,.hx.rm .hx-cd,.hx.rm .hx-copy,.hx.rm .hx-haze{transition:opacity .45s}
 @media (prefers-reduced-motion:reduce){.hx-live *,.hx-loc i:after,.hx-skip svg{animation:none}}
@@ -479,7 +527,7 @@ main{display:block}
 .rd-stage.full{-webkit-mask:none;mask:none}
 /* the film: camera just ahead of the bow; the poster sits underneath until the first frame is decoded */
 .rd-film{position:absolute;inset:0;overflow:hidden;transform:scale(calc(1 + var(--k)*.06));transform-origin:50% 62%}
-.rd-film picture,.rd-film img,.rd-vid{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+.rd-film picture,.rd-film img,.rd-vid{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:var(--px,50%) 50%;-webkit-user-drag:none}
 .rd-vid{opacity:0;transition:opacity .45s}
 .rd.vid .rd-vid{opacity:1}
 .rd-film:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#13171a2e 0%,#13171a00 20%,#13171a00 60%,#13171a52 100%)}
@@ -508,7 +556,8 @@ main{display:block}
 .rd-bar{display:block;height:24px;margin-top:12px;opacity:.82;
   background:linear-gradient(90deg,#13171a 0 2px,#0000 2px 5px,#13171a 5px 6px,#0000 6px 8px,#13171a 8px 11px,#0000 11px 12px,#13171a 12px 13px,#0000 13px 16px,#13171a 16px 18px,#0000 18px 19px,#13171a 19px 20px,#0000 20px 23px) 0 0/23px 100% repeat-x}
 /* route pill: a dotted sea route, five buoys and a tiny ferry */
-.rd-route{z-index:4;position:absolute;left:50%;bottom:clamp(18px,4vh,36px);width:min(700px,calc(100% - 32px));transform:translate(-50%);
+/* the pill always clears the round scroll button fixed at the bottom right */
+.rd-route{z-index:4;position:absolute;left:50%;bottom:clamp(18px,4vh,36px);width:min(700px,calc(100% - 216px));transform:translate(-50%);
   background:#13171ae0;border:1px solid #ffffff17;border-radius:99px;padding:15px 36px 31px;box-shadow:0 18px 40px -18px #000000b3;
   -webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2)}
 .rd-line{position:relative;height:12px}
@@ -529,13 +578,21 @@ main{display:block}
 /* landscape phones and very short windows: drop the fields so the pass fits above the pill */
 @media (max-height:560px) and (min-width:761px){.rd-card{bottom:84px;width:300px}.rd-fields{display:none}.rd-card h3{font-size:32px;margin-top:8px}.rd-desc{font-size:14px;margin-top:8px}
   .rd-main{padding:12px 16px}.rd-stub{padding:10px 16px 12px}.rd-route{padding:12px 30px 26px;bottom:14px}.rd-hint{display:none}}
+/* portrait tablets: the tall film, with the pass centred over the foreground water */
+@media (min-width:761px) and (max-aspect-ratio:4/5){.rd-card,.rd-card.l{left:0;right:0;margin:0 auto;width:min(420px,calc(100% - 48px))}}
+/* phones: a compact pass above the route pill, which stops short of the round scroll button */
 @media (max-width:760px){
   .rd-card,.rd-card.l{left:12px;right:12px;width:auto;bottom:94px;filter:drop-shadow(0 18px 22px #13171a52)}
-  .rd-main{padding:12px 16px}.rd-card h3{font-size:32px;margin-top:8px}.rd-top{margin-top:3px}
-  .rd-fields{margin-top:10px;padding-top:8px;gap:8px}.rd-fields dd{font-size:14px;margin-top:4px}
-  .rd-desc{margin-top:8px;font-size:15px;line-height:1.38}.rd-stub{padding:10px 16px 12px}.rd-get{font-size:14px}.rd-bar{display:none}
-  .rd-route{padding:13px 22px 13px;bottom:14px}.rd-buoy em{display:none}.rd-hint{display:none}}
-@media (max-width:760px) and (max-height:640px){.rd-fields{display:none}}
+  .rd-main{display:flex;flex-direction:column;padding:12px 16px}.rd-top{display:none}
+  .rd-fields{order:-1;display:flex;gap:18px;margin:2px 0 0;padding:0;border:0}
+  .rd-fields>div{display:flex;align-items:baseline;gap:7px}
+  .rd-fields dd{margin:0;font:700 10px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--night)}
+  .rd-card h3{font-size:30px;margin-top:8px}
+  .rd-desc{margin-top:6px;font-size:14.5px;line-height:1.36}
+  .rd-stub{padding:9px 16px 11px}.rd-get{font-size:13.5px}.rd-bar{display:none}
+  .rd-route{left:12px;right:90px;width:auto;transform:none;padding:13px 20px;bottom:14px}.rd-buoy em{display:none}.rd-hint{display:none}}
+/* short phones: the stub goes so the pass stays below the hull */
+@media (max-width:760px) and (max-height:700px){.rd-stub{display:none}.rd-main{border-radius:16px;-webkit-mask:none;mask:none}}
 .rd.reduce{height:auto}
 .rd.reduce .rd-stage{display:none}
 .rd.reduce .rd-list{background:var(--stone);grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:0;padding:96px clamp(16px,5vw,72px);display:grid}
@@ -736,7 +793,7 @@ body.menu-open .pm-d i:last-child{transform:rotate(-45deg)}
 .md.open{visibility:visible;pointer-events:auto;transition:none}
 .md-veil{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;background:#13171aa6;transition:opacity .35s;position:absolute;inset:0}
 .md.open .md-veil{opacity:1;transition:opacity .45s}
-.md-box{background:var(--stone);border-radius:var(--rad-2);opacity:0;transform-origin:var(--mox,50%) var(--moy,100%);grid-template-columns:1fr 1fr;width:100%;max-width:1080px;transition:opacity .25s,transform .3s cubic-bezier(.4,0,1,1);display:grid;position:relative;overflow:hidden;transform:translateY(48px) scale(.9) rotateX(10deg);box-shadow:0 50px 110px -24px #0000008c}
+.md-box{background:var(--stone);border-radius:var(--rad-2);opacity:0;transform-origin:var(--mox,50%) var(--moy,100%);grid-template-columns:1fr 1fr;width:100%;max-width:1080px;transition:opacity .25s,transform .3s cubic-bezier(.4,0,1,1);display:grid;position:relative;max-height:calc(100svh - 2rem);overflow:hidden auto;overscroll-behavior:contain;transform:translateY(48px) scale(.9) rotateX(10deg);box-shadow:0 50px 110px -24px #0000008c}
 .md.open .md-box{opacity:1;transition:opacity .35s 50ms,transform .75s cubic-bezier(.16,1.12,.3,1) 50ms;transform:none}
 .md-form{padding:3.2rem 3.2rem 2.9rem}
 .md-form>*,.md form>*{opacity:0;transform:translateY(14px)}
@@ -764,6 +821,8 @@ body.menu-open .pm-d i:last-child{transform:rotate(-45deg)}
 .md-art .room img{object-fit:cover;object-position:62% 58%;width:100%;height:100%}
 .md.open .md-art .room{transform:none}
 @media (max-width:720px){.md-box{grid-template-columns:1fr}.md-art{display:none}.md-form{padding:2.4rem 1.5rem 1.8rem}}
+/* short screens (landscape phones): one column, and the box scrolls inside itself */
+@media (max-height:520px){.md-box{grid-template-columns:1fr}.md-art{display:none}.md-form{padding:2rem 1.5rem 1.6rem}}
 @media (prefers-reduced-motion:reduce){.md-box,.md-form>*,.md form>*,.md-art,.md-art .room{clip-path:none!important;transition:none!important;transform:none!important}}
 /* button that becomes a progress bar, then turns back */
 .btn.prog{pointer-events:none}
@@ -820,7 +879,10 @@ body.menu-open .pm-d i:last-child{transform:rotate(-45deg)}
 .ft-bottom a:hover,.ft-bottom button:hover{color:var(--buoy-hi)}
 @media (max-width:1180px){.ft-main{grid-template-columns:1fr 1fr 1fr}.ft-lead{grid-column:1/-1}.ft-kip{grid-column:3;grid-row:2/4}}
 @media (max-width:760px){.ft-main{grid-template-columns:1fr 1fr}.ft-kip{grid-column:2;grid-row:auto;width:118px}.ft-col:nth-of-type(3){grid-column:1}}
-@media (max-width:640px){.ft{border-radius:22px}.ft-say{right:70%;max-width:150px;font-size:12.5px}}
+@media (max-width:640px){.ft{border-radius:22px}.ft-say{right:70%;max-width:150px;font-size:12.5px}
+  /* the nav logo is already in the corner when the footer reaches the top, so the footer drops its own */
+  .ft-wm{display:none}.ft-h{margin-top:0}.ft-kip{justify-self:start}
+  .ft-say{right:auto;left:-2px;bottom:96%;border-radius:16px 16px 16px 4px;transform-origin:0 100%}}
 
 /* ===== Kip, the TV-head robot (menu, footer) =====
    .kip holds the charging pad and the body; the body is what hops, wiggles, spins and tips over */

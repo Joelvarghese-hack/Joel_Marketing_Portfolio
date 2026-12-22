@@ -23,17 +23,20 @@
   const f2=x=>x.toFixed(2),f4=x=>x.toFixed(4);
 
   /* ---- geometry ---- */
-  const FACE={l:.555208,t:.277778,w:.193229,h:.185185};
-  const mqTall=W.matchMedia('(max-aspect-ratio: 1/1)');
+  /* the art sits in a cover box; the board is drawn in its own 480 x 680 units and placed in that box.
+     Phones and portrait tablets get the portrait painting (900 x 1600 units) with the board higher up. */
+  const ART={w:{W:1920,H:1080,x:1000,y:230,s:1},p:{W:900,H:1600,x:382,y:252,s:.8}};
+  const mqArt=W.matchMedia('(max-aspect-ratio: 4/5)'),mqTall=W.matchMedia('(max-aspect-ratio: 1/1)');
   let Wd=0,Ht=0,fcx=0,fcy=0,fW=1,fH=1,S=5,tall=false,TX=[0,0,0,0],cbox=null,FR={l:0,t:0,r:0,b:0},CK={x:0,y:0,rd:0,rr:0},LPS=[];
   let CWb=300,CHb=188,slot=[],wc=300,ws=200,cw=230,R=900,stepPx=260,stepDeg=17;
   function measure(){
     Wd=stage.clientWidth;Ht=stage.clientHeight;tall=mqTall.matches;
-    const ar=16/9,bw=Math.max(Wd,Ht*ar),bh=Math.max(Ht,Wd/ar),bx=(Wd-bw)/2,by=(Ht-bh)/2;
-    const fw=FACE.w*bw,fhh=FACE.h*bh;fW=fw;fH=fhh;fcx=bx+FACE.l*bw+fw/2;fcy=by+FACE.t*bh+fhh/2;
+    const A=mqArt.matches?ART.p:ART.w,ar=A.W/A.H,bw=Math.max(Wd,Ht*ar),bh=Math.max(Ht,Wd/ar),bx=(Wd-bw)/2,by=(Ht-bh)/2,u=bw/A.W,k=u*A.s;
+    /* the face sits at (66, 70) in board units and is 371 x 200; its centre is (251.5, 170) */
+    const fw=371*k,fhh=200*k;fW=fw;fH=fhh;fcx=bx+A.x*u+251.5*k;fcy=by+A.y*u+170*k;
     /* the board's frame and hood around the face centre, so the nav can turn light-on-dark once the frame sits behind the logo */
-    const ox=.651823,oy=.37037;FR={l:(1048/1920-ox)*bw,t:(266/1080-oy)*bh,r:(1465/1920-ox)*bw,b:(526/1080-oy)*bh};
-    CK={x:(1054/1920-ox)*bw,y:(288/1080-oy)*bh,rd:43/1920*bw,rr:51/1920*bw};
+    FR={l:(48-251.5)*k,t:(36-170)*k,r:(465-251.5)*k,b:(296-170)*k};
+    CK={x:(54-251.5)*k,y:(58-170)*k,rd:43*k,rr:51*k};
     const lg=$('.nav .brand');if(lg){const r=lg.getBoundingClientRect(),y=r.top+r.height/2;LPS=[[r.left+6,y],[r.left+r.width/2,y],[r.right-6,y]]}
     S=Math.min(Math.max(Wd/fw,Ht/fhh)*1.02,(.72*Ht)/(.66*fhh));
     /* where each tile has to slide so the four glyphs sit like the wordmark (the compass tile grows 1.22x) */
@@ -41,15 +44,17 @@
     let ms=$('.hx-ms',face);
     if(!ms){ms=D.createElement('span');ms.className='wm hx-ms';ms.innerHTML='<span>j</span><span class="wm-o">'+CMP+'</span><span>e</span><span>l</span>';face.appendChild(ms)}
     ms.style.fontSize=F+'px';
-    const k=Array.from(ms.children),mw=ms.offsetWidth,fl=face.clientWidth,ow=k[1].offsetWidth+.075*F,spread=.11*ow;
-    TX=k.map((c,i)=>{const tgt=fl/2-mw/2+c.offsetLeft+c.offsetWidth/2+(i===0?-spread:i===1?0:spread);
+    const kk=Array.from(ms.children),mw=ms.offsetWidth,fl=face.clientWidth,ow=kk[1].offsetWidth+.075*F,spread=.11*ow;
+    TX=kk.map((c,i)=>{const tgt=fl/2-mw/2+c.offsetLeft+c.offsetWidth/2+(i===0?-spread:i===1?0:spread);
       const cur=tiles[i].offsetLeft+tiles[i].offsetWidth/2+(i===1?.0075*F:0);return tgt-cur});
+    /* on narrow screens the push stops once the closed-up wordmark fills the width */
+    S=Math.min(S,.84*Wd/(mw+2*spread+.22*ow));
     /* cards */
     if(!tall){wc=Math.min(.25*Wd,.42*Ht/.625);ws=wc*.68;cw=wc*.76;R=Ht*1.05;stepDeg=17;
       slot=[[.5,.25],[.765,.52],[.5,.79],[.235,.52]];stepPx=R*Math.sin(stepDeg*Math.PI/180)}
     else{wc=Math.min(.74*Wd,.36*Ht/.625);ws=wc*.86;cw=Math.min(.4*Wd,.2*Ht/.625);R=0;
       slot=[[.29,.33],[.71,.33],[.71,.55],[.29,.55]];stepPx=Wd*.8}
-    CWb=wc;CHb=wc*.625;
+    CWb=wc;CHb=wc*.625;put(ui,'--chh',f2(CHb/2)+'px');
     put(cardsEl,'--cw',f2(CWb)+'px');put(cardsEl,'--ch',f2(CHb)+'px');put(cardsEl,'--cr',f2(Math.max(8,CWb*.035))+'px');
     morph.setAttribute('viewBox',`0 0 ${Wd} ${Ht}`);
     cbox=null}
@@ -132,7 +137,7 @@
     put(win,'transform',`translate3d(${f2(dx*.9)}px,${f2(dy*.9)}px,0) scale(${f4(Math.pow(4.2,pw))})`);
     put(win,'opacity',f2(wo));put(win,'visibility',wo>0?'visible':'hidden');
     const cp=reduce?(t>0?1:0):ramp(p,0,.2),co=1-cp;
-    put(copy,'opacity',f2(co));put(copy,'transform',`translate3d(${f2(-cp*40)}px,-50%,0)`);put(copy,'visibility',co>0?'visible':'hidden');put(haze,'opacity',f2(co));
+    put(copy,'opacity',f2(co));put(copy,'--cx',f2(-cp*40)+'px');put(copy,'visibility',co>0?'visible':'hidden');put(haze,'opacity',f2(co));
     /* dark */
     const dk=reduce?(t>0?1:0):ramp(t,T.push1-.25,T.push1);
     put(dark,'opacity',f2(dk));

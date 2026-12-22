@@ -153,17 +153,17 @@ def hero():
     return f'''<section class="hx" id="top" data-theme="light" aria-label="Introduction">
 <div class="hx-stage" data-hx="stage">
 <div class="hx-cv" data-hx="cv">
-<div class="hx-scene" data-hx="scene"><img class="hx-img" src="media/hero/scene.webp" srcset="media/hero/scene-1280.webp 1280w, media/hero/scene.webp 1920w" sizes="(min-aspect-ratio:1/1) 100vw, 180vh" alt="" fetchpriority="high" decoding="async">
+<div class="hx-scene" data-hx="scene"><picture><source media="(max-aspect-ratio: 4/5)" srcset="media/hero/scene-p.webp" width="1080" height="1920"><img class="hx-img" src="media/hero/scene.webp" srcset="media/hero/scene-1280.webp 1280w, media/hero/scene.webp 1920w" sizes="(min-aspect-ratio:1/1) 100vw, 180vh" alt="" fetchpriority="high" decoding="async"></picture>
 {live()}</div>
 {board()}
 <div class="hx-dark" data-hx="dark"></div>
 <div class="hx-face" data-hx="face" aria-hidden="true"><div class="hx-fh"><span>Now boarding</span><span>Dock 1</span></div>{_tile() * 4}</div>
 <div class="hx-haze" data-hx="haze"></div>
-<img class="hx-win" data-hx="win" src="media/hero/cabin.webp" srcset="media/hero/cabin-1280.webp 1280w, media/hero/cabin.webp 1920w" sizes="(min-aspect-ratio:1/1) 100vw, 180vh" alt="A ferry cabin window looking out at a departures board on a Kingston pier" decoding="async">
+<picture><source media="(max-aspect-ratio: 4/5)" srcset="media/hero/cabin-p.webp" width="1080" height="1920"><img class="hx-win" data-hx="win" src="media/hero/cabin.webp" srcset="media/hero/cabin-1280.webp 1280w, media/hero/cabin.webp 1920w" sizes="(min-aspect-ratio:1/1) 100vw, 180vh" alt="A ferry cabin window looking out at a departures board on a Kingston pier" decoding="async"></picture>
 <div class="hx-copy" data-hx="copy"><h1>Marketing you can see <em>working.</em></h1>
 <p class="hx-sub">I’m Joel, a Kingston-based marketer and UX designer. I plan the ads, shape the website and write the posts, then check what actually moved.</p>
 <div class="hx-ctas"><a class="hx-go" href="#start" data-mag><span class="lbl">Work with me →</span></a><a class="hx-ghost" href="portfolio.html">See my portfolio</a></div>
-<p class="hx-loc"><i aria-hidden="true"></i><b>Kingston, Ontario</b><span aria-hidden="true">·</span>Open to roles and projects</p></div>
+<p class="hx-loc"><i aria-hidden="true"></i><b>Kingston, Ontario</b><span class="sep" aria-hidden="true">·</span><span class="open">Open to roles and projects</span></p></div>
 </div>
 <p class="hx-beat" data-hx="beat" aria-hidden="true"></p>
 <div class="hx-big" data-hx="big" aria-hidden="true">{mark(big=True)}</div>
@@ -240,7 +240,7 @@ def ride():
     buoys = ''.join(f'<span class="rd-buoy" style="--x:{(i + 1) * 100 / n:g}%"><em>{s["title"]}</em></span>' for i, s in enumerate(STOPS))
     lst = ''.join(f'<li><div class="rd-li-art">{img(f"media/ride/st{i + 1}.webp", "", 640, 367)}</div><div><small>{E(s["note"])}</small><b>{i + 1:02d} · {E(s["title"])}</b>'
                   f'<p>{E(s["desc"])}</p><p><b>You get:</b> {E(s["get"])}</p></div></li>' for i, s in enumerate(STOPS))
-    poster = (f'<source media="{RIDE_PQ}" srcset="media/ride/poster-p.webp" width="720" height="1280">' if tall else '')
+    poster = (f'<source media="{RIDE_PQ}" srcset="media/ride/poster-p.webp" width="720" height="1256">' if tall else '')
     srcs = ((f'<source data-src="media/ride/ride-p.mp4" type="video/mp4" media="{RIDE_PQ}">' if tall else '')
             + '<source data-src="media/ride/ride-480.mp4" type="video/mp4" media="(max-width: 900px) and (max-height: 500px)"><source data-src="media/ride/ride.mp4" type="video/mp4">')
     return f'''<header class="rd-intro" data-theme="light"><div class="rd-intro-in"><div class="rd-intro-l"><h2 class="rd-intro-h" data-split>Same route, <em>every</em> project.</h2></div>

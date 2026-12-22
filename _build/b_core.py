@@ -188,7 +188,7 @@ def menu(current):
 
 
 def modal():
-    return (f'<div class="md" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="md-h"><div class="md-veil"></div><div class="md-box">'
+    return (f'<div class="md" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="md-h"><div class="md-veil"></div><div class="md-box" data-lenis-prevent>'
             f'<button class="md-x" type="button" aria-label="Close">✕</button>'
             f'<div class="md-form"><h3 id="md-h">What are you <em>working on?</em></h3>'
             f'<p>A few lines is plenty: the goal, the timing, what isn’t working today. It opens as an email to me, so nothing is stored on this site.</p>'
@@ -228,7 +228,7 @@ def footer():
             f'<nav class="ft-col" aria-label="Pages"><p class="ft-l">Pages</p>{pages}</nav>'
             f'<nav class="ft-col" aria-label="Case files"><p class="ft-l">Case files</p>{cases}</nav>'
             f'<div class="ft-col"><p class="ft-l">Elsewhere</p><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a>'
-            f'<a href="mailto:{EMAIL}">{EMAIL}</a><a href="tel:{TEL}">{PHONE}</a></div>'
+            f'<a href="mailto:{EMAIL}">{EMAIL.replace("@", "<wbr>@")}</a><a href="tel:{TEL}">{PHONE}</a></div>'
             f'<div class="ft-kip"><p class="ft-say">Thanks for scrolling this far. <a href="#start" data-start>Say hi?</a></p>{kip("ft-k")}</div></div>'
             f'<div class="ft-bottom"><p>© <span data-year>2026</span> Joel Varghese. Original words, design and art. Please don’t copy.</p>'
             f'<div class="links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="cookies.html">Cookies</a><button type="button" data-cookie-prefs>Cookie settings</button></div></div>'

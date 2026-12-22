@@ -113,7 +113,7 @@ body.menu-open .pm-d i:last-child{transform:rotate(-45deg)}
 .md.open{visibility:visible;pointer-events:auto;transition:none}
 .md-veil{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;background:#13171aa6;transition:opacity .35s;position:absolute;inset:0}
 .md.open .md-veil{opacity:1;transition:opacity .45s}
-.md-box{background:var(--stone);border-radius:var(--rad-2);opacity:0;transform-origin:var(--mox,50%) var(--moy,100%);grid-template-columns:1fr 1fr;width:100%;max-width:1080px;transition:opacity .25s,transform .3s cubic-bezier(.4,0,1,1);display:grid;position:relative;overflow:hidden;transform:translateY(48px) scale(.9) rotateX(10deg);box-shadow:0 50px 110px -24px #0000008c}
+.md-box{background:var(--stone);border-radius:var(--rad-2);opacity:0;transform-origin:var(--mox,50%) var(--moy,100%);grid-template-columns:1fr 1fr;width:100%;max-width:1080px;transition:opacity .25s,transform .3s cubic-bezier(.4,0,1,1);display:grid;position:relative;max-height:calc(100svh - 2rem);overflow:hidden auto;overscroll-behavior:contain;transform:translateY(48px) scale(.9) rotateX(10deg);box-shadow:0 50px 110px -24px #0000008c}
 .md.open .md-box{opacity:1;transition:opacity .35s 50ms,transform .75s cubic-bezier(.16,1.12,.3,1) 50ms;transform:none}
 .md-form{padding:3.2rem 3.2rem 2.9rem}
 .md-form>*,.md form>*{opacity:0;transform:translateY(14px)}
@@ -141,6 +141,8 @@ body.menu-open .pm-d i:last-child{transform:rotate(-45deg)}
 .md-art .room img{object-fit:cover;object-position:62% 58%;width:100%;height:100%}
 .md.open .md-art .room{transform:none}
 @media (max-width:720px){.md-box{grid-template-columns:1fr}.md-art{display:none}.md-form{padding:2.4rem 1.5rem 1.8rem}}
+/* short screens (landscape phones): one column, and the box scrolls inside itself */
+@media (max-height:520px){.md-box{grid-template-columns:1fr}.md-art{display:none}.md-form{padding:2rem 1.5rem 1.6rem}}
 @media (prefers-reduced-motion:reduce){.md-box,.md-form>*,.md form>*,.md-art,.md-art .room{clip-path:none!important;transition:none!important;transform:none!important}}
 /* button that becomes a progress bar, then turns back */
 .btn.prog{pointer-events:none}
@@ -197,7 +199,10 @@ body.menu-open .pm-d i:last-child{transform:rotate(-45deg)}
 .ft-bottom a:hover,.ft-bottom button:hover{color:var(--buoy-hi)}
 @media (max-width:1180px){.ft-main{grid-template-columns:1fr 1fr 1fr}.ft-lead{grid-column:1/-1}.ft-kip{grid-column:3;grid-row:2/4}}
 @media (max-width:760px){.ft-main{grid-template-columns:1fr 1fr}.ft-kip{grid-column:2;grid-row:auto;width:118px}.ft-col:nth-of-type(3){grid-column:1}}
-@media (max-width:640px){.ft{border-radius:22px}.ft-say{right:70%;max-width:150px;font-size:12.5px}}
+@media (max-width:640px){.ft{border-radius:22px}.ft-say{right:70%;max-width:150px;font-size:12.5px}
+  /* the nav logo is already in the corner when the footer reaches the top, so the footer drops its own */
+  .ft-wm{display:none}.ft-h{margin-top:0}.ft-kip{justify-self:start}
+  .ft-say{right:auto;left:-2px;bottom:96%;border-radius:16px 16px 16px 4px;transform-origin:0 100%}}
 
 /* ===== Kip, the TV-head robot (menu, footer) =====
    .kip holds the charging pad and the body; the body is what hops, wiggles, spins and tips over */

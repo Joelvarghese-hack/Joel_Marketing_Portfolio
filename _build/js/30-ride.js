@@ -7,7 +7,7 @@ const root=document.querySelector('.rd');if(!root)return;
 if(JV.reduce){root.classList.add('reduce');return}
 const {clamp:d,io,ss,Scrub}=JV;
 const q=k=>root.querySelector(`[data-rd="${k}"]`);
-const stage=q('stage'),vid=q('video'),card=q('card'),line=q('line'),done=q('done'),boat=q('boat'),hint=q('hint');
+const stage=q('stage'),film=root.querySelector('.rd-film'),vid=q('video'),card=q('card'),line=q('line'),done=q('done'),boat=q('boat'),hint=q('hint');
 const D=JSON.parse(q('data').textContent),T=D.t,stops=D.stops,N=stops.length;
 const buoys=Array.from(root.querySelectorAll('.rd-buoy'));
 const f={title:q('title'),no:q('no'),when:q('when'),desc:q('desc'),get:q('get')};
@@ -24,16 +24,17 @@ const ready=()=>root.classList.add('vid');
 /* timeline in scroll units: a short lead-in, then a leg and a hold for each stop */
 const U=T.lead+N*T.leg+(N-1)*T.hold+T.end;
 const ease=t=>t+(ss(t)-t)*.35;            // keep most of the film's own pace, soften the ends
-const S={fr:0,k:0,r:0,m:0};
+const pan=k=>k<0?.5:stops[k].side==='r'?0:1;   // the pass sits opposite the dock
+const S={fr:0,k:0,r:0,m:0,x:.5};
 function state(h){let u=h*U;const A=cut.at;
-  if(u<T.lead){S.fr=A[0];S.k=0;S.r=0;S.m=0;return S}u-=T.lead;
+  if(u<T.lead){S.fr=A[0];S.k=0;S.r=0;S.m=0;S.x=pan(-1);return S}u-=T.lead;
   for(let k=0;k<N;k++){
-    if(u<T.leg){const t=u/T.leg,e=ease(t);S.fr=A[k]+(A[k+1]-A[k])*e;S.m=(k+e)/N;
+    if(u<T.leg){const t=u/T.leg,e=ease(t);S.fr=A[k]+(A[k+1]-A[k])*e;S.m=(k+e)/N;S.x=pan(k-1)+(pan(k)-pan(k-1))*ss(t);
       if(k>0&&t<T.fade){S.k=k-1;S.r=1-ss(t/T.fade)}                 // pulling away from the last stop
       else{S.k=k;S.r=t>1-T.fade?ss((t-1+T.fade)/T.fade):0}            // coming in to the next one
       return S}
     u-=T.leg;const hl=k<N-1?T.hold:T.end;
-    if(u<hl||k===N-1){S.fr=A[k+1];S.k=k;S.r=1;S.m=(k+1)/N;return S}
+    if(u<hl||k===N-1){S.fr=A[k+1];S.k=k;S.r=1;S.m=(k+1)/N;S.x=pan(k);return S}
     u-=hl}
   return S}
 
@@ -41,7 +42,7 @@ function state(h){let u=h*U;const A=cut.at;
 const memo=new Map();
 function set(el,p,v){let m=memo.get(el);if(!m){m={};memo.set(el,m)}if(m[p]!==v){m[p]=v;el.style[p]=v}}
 
-let shown=-1,lw=1,target=0;
+let shown=-1,lw=1,target=0,dy=30,px='';
 function show(i){const s=stops[i];f.title.textContent=s.title;f.no.textContent=`${pad(i+1)} of ${pad(N)}`;f.when.textContent=s.note;
   f.desc.textContent=s.desc;f.get.textContent=s.get;card.classList.toggle('l',s.side==='l')}
 function paint(h){
@@ -49,7 +50,8 @@ function paint(h){
   if(s.k!==shown){shown=s.k;show(s.k)}
   const r=s.r,tilt=(1-r)*(stops[shown].side==='l'?-2.2:2.2);
   set(card,'opacity',r.toFixed(3));set(card,'visibility',r>0?'visible':'hidden');set(card,'pointerEvents',r>.5?'':'none');
-  set(card,'transform',`translate3d(0,${((1-r)*30).toFixed(1)}px,0) rotate(${tilt.toFixed(2)}deg)`);
+  set(card,'transform',`translate3d(0,${((1-r)*dy).toFixed(1)}px,0) rotate(${tilt.toFixed(2)}deg)`);
+  const x=P?(100*s.x).toFixed(1)+'%':'50%';if(x!==px){px=x;film.style.setProperty('--px',x)}
   set(done,'clipPath',`inset(0 ${(100-100*s.m).toFixed(2)}% 0 0)`);
   set(boat,'transform',`translate3d(${(s.m*lw).toFixed(1)}px,0,0)`);
   buoys.forEach((b,i)=>{const on=s.m>=(i+1)/N-.002,c=r>.5&&i===s.k;

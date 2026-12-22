@@ -21,6 +21,28 @@ def refs(html_text):
                 yield u.split('#')[0]
 
 
+TAG = re.compile(r'(<[^>]+>)')
+KEEP = ('Au-ntourage',)
+
+
+def keep_names(h):
+    """Brand names with a hyphen inside stay on one line in visible text; the head, scripts, styles and attributes are left as they are."""
+    cut = h.find('</head>')
+    out, skip = [], False
+    for part in TAG.split(h[cut:]):
+        if part.startswith('<'):
+            low = part[:7].lower()
+            skip = True if low.startswith(('<script', '<style')) else False if low.startswith(('</scrip', '</styl')) else skip
+            out.append(part)
+        elif not skip:
+            for n in KEEP:
+                part = part.replace(n, f'<span class="nw">{n}</span>')
+            out.append(part)
+        else:
+            out.append(part)
+    return h[:cut] + ''.join(out)
+
+
 def main():
     pages = {'index.html': b_home.build_home(b_misc.NOTES), 'portfolio.html': b_work.build_work()}
     # search summary for the preview host (ignored by browsers and search engines)
@@ -37,6 +59,7 @@ def main():
         f.write(css)
     with open(os.path.join(ROOT, 'assets', 'site.js'), 'w', encoding='utf-8') as f:
         f.write(js)
+    pages = {name: keep_names(h) for name, h in pages.items()}
     for name, h in pages.items():
         with open(os.path.join(ROOT, name), 'w', encoding='utf-8') as f:
             f.write(h)
