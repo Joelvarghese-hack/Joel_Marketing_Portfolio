@@ -85,7 +85,7 @@ def live():
     return ('<div class="hx-live" data-hx="live" aria-hidden="true"><i class="hx-sun"></i>'
             f'<div class="hx-glints">{gl}</div>'
             '<div class="hx-lane"><div class="hx-boat"><div class="hx-bob"><i class="hx-wake"></i><i class="hx-foam"></i>'
-            '<img src="media/hero/ferry.webp" alt="" width="520" height="221" decoding="async" draggable="false"></div></div></div></div>')
+            '<img src="media/hero/ferry.webp" alt="" width="520" height="229" decoding="async" draggable="false"></div></div></div></div>')
 
 
 def _rivets():
