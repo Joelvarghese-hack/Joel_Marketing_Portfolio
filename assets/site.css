@@ -1582,6 +1582,7 @@ body.menu-open .scrl,html.md-open .scrl{opacity:0;pointer-events:none}
 .cs-shelf[id]{scroll-margin-top:110px}
 .cs-shelf-row{display:flex;justify-content:center;gap:12px}
 .cs-shelf-row>.tile{flex:var(--f) 1 0;min-width:0;max-width:calc(560px*var(--f))}
+@media (min-width:761px){.cs-shelf-row.ev{width:100%;max-width:var(--rw);margin-inline:auto}}
 .cs-shelf .tile>.sk{border-radius:12px;box-shadow:0 0 0 1px #f1ece11a,0 26px 50px -34px #000}
 .cs-shelf .tile.ph{padding:7px;border-radius:32px;background:linear-gradient(160deg,#2b2b2e,#0c0c0e 60%);box-shadow:0 0 0 1px #f1ece126,0 30px 60px -36px #000}
 .cs-shelf .tile.ph>.sk{border-radius:25px;box-shadow:none}

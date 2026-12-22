@@ -151,13 +151,19 @@ def figure(f):
         wide = len(f) > 7 and f[7] == 'wide'
         return f'<figure class="cs-f{" wide" if wide else ""}" data-rv>{media("vid", src, poster, alt, w, h)}{cap(c)}</figure>'
     if k == 'shelf':
-        _, c, rows, fid = f
+        _, c, rows, fid, *opt = f
+        sums = [sum(t[4] / t[5] for t in row) for row in rows]
+        top = max(sums)
+        n_top = len(rows[sums.index(top)])
         rs = ''
-        for row in rows:
+        for row, s in zip(rows, sums):
             ts = ''
             for kind, src, poster, alt, w, h in row:
                 ts += f'<div class="tile{" ph" if kind == "ph" else ""}" style="--f:{w / h:.4f}">{media("vid" if kind == "vid" else "img", src, poster, alt, w, h)}</div>'
-            rs += f'<div class="cs-shelf-row">{ts}</div>'
+            # 'even' shelves keep one tile size: a shorter row is narrowed and centred instead of stretched to full width
+            ev = 'even' in opt and s < top
+            rw = f' ev" style="--rw:calc((100% - {12 * (n_top - 1)}px) * {s / top:.4f} + {12 * (len(row) - 1)}px)' if ev else ''
+            rs += f'<div class="cs-shelf-row{rw}">{ts}</div>'
         idattr = f' id="{fid}"' if fid else ''
         return f'<figure class="cs-f cs-shelf wide"{idattr} data-rv>{rs}{cap(c)}</figure>'
     _, fn, c = f
@@ -452,7 +458,7 @@ C['impact-2k26'] = dict(
     meta=[('Client', 'Canada Spiritual Group'), ('Event', 'IMPACT 2K26 Annual Summer Camp, July 24 to 26, 2026'), ('Venue', 'Maple Grove Christian Retreat Centre, Thamesford, Ontario'), ('Work', 'Speaker banners, session posters, recaps and a thank-you post')],
     shot=('img', f'{IM}/thumb.webp', 'IMPACT 2K26 speaker banners and session posters', 1600, 1000), url='case file · camp media',
     cap='Designs for the camp', links=[('canadaspiritualgroup.com ↗', 'https://canadaspiritualgroup.com/')],
-    nums=[(12, '', '', 'designs for one camp', True), (4, '', '', 'speaker banners', False), (3, '', '', 'session recaps', False), (3, '', '', 'days, July 24 to 26, 2026', False)],
+    nums=[(11, '', '', 'designs for one camp', True), (4, '', '', 'speaker banners', False), (2, '', '', 'session recaps', False), (3, '', '', 'days, July 24 to 26, 2026', False)],
     nnote='Design work for a church community event. No reach or attendance numbers are claimed.',
     prob_h='Three days, many sessions, <em>one look</em> people recognise.',
     prob=['IMPACT 2K26 was Canada Spiritual Group’s annual summer camp: three days at Maple Grove Christian Retreat Centre near Thamesford, Ontario.',
@@ -467,10 +473,10 @@ C['impact-2k26'] = dict(
                                          [T('img', f'{IM}/speaker-3.webp', 'IMPACT 2K26 speaker banner', 1600, 900), T('img', f'{IM}/speaker-4.webp', 'IMPACT 2K26 speaker banner', 1600, 900)]], ''),
           ('shelf', 'Session posters, recaps and the thank-you post',
            [[T('img', f'{IM}/{n}.webp', a, 900, 1125) for n, a in (('worship', 'Worship session poster'), ('uncompromised', 'Uncompromised Generation session poster'), ('strings-coffee', 'Strings and Coffee 8 AM poster'), ('impact-poster', 'IMPACT 2K26 camp poster'))],
-            [T('img', f'{IM}/{n}.webp', a, 900, 1125) for n, a in (('recap-1', 'Session recap post with a quote'), ('recap-2', 'Session recap post'), ('recap-3', 'Session recap post'), ('thank-you', 'Thank-you post with the Junior Impact 2026 group photo'))]], '')],
+            [T('img', f'{IM}/{n}.webp', a, 900, 1125) for n, a in (('recap-1', 'Session recap post with a quote'), ('recap-3', 'Session recap post'), ('thank-you', 'Thank-you post with the Junior Impact 2026 group photo'))]], '', 'even')],
     strip='IMPACT 2K26 ✳ SPEAKERS ✳ WORSHIP ✳ STRINGS AND COFFEE ✳ RECAPS ✳ THANK YOU ✳ ',
     quote='Event design is a system, <em>not a pile of posters.</em>', qcap='The rule I worked by',
-    hard_h='Twelve pieces, <em>one voice.</em>', hard='Event graphics get seen for a second in a busy feed. These were the hard calls:',
+    hard_h='Eleven pieces, <em>one voice.</em>', hard='Event graphics get seen for a second in a busy feed. These were the hard calls:',
     hcards=[('Read it on a phone', 'Names, dates and session titles had to be clear at thumbnail size.'),
             ('Faces first', 'People come for the speakers, so each banner puts the speaker in front.'),
             ('One system, many formats', 'Wide banners and tall posters share the same type, colour and mark.'),
