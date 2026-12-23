@@ -54,8 +54,10 @@ def clay(slug, name, see):
 <div class="clay-tabs" role="group" aria-label="Steps">{tabs}</div></div></section>'''
 
 
-def loop(turns, boat):
-    """Three stops, then round again: the small ferry sails the route as you scroll, and keeps going."""
-    li = ''.join(f'<li><i class="lp-dock" aria-hidden="true">{k + 1}</i><b>{E(t)}</b><p>{E(p)}</p></li>' for k, (t, p) in enumerate(turns))
-    return (f'<div class="svb-sec lp"><h2 data-split>Three stops, <em>then round again.</em></h2><div class="lp-map"><svg class="lp-sea" aria-hidden="true"><path class="lp-a"/><path class="lp-b"/></svg>'
-            f'<span class="lp-boat" aria-hidden="true">{boat}</span><ol>{li}</ol></div><p class="lp-back">What I learn at stop three starts the next trip.</p></div>')
+def rounds(turns):
+    """Three stops, then round again: Kip rides a clay cargo bike and the box fills up on the way (js/46-loop.js)."""
+    li = ''.join(f'<li><b>{E(t)}</b><p>{E(p)}</p></li>' for t, p in turns)
+    pic = lambda k: f'<i class="rn-in rn-{k}"></i>'
+    return (f'<div class="rn"><div class="rn-stage"><div class="rn-head"><h2 data-split>Three stops, <em>then round again.</em></h2><p>Kip picks up the work at every stop, so the box is fuller each time.</p></div>'
+            f'<div class="rn-world" aria-hidden="true"><div class="rn-road"></div><div class="rn-road rn-signs"></div><i class="rn-sh"></i><div class="rn-bike">{pic("c1")}{pic("c2")}{pic("c3")}<i class="rn-film"></i></div></div>'
+            f'<div class="rn-foot"><ol class="rn-cards">{li}</ol><p class="rn-back">What I learn at stop three starts the next trip.</p></div><div class="rn-bar" aria-hidden="true"><i></i></div></div></div>')

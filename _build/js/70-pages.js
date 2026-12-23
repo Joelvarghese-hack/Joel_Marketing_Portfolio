@@ -1,7 +1,7 @@
 /* Inner pages: pinned sideways sailings, split-flap boards, count-ups, filters, contact form, small scroll moments */
 (window.__scenes=window.__scenes||[]).push(function(JV){
 'use strict';
-const {clamp,ss,$,$$,glider,progress,scrollToY}=JV,RM=JV.reduce,D=document;
+const {clamp,ss,$,$$,glider,scrollToY}=JV,RM=JV.reduce,D=document;
 
 /* scroll-linked helpers: one rAF loop, only for elements on screen */
 const jobs=[];let raf=0;
@@ -58,13 +58,6 @@ const bar=$('.in-bar');if(bar){const items=$$('.in-item'),cnt=$('[data-in-count]
 /* service nav: the pill glides to whatever you point at, then settles back on this page */
 $$('.svn').forEach(nav=>{const gl=glider(nav,'a','aria-current');if(!gl)return;const home=()=>gl.to(nav.querySelector('a[aria-current=page]'));
   nav.addEventListener('pointerover',e=>{const a=e.target.closest('a');if(a)gl.to(a)});nav.addEventListener('pointerleave',home);nav.addEventListener('focusin',e=>{const a=e.target.closest('a');if(a)gl.to(a)});nav.addEventListener('focusout',home)});
-
-/* contact form: chips + fields -> an email draft, with the button turning into a progress bar */
-$$('form[data-mailto]').forEach(form=>{form.addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(form),btn=$('button[type=submit]',form);
-  const need=fd.getAll('need').join(', '),get=k=>String(fd.get(k)||'').trim();
-  const lines=[get('message')||'Hi Joel,','',need?'Looking for: '+need:'',get('about')?'This is about: '+get('about'):'',get('company')?'Company: '+get('company'):'','',get('name'),get('email')].filter((l,i,a)=>l!==''||a[i-1]!=='');
-  const subj=encodeURIComponent((get('about')||'Project enquiry')+' from '+(get('name')||'your website'));
-  progress(btn,1100,()=>{location.href='mailto:'+form.dataset.mailto+'?subject='+subj+'&body='+encodeURIComponent(lines.join('\n'));form.closest('.ct-form').classList.add('sent')})})});
 
 if(RM)return;
 

@@ -98,12 +98,10 @@ body.menu-open .nav-b{opacity:0}
 .btn{font-size:14px}
 .pill{font-size:14px;letter-spacing:.05em}
 .tagpill{font:600 14px/1 var(--f-sans);letter-spacing:0;text-transform:none;padding:6px 11px}
-.ct-f label,.ct-f legend{font-size:16px}.ct-f label small,.ct-f legend small{font-size:14px}
 @media (max-width:600px){.pill{font-size:12.5px;letter-spacing:.03em}}
 .pf-note .tagpill{color:var(--stone);box-shadow:inset 0 0 0 1px #f4f0e766}
 @media (min-width:1180px){.dd-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:760px){.scrl{width:46px;height:46px}}
-.ct-f legend{margin-bottom:12px}
 /* ---- skill films: four steps you can read while the camera moves */
 /* ---- sideways skill cards: each one stops dead centre */
 .hs-track{padding-inline:0}

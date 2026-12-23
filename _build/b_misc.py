@@ -1,6 +1,6 @@
 """About (Kingston scene that draws itself), Insights + three notes, Contact, Terms, Privacy."""
 import re
-from b_core import E, eb, img, sk, page, mark, wordmark, room, EMAIL, PHONE, TEL, LINKEDIN, ARROW, head, nav, menu, modal, LOADER_JS
+from b_core import E, eb, img, sk, page, mark, wordmark, room, EMAIL, PHONE, TEL, LINKEDIN, ARROW, reach, head, nav, menu, modal, LOADER_JS
 
 # ---------------------------------------------------------------- notes
 NOTES = [
@@ -216,11 +216,12 @@ VALUES = [('Listen first', 'Interviews, reviews and comments come before any scr
           ('Use AI with judgement', 'It drafts, I decide. Nothing goes out until a person has checked it.')]
 
 
-def offices(title='Based in Kingston, at home across <em>Ontario.</em>'):
+def offices(title='Based in Kingston, at home across <em>Ontario.</em>', foot=True):
+    ways = f'<p class="ofc-foot"><a href="mailto:{EMAIL}">{EMAIL}</a><a href="tel:{TEL}">{PHONE}</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></p>' if foot else ''
     return f'''<section class="ofc dark" data-theme="dark" aria-labelledby="ofc-h"><div class="ab-in">{eb("Where I work")}<h2 class="h-l" id="ofc-h" data-split>{title}</h2>
 <div class="ofc-grid"><article class="ofc-card" data-rv><small>Based in</small><b>Kingston</b><p>Limestone, a lake and a ferry that sets the pace. Local time <span class="tm" data-kclock>--:--</span></p></article>
 <article class="ofc-card" data-rv style="transition-delay:110ms"><small>Set up for</small><b>Any team</b><p>On site, hybrid or remote. I’ve worked with teams in Mumbai and in Kingston.</p></article></div>
-<p class="ofc-foot"><a href="mailto:{EMAIL}">{EMAIL}</a><a href="tel:{TEL}">{PHONE}</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></p></div></section>'''
+{ways}</div></section>'''
 
 
 def build_about():
@@ -262,31 +263,18 @@ def build_about():
 
 
 # ---------------------------------------------------------------- contact
-NEEDS = ['UX & web', 'Design & brand', 'Social & content', 'Influencer marketing', 'Partnerships', 'AI in marketing']
-
-
 def build_contact():
-    chips = ''.join(f'<label><input type="checkbox" name="need" value="{E(n)}"><i aria-hidden="true"></i>{E(n)}</label>' for n in NEEDS)
-    body = f'''<section class="ct" data-theme="light" aria-labelledby="ct-h"><div>{eb("Contact")}<h1 class="h-xl ct-h1" id="ct-h" data-split>Start with a <em>hello.</em></h1>
-<p class="lede" data-rv>Tell me about the team, the role or something you saw here. I read every message myself.</p>
-<div class="ct-art" data-rv data-theme="dark">{room(lazy=False, sizes="(max-width: 860px) 92vw, 46vw")}</div>
-<p class="ct-lines" data-rv><a href="mailto:{EMAIL}">{EMAIL}</a><a href="tel:{TEL}">{PHONE}</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></p></div>
-<form class="ct-form" data-mailto="{EMAIL}" data-rv><div class="ct-form-top"><h2>Tell me about it</h2><span>Replies in 1 business day</span></div>
-<div class="ct-grid"><div class="ct-f"><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" required></div>
-<div class="ct-f"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
-<div class="ct-f"><label for="cf-co">Company <small>(optional)</small></label><input id="cf-co" name="company" autocomplete="organization"></div>
-<div class="ct-f"><label for="cf-about">What’s this about?</label><select id="cf-about" name="about"><option>A job opening</option><option>A question about my work</option><option>Just saying hi</option></select></div>
-<fieldset class="ct-f w"><legend>What would I be doing? <small>(choose any)</small></legend><div class="ct-chips">{chips}</div></fieldset>
-<div class="ct-f w"><label for="cf-msg">Message</label><textarea id="cf-msg" name="message" rows="5" placeholder="The role, the team, the timing."></textarea></div></div>
-<div class="ct-send"><p>This opens your email app. Nothing is stored on this site. <a href="privacy.html">Privacy</a></p>
-<button class="btn" type="submit" data-busy="Opening your email…" data-done="Draft ready ✳"><span class="lbl">Send it →</span></button></div>
-<p class="ct-ok" role="status">Your email app should open with the message filled in. If it didn’t, write to {EMAIL}.</p></form></section>
-{offices()}'''
-    return page('contact.html', 'Contact · Joel Varghese', 'Get in touch with Joel Varghese, a marketer and UX designer in Kingston, Ontario.', body)
+    body = f'''<section class="ct" data-theme="light" aria-labelledby="ct-h"><div class="ct-top"><div class="ct-tx"><h1 class="h-xl ct-h1" id="ct-h" data-split>Start with a <em>hello.</em></h1>
+<div class="ct-p" data-rv><p>I’m a marketer and UX designer in Kingston, Ontario. Right now I look after the website, social media and posts for Aura Films, a local photography studio, and I’m looking for a full-time role on a team that cares how things look, read and work.</p>
+<p>I can help with research, websites, brand design, content and the small AI workflows that give people their time back. What I care about most is the moment a messy idea turns into something people understand straight away.</p></div></div>
+<div class="ct-art" data-rv data-theme="dark">{room(lazy=False, sizes="(max-width: 860px) 92vw, 46vw")}</div></div>
+<div data-rv>{reach()}</div></section>
+{offices(foot=False)}'''
+    return page('contact.html', 'Contact · Joel Varghese', 'Email, call or message Joel Varghese, a marketer and UX designer in Kingston, Ontario.', body)
 
 
 # ---------------------------------------------------------------- legal (terms, privacy)
-# Written for how this site actually works: mailto forms only, one session-storage key, no analytics. Have a lawyer review before relying on it.
+# Written for how this site actually works: email links only, one session-storage key, no analytics. Have a lawyer review before relying on it.
 LEGAL_DATE = ('2026-12-22', 'December 22, 2026')
 LEGAL_TABS = (('terms.html', 'Terms & conditions'), ('privacy.html', 'Privacy policy'))
 MAIL = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
@@ -318,8 +306,8 @@ WHO = 'the portfolio of Joel Varghese, a marketer and UX designer based in Kings
 
 PRIVACY = [
     ('collect', 'What I collect',
-     '<p>This site has no accounts, no sign up and no forms that send information to a server. I only receive personal information when you choose to contact me:</p>'
-     + _ul(['<b>By email.</b> The contact form and the Let’s talk window open your own email app with a draft message. Nothing is sent until you press send there. When you do, I receive your name, email address, message and anything else you include, such as attachments or a signature.',
+     '<p>This site has no accounts, no sign up and no forms. I only receive personal information when you choose to contact me:</p>'
+     + _ul(['<b>By email.</b> The email links open your own email app. Nothing is sent until you press send there. When you do, I receive your name, email address, message and anything else you include, such as attachments or a signature.',
             '<b>By phone or text.</b> If you call or text me, I receive your phone number and whatever you share.',
             '<b>Through LinkedIn or another platform.</b> Messages you send me there are also handled by that platform under its own privacy policy.'])
      + '<p>Like every website, the services that deliver this one receive basic technical details with each visit, such as your IP address, browser type and the page you asked for. I don’t use these details to identify you.</p>'),

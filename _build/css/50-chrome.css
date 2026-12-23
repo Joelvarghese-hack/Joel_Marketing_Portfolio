@@ -116,25 +116,16 @@ body.menu-open .pm-d i:last-child{transform:rotate(-45deg)}
 .md-box{background:var(--stone);border-radius:var(--rad-2);opacity:0;transform-origin:var(--mox,50%) var(--moy,100%);grid-template-columns:1fr 1fr;width:100%;max-width:1080px;transition:opacity .25s,transform .3s cubic-bezier(.4,0,1,1);display:grid;position:relative;max-height:calc(100svh - 2rem);overflow:hidden auto;overscroll-behavior:contain;transform:translateY(48px) scale(.9) rotateX(10deg);box-shadow:0 50px 110px -24px #0000008c}
 .md.open .md-box{opacity:1;transition:opacity .35s 50ms,transform .75s cubic-bezier(.16,1.12,.3,1) 50ms;transform:none}
 .md-form{padding:3.2rem 3.2rem 2.9rem}
-.md-form>*,.md form>*{opacity:0;transform:translateY(14px)}
-.md.open .md-form>*,.md.open form>*{opacity:1;transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1);transform:none}
+.md-form>*{opacity:0;transform:translateY(14px)}
+.md.open .md-form>*{opacity:1;transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1);transform:none}
 .md.open .md-form>:nth-child(2){transition-delay:.18s}
 .md.open .md-form>:nth-child(3){transition-delay:.26s}
 .md.open .md-form>:nth-child(4){transition-delay:.34s}
-.md.open form>:nth-child(2){transition-delay:.38s}
-.md.open form>:nth-child(3){transition-delay:.44s}
-.md.open form>:nth-child(4){transition-delay:.5s}
-.md.open form>:nth-child(5){transition-delay:.56s}
 .md h3{text-transform:uppercase;letter-spacing:-.01em;margin:0 0 .5rem;font-size:clamp(1.8rem,2.6vw,2.4rem);font-weight:800;line-height:1.05}
 .md h3 em{text-transform:none;color:var(--buoy)}
 .md p{color:#465866;margin:0 0 1.5rem;font-size:1rem;line-height:1.5}
-.md input,.md textarea{width:100%;font:1.05rem var(--f-sans);color:var(--night);background:#fffdf8;border:1.5px solid #0b24382e;border-radius:.9rem;margin-bottom:.8rem;padding:1em 1.1em;display:block}
-.md input:focus,.md textarea:focus{border-color:var(--buoy);outline:none}
 .md-x{z-index:3;font:700 1rem var(--f-mono);color:var(--fog);position:absolute;top:1rem;right:1.1rem;width:36px;height:36px;border-radius:50%}
 .md-x:hover{color:var(--night);background:#0b243812}
-.md .ok{font:700 .8rem/1.5 var(--f-mono);color:var(--buoy);margin-top:.6rem;display:none}
-.md.sent .ok{display:block}
-.md.sent form{display:none}
 .md-art{pointer-events:none;clip-path:inset(100% 0 0);background:linear-gradient(#163f60,#0b2438);min-height:460px;transition:clip-path .3s;position:relative;overflow:hidden}
 .md.open .md-art{clip-path:inset(0);transition:clip-path .9s cubic-bezier(.7,0,.2,1) .15s}
 .md-art .room{position:absolute;inset:0;transition:transform 1.4s cubic-bezier(.2,.8,.2,1) .15s;transform:scale(1.12)}
@@ -143,7 +134,7 @@ body.menu-open .pm-d i:last-child{transform:rotate(-45deg)}
 @media (max-width:720px){.md-box{grid-template-columns:1fr}.md-art{display:none}.md-form{padding:2.4rem 1.5rem 1.8rem}}
 /* short screens (landscape phones): one column, and the box scrolls inside itself */
 @media (max-height:520px){.md-box{grid-template-columns:1fr}.md-art{display:none}.md-form{padding:2rem 1.5rem 1.6rem}}
-@media (prefers-reduced-motion:reduce){.md-box,.md-form>*,.md form>*,.md-art,.md-art .room{clip-path:none!important;transition:none!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){.md-box,.md-form>*,.md-art,.md-art .room{clip-path:none!important;transition:none!important;transform:none!important}}
 /* button that becomes a progress bar, then turns back */
 .btn.prog{pointer-events:none}
 .btn .bar{position:absolute;left:0;top:0;bottom:0;width:100%;background:#ffffff3d;transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:-1}

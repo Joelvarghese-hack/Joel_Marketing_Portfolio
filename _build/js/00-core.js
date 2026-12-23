@@ -149,28 +149,18 @@ function initMenu(){const mm=$('.mm');if(!mm)return;let open=false,from=null,ani
   W.__menu={show,hide,isOpen:()=>open};
 }
 
-/* start-a-project modal: opens from the button you clicked; send button becomes a progress bar */
-function initModal(){const md=$('.md');if(!md)return;const box=$('.md-box',md),form=$('form',md),vid=$('video',md);let last=null;
+/* say hello: opens from the button you clicked */
+function initModal(){const md=$('.md');if(!md)return;const box=$('.md-box',md),vid=$('video',md);let last=null;
   function show(b){last=b;if(W.__menu&&W.__menu.isOpen())W.__menu.hide();
     if(b){const r=b.getBoundingClientRect();const bw=Math.min(1080,innerWidth-32),bx=(innerWidth-bw)/2;box.style.setProperty('--mox',clamp(r.left+r.width/2-bx,0,bw)+'px');box.style.setProperty('--moy',(r.top<innerHeight/2?'0%':'100%'))}
-    md.classList.remove('sent');md.classList.add('open');md.setAttribute('aria-hidden','false');H.classList.add('md-open');if(lenis)lenis.stop();
-    if(vid){loadVideo(vid);vid.play().catch(()=>{})}setTimeout(()=>{const i=$('input',md);i&&i.focus({preventScroll:true})},380)}
+    md.classList.add('open');md.setAttribute('aria-hidden','false');H.classList.add('md-open');if(lenis)lenis.stop();
+    if(vid){loadVideo(vid);vid.play().catch(()=>{})}setTimeout(()=>{const i=$('.rc-mail',md);i&&i.focus({preventScroll:true})},380)}
   function hide(){md.classList.remove('open');md.setAttribute('aria-hidden','true');H.classList.remove('md-open');if(lenis)lenis.start();vid&&vid.pause();last&&last.focus&&last.focus({preventScroll:true})}
   D.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#start"],[data-start]');if(a){e.preventDefault();show(a)}});
   $$('.md-veil,.md-x',md).forEach(x=>x.addEventListener('click',hide));
   D.addEventListener('keydown',e=>{if(e.key==='Escape'&&md.classList.contains('open'))hide()});
-  if(form)form.addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(form),btn=$('button[type=submit]',form);
-    const name=String(fd.get('name')||'').trim(),mail=String(fd.get('email')||'').trim(),msg=String(fd.get('message')||'').trim();
-    const subj=encodeURIComponent('Hello from '+(name||'your portfolio')),body=encodeURIComponent((msg||'Hi Joel,')+'\n\n'+name+'\n'+mail);
-    progress(btn,1100,()=>{W.location.href='mailto:'+form.dataset.to+'?subject='+subj+'&body='+body;md.classList.add('sent')})});
   W.__modal={show,hide};
 }
-function progress(btn,ms,done){if(!btn||btn.classList.contains('prog'))return;const lbl=$('.lbl',btn)||btn,old=lbl.textContent;let bar=$('.bar',btn);if(!bar){bar=D.createElement('i');bar.className='bar';btn.appendChild(bar)}
-  btn.classList.add('prog');lbl.textContent=btn.dataset.busy||'Working…';const t0=performance.now();
-  const f=t=>{const p=clamp((t-t0)/ms,0,1);btn.style.setProperty('--p',oc(p).toFixed(3));if(p<1)requestAnimationFrame(f);else{done&&done();lbl.textContent=btn.dataset.done||'Done ✳';
-    setTimeout(()=>{bar.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'}).onfinish=()=>{btn.style.setProperty('--p',0);bar.getAnimations().forEach(a=>a.cancel());btn.classList.remove('prog');lbl.textContent=old}},1800)}};requestAnimationFrame(f)}
-W.__progress=progress;
-
 /* FAQ: smooth open/close */
 function initFaq(){$$('.fq-q').forEach(d=>{const s=$('summary',d),a=$('.fq-a',d);if(!s||!a)return;
   s.addEventListener('click',e=>{e.preventDefault();if(reduce){d.open=!d.open;return}a.getAnimations().forEach(x=>x.cancel());
@@ -265,7 +255,7 @@ function startNeedle(a0){const g=$('.nav .brand .cn');if(!g)return;let a=((a0%36
   set();if(reduce){a=0;set()}else kick()}
 
 /* expose helpers to the scene scripts */
-W.JV={clamp,lerp,ramp,io,oc,ss,reduce,calm,osCalm,film,fine,$,$$,Smooth,Scrub,whenMedia,loadVideo,scrollToY,glider,progress,store,onReady,kipWave,get lenis(){return lenis}};
+W.JV={clamp,lerp,ramp,io,oc,ss,reduce,calm,osCalm,film,fine,$,$$,Smooth,Scrub,whenMedia,loadVideo,scrollToY,glider,store,onReady,kipWave,get lenis(){return lenis}};
 
 function boot(){initLenis();initReveal();initNav();initMagnetic();initMenu();initModal();initFaq();initFooter();initKip();initScrollPill();initSkeleton();loader();
   $$('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());

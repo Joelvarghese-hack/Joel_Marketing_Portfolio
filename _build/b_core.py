@@ -5,6 +5,7 @@ EMAIL = 'joelvoffcial101@gmail.com'
 PHONE = '647-669-8325'
 TEL = '+16476698325'
 LINKEDIN = 'https://www.linkedin.com/in/joel-varghese-604a51184/'
+INSTAGRAM = 'https://www.instagram.com/joelvarghese007/'
 FONTS = ('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900'
          '&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,300..700&family=IBM+Plex+Mono:wght@400;500;700&display=swap')
 LENIS = 'https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js'
@@ -185,20 +186,35 @@ def menu(current):
             f'<nav aria-label="Pages">{"".join(links)}</nav>'
             f'<div class="mm-right"><p class="mm-h">Skills</p>{svcs}'
             f'<a class="mm-pill" href="#start" data-start>Let’s talk <b>→</b></a>'
-            f'<p class="mm-contact"><a href="mailto:{EMAIL}">{EMAIL}</a><a href="tel:{TEL}">{PHONE}</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></p></div>'
+            f'<p class="mm-contact"><a href="mailto:{EMAIL}">{EMAIL}</a><a href="tel:{TEL}">{PHONE}</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram ↗</a></p></div>'
             f'</div><div class="mm-kip">{kip()}</div></div></div>')
+
+
+ICONS = dict(
+    mail='<path d="M3.5 5.5h17a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 17V7a1.5 1.5 0 0 1 1.5-1.5Z"/><path d="m2.6 6.6 9.4 7 9.4-7"/>',
+    phone='<path d="M6.2 2.8 9 2.5l2 4.9-2.3 1.9a13.6 13.6 0 0 0 6 6l1.9-2.3 4.9 2-.3 2.8a3 3 0 0 1-3 2.7A15.6 15.6 0 0 1 3.500 5.800a3 3 0 0 1 2.700-3Z"/>',
+    linkedin='<path class="f" d="M4.980 3.500A2.480 2.480 0 1 1 5 8.460 2.480 2.480 0 0 1 4.980 3.500ZM2.800 9.900h4.350V21.500H2.800ZM9.700 9.900h4.170v1.600h.06c.58-1.100 2-2.050 4.120-2.050 4.400 0 5.150 2.700 5.150 6.300v5.750h-4.350v-5.100c0-1.220 0-2.800-1.750-2.800s-2.050 1.330-2.050 2.700v5.200H9.700Z"/>',
+    instagram='<rect x="2.800" y="2.800" width="18.400" height="18.400" rx="5.200"/><circle cx="12" cy="12" r="4.300"/><circle class="f" cx="17.200" cy="6.800" r="1.250"/>')
+
+
+def icon(k):
+    return f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{ICONS[k]}</svg>'
+
+
+def reach(cls=''):
+    """Email in large, then phone, LinkedIn and Instagram, each with its icon."""
+    way = lambda k, href, a, b, out: (f'<li><a class="rc-a" href="{href}"{" target=\"_blank\" rel=\"noopener\"" if out else ""}><span class="rc-i">{icon(k)}</span>'
+                                      f'<span><b>{a}</b><small>{b}</small></span></a></li>')
+    return (f'<div class="rc {cls}"><a class="rc-mail" href="mailto:{EMAIL}"><span class="rc-i">{icon("mail")}</span><span class="rc-t">{EMAIL.replace("@", "<wbr>@")}</span></a><ul>'
+            + way('phone', f'tel:{TEL}', PHONE, 'Call or text', 0) + way('linkedin', LINKEDIN, 'LinkedIn', 'joel-varghese', 1)
+            + way('instagram', INSTAGRAM, 'Instagram', '@joelvarghese007', 1) + '</ul></div>')
 
 
 def modal():
     return (f'<div class="md" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="md-h"><div class="md-veil"></div><div class="md-box" data-lenis-prevent>'
             f'<button class="md-x" type="button" aria-label="Close">✕</button>'
-            f'<div class="md-form"><h3 id="md-h">Tell me about <em>the role.</em></h3>'
-            f'<p>A few lines is plenty: the team, the work and the timing. It opens as an email to me, so nothing is stored on this site.</p>'
-            f'<form data-to="{EMAIL}"><input name="name" placeholder="Your name" autocomplete="name" aria-label="Your name" required>'
-            f'<input name="email" type="email" placeholder="Your email" autocomplete="email" aria-label="Your email" required>'
-            f'<textarea name="message" rows="4" placeholder="Your message" aria-label="Your message"></textarea>'
-            f'<button class="btn" type="submit" data-busy="Opening your email…" data-done="Draft ready ✓"><span class="lbl">Send it →</span></button></form>'
-            f'<p class="ok">Your email app should open with the message filled in. If it didn’t, write to {EMAIL}.</p></div>'
+            f'<div class="md-form"><h3 id="md-h">Come and <em>say hello.</em></h3>'
+            f'<p>Tell me about the team, the role or something you saw here. I read every message myself.</p>{reach("rc-s")}</div>'
             f'<div class="md-art" aria-hidden="true">{room(sizes="(max-width: 720px) 1px, 540px")}</div></div></div>')
 
 
@@ -225,7 +241,7 @@ def footer():
             f'<a class="pill pill-go ft-go" href="#start" data-mag><span class="lbl">Let’s talk →</span></a></div>'
             f'<nav class="ft-col" aria-label="Pages"><p class="ft-l">Pages</p>{pages}</nav>'
             f'<nav class="ft-col" aria-label="Case files"><p class="ft-l">Case files</p>{cases}</nav>'
-            f'<div class="ft-col"><p class="ft-l">Elsewhere</p><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a>'
+            f'<div class="ft-col"><p class="ft-l">Elsewhere</p><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram ↗</a>'
             f'<a href="mailto:{EMAIL}">{EMAIL.replace("@", "<wbr>@")}</a><a href="tel:{TEL}">{PHONE}</a></div>'
             f'<div class="ft-kip"><p class="ft-say">Thanks for scrolling this far. <a href="#start" data-start>Say hi?</a></p>{kip("ft-k")}</div></div>'
             f'<div class="ft-bottom"><p>© <span data-year>2026</span> Joel Varghese</p>'

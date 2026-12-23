@@ -149,28 +149,18 @@ function initMenu(){const mm=$('.mm');if(!mm)return;let open=false,from=null,ani
   W.__menu={show,hide,isOpen:()=>open};
 }
 
-/* start-a-project modal: opens from the button you clicked; send button becomes a progress bar */
-function initModal(){const md=$('.md');if(!md)return;const box=$('.md-box',md),form=$('form',md),vid=$('video',md);let last=null;
+/* say hello: opens from the button you clicked */
+function initModal(){const md=$('.md');if(!md)return;const box=$('.md-box',md),vid=$('video',md);let last=null;
   function show(b){last=b;if(W.__menu&&W.__menu.isOpen())W.__menu.hide();
     if(b){const r=b.getBoundingClientRect();const bw=Math.min(1080,innerWidth-32),bx=(innerWidth-bw)/2;box.style.setProperty('--mox',clamp(r.left+r.width/2-bx,0,bw)+'px');box.style.setProperty('--moy',(r.top<innerHeight/2?'0%':'100%'))}
-    md.classList.remove('sent');md.classList.add('open');md.setAttribute('aria-hidden','false');H.classList.add('md-open');if(lenis)lenis.stop();
-    if(vid){loadVideo(vid);vid.play().catch(()=>{})}setTimeout(()=>{const i=$('input',md);i&&i.focus({preventScroll:true})},380)}
+    md.classList.add('open');md.setAttribute('aria-hidden','false');H.classList.add('md-open');if(lenis)lenis.stop();
+    if(vid){loadVideo(vid);vid.play().catch(()=>{})}setTimeout(()=>{const i=$('.rc-mail',md);i&&i.focus({preventScroll:true})},380)}
   function hide(){md.classList.remove('open');md.setAttribute('aria-hidden','true');H.classList.remove('md-open');if(lenis)lenis.start();vid&&vid.pause();last&&last.focus&&last.focus({preventScroll:true})}
   D.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#start"],[data-start]');if(a){e.preventDefault();show(a)}});
   $$('.md-veil,.md-x',md).forEach(x=>x.addEventListener('click',hide));
   D.addEventListener('keydown',e=>{if(e.key==='Escape'&&md.classList.contains('open'))hide()});
-  if(form)form.addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(form),btn=$('button[type=submit]',form);
-    const name=String(fd.get('name')||'').trim(),mail=String(fd.get('email')||'').trim(),msg=String(fd.get('message')||'').trim();
-    const subj=encodeURIComponent('Hello from '+(name||'your portfolio')),body=encodeURIComponent((msg||'Hi Joel,')+'\n\n'+name+'\n'+mail);
-    progress(btn,1100,()=>{W.location.href='mailto:'+form.dataset.to+'?subject='+subj+'&body='+body;md.classList.add('sent')})});
   W.__modal={show,hide};
 }
-function progress(btn,ms,done){if(!btn||btn.classList.contains('prog'))return;const lbl=$('.lbl',btn)||btn,old=lbl.textContent;let bar=$('.bar',btn);if(!bar){bar=D.createElement('i');bar.className='bar';btn.appendChild(bar)}
-  btn.classList.add('prog');lbl.textContent=btn.dataset.busy||'Working…';const t0=performance.now();
-  const f=t=>{const p=clamp((t-t0)/ms,0,1);btn.style.setProperty('--p',oc(p).toFixed(3));if(p<1)requestAnimationFrame(f);else{done&&done();lbl.textContent=btn.dataset.done||'Done ✳';
-    setTimeout(()=>{bar.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'}).onfinish=()=>{btn.style.setProperty('--p',0);bar.getAnimations().forEach(a=>a.cancel());btn.classList.remove('prog');lbl.textContent=old}},1800)}};requestAnimationFrame(f)}
-W.__progress=progress;
-
 /* FAQ: smooth open/close */
 function initFaq(){$$('.fq-q').forEach(d=>{const s=$('summary',d),a=$('.fq-a',d);if(!s||!a)return;
   s.addEventListener('click',e=>{e.preventDefault();if(reduce){d.open=!d.open;return}a.getAnimations().forEach(x=>x.cancel());
@@ -265,7 +255,7 @@ function startNeedle(a0){const g=$('.nav .brand .cn');if(!g)return;let a=((a0%36
   set();if(reduce){a=0;set()}else kick()}
 
 /* expose helpers to the scene scripts */
-W.JV={clamp,lerp,ramp,io,oc,ss,reduce,calm,osCalm,film,fine,$,$$,Smooth,Scrub,whenMedia,loadVideo,scrollToY,glider,progress,store,onReady,kipWave,get lenis(){return lenis}};
+W.JV={clamp,lerp,ramp,io,oc,ss,reduce,calm,osCalm,film,fine,$,$$,Smooth,Scrub,whenMedia,loadVideo,scrollToY,glider,store,onReady,kipWave,get lenis(){return lenis}};
 
 function boot(){initLenis();initReveal();initNav();initMagnetic();initMenu();initModal();initFaq();initFooter();initKip();initScrollPill();initSkeleton();loader();
   $$('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
@@ -758,22 +748,48 @@ new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on){load();measure();if(
   if(!ok)fail();else import(new URL('assets/clay.js',document.baseURI).href).then(m=>m.start({kind:root.dataset.sk,canvas:cv,calm,reduce})).then(v=>{view=v;W.__clay=v;measure();cv.classList.add('in')}).catch(e=>{console.warn('clay scene:',e);fail()});
 });
 
-/* The three steps on a skill page: a round trip for the small ferry. Scrolling sails it to each stop; after the third it goes round again */
+/* The three steps on a skill page: Kip does the rounds on a clay cargo bike. One scroll rides to the next stop, the box fills up on the way,
+   and after the third stop the road simply starts again. The road is one picture that repeats (blender/road.py), the bike is 20 frames of one
+   turn of the pedals (blender/bike.py). All lengths are in the units of those scenes; --u is one unit in pixels, set in CSS. */
 (window.__scenes=window.__scenes||[]).push(function(JV){
-  const {clamp,$,$$,reduce,calm}=JV,root=$('.lp-map');if(!root)return;
-  const a=$('.lp-a',root),b=$('.lp-b',root),boat=$('.lp-boat',root),li=$$('li',root),dk=$$('.lp-dock',root);let L=1,at=[],p=0,on=false,raf=0,last=0;
-  function lay(){const R=root.getBoundingClientRect(),c=dk.map(d=>{const r=d.getBoundingClientRect();return[r.left-R.left+r.width/2,r.top-R.top+r.height/2]}),wide=c[1][0]-c[0][0]>80,w=R.width,h=R.height;let d;
-    if(wide){const [x0,y]=c[0],x1=c[1][0],x2=c[2][0],e=Math.min(w-26,x2+Math.max(120,(x2-x1)*.62)),t=22;d=`M${x0} ${y}C${x0+(x1-x0)*.35} ${y-26} ${x0+(x1-x0)*.65} ${y+26} ${x1} ${y}S${x1+(x2-x1)*.65} ${y+26} ${x2} ${y}S${e} ${y-4} ${e} ${y-34}S${e-60} ${t} ${e-110} ${t}L${x0+40} ${t}Q${x0-22} ${t} ${x0-22} ${(t+y)/2}T${x0} ${y}Z`}
-    else{const x=c[0][0],y0=c[0][1],y1=c[1][1],y2=c[2][1],q=w-14;d=`M${x} ${y0}C${x-9} ${y0+(y1-y0)*.35} ${x+9} ${y0+(y1-y0)*.65} ${x} ${y1}S${x+9} ${y1+(y2-y1)*.65} ${x} ${y2}V${h-34}Q${x} ${h-10} ${x+26} ${h-10}H${q-26}Q${q} ${h-10} ${q} ${h-36}V34Q${q} 10 ${q-26} 10H${x+26}Q${x} 10 ${x} 34Z`}
-    a.setAttribute('d',d);b.setAttribute('d',d);L=a.getTotalLength();at=c.map(([x,y],i)=>{let m=1e9,s=0;for(let k=0;k<=(i?200:0);k++){const l=L*.8*k/200,q=a.getPointAtLength(l),e=Math.hypot(q.x-x,q.y-y);if(e<m){m=e;s=l}}return s/L})}
-  function draw(){const q=((p%1)+1)%1,l=q*L,u=a.getPointAtLength(l),v=a.getPointAtLength(Math.min(L,l+3)),back=v.x<u.x-.4,up=Math.abs(v.x-u.x)<1.2;
-    boat.style.transform=`translate3d(${u.x.toFixed(1)}px,${u.y.toFixed(1)}px,0) scaleX(${back?-1:1}) rotate(${up?0:clamp((v.y-u.y)*(back?-3:3),-12,12).toFixed(1)}deg)`;
-    b.style.strokeDasharray=`${p>=1?L:l} ${L}`;li.forEach((e,i)=>e.classList.toggle('on',p>=1||q>=at[i]-.012));li.forEach((e,i)=>e.classList.toggle('here',Math.abs(q-at[i])<.03))}
-  const goal=()=>{const r=root.getBoundingClientRect(),H=innerHeight;return clamp((H*.82-r.top)/Math.max(H*.5,r.height*.8),0,1)};
-  function loop(now){raf=on?requestAnimationFrame(loop):0;const dt=clamp((now-last)/1000,.001,.05);last=now;const g=goal();
-    if(p<at[2]||g<.999){const t=g*at[2];p+=clamp(t-(p>=1?p%1:p),-.35*dt,.3*dt)}else if(!calm)p+=.055*dt;draw()}
-  if(reduce){lay();p=.999;draw();return}
-  lay();draw();new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on&&!raf){lay();last=performance.now();raf=requestAnimationFrame(loop)}}).observe(root);addEventListener('resize',lay);document.fonts&&document.fonts.ready.then(lay)});
+  const {clamp,$,$$,reduce}=JV,W=window,root=$('.rn');if(!root)return;
+  const st=$('.rn-stage',root),road=$('.rn-road',root),signs=$('.rn-signs',root),bike=$('.rn-bike',root),film=$('.rn-film',bike),shade=$('.rn-sh',root),items=$$('.rn-in',bike),cards=$$('.rn-cards li',root),back=$('.rn-back',root),bar=$('.rn-bar i',root);
+  const GAP=6.6,P=GAP*3,REAR=-1.24,FRONT=2.12,ROLL=2*Math.PI*.615,STEP=.62,N=4;
+  const h=x=>-.62*Math.pow(Math.abs(Math.sin(Math.PI*x/GAP)),5);
+  const near=()=>root.classList.add('near');
+  if(reduce){near();return}
+  root.classList.add('live');
+  let u=60,vw=1,vh=1,slim=false,t=0,on=false,raf=0,last=0,cur=-1,shown=-1;
+  function measure(){vw=st.clientWidth;vh=st.clientHeight;slim=vw<820;root.classList.toggle('slim',slim);
+    if(slim)root.style.setProperty('--card',Math.max(back.offsetHeight,...cards.map(c=>c.offsetHeight))+'px');
+    root.style.height=((N-1)*STEP+1.12)*vh+'px';u=road.offsetHeight/5.35;shown=-1}
+  const where=()=>{const r=root.getBoundingClientRect();return r.top>0?-clamp(r.top/vh,0,1)*.9:clamp(-r.top/vh/STEP,0,N-1)};
+  function draw(){
+    const x=(t-1)*GAP;                                   /* where the bike is on the road; 0 is stop two */
+    const cam=slim?x+.5:0,mid=vw/2;                      /* phones follow the bike, wide screens watch it pass and come round again */
+    let sx=(x-cam)*u;if(!slim){const half=mid/u+3.4,lap=half*2;let v=x;if(t>2){const go=half-GAP,all=go+half-GAP;const d=(t-2)*all;v=d<go?GAP+d:-half+(d-go)}sx=v*u}
+    const wx=slim?x:(sx/u),zr=h(wx+REAR),zf=h(wx+FRONT),a=Math.atan2(zf-zr,FRONT-REAR),z=zr-REAR*Math.sin(a);
+    const run=slim||t<=2?x:GAP+(t-2)*(mid/u*2+6.8-GAP*2);
+    const f=((Math.floor(run/ROLL*20)%20)+20)%20;
+    road.style.backgroundPositionX=signs.style.backgroundPositionX=(mid-cam*u-P*u/2).toFixed(1)+'px';
+    bike.style.transform=`translate3d(${(mid+sx).toFixed(1)}px,${(-z*u).toFixed(1)}px,0) rotate(${(-a).toFixed(4)}rad)`;
+    shade.style.transform=`translate3d(${(mid+sx).toFixed(1)}px,${(-(zr+zf)/2*u).toFixed(1)}px,0) rotate(${(-a).toFixed(4)}rad)`;
+    if(f!==shown){shown=f;film.style.backgroundPosition=`${f%5*25}% ${Math.floor(f/5)*100/3}%`}
+    const k=clamp(Math.round(t),0,N-1);bar.style.transform=`scaleX(${clamp(t/(N-1),0,1).toFixed(4)})`;
+    const box=[t>-.12&&t<9,t>.88&&t<2.5,t>1.88&&t<2.5];items.forEach((e,i)=>e.classList.toggle('in',box[i]));
+    if(k!==cur){cur=k;cards.forEach((c,i)=>{c.classList.toggle('on',i<k);c.classList.toggle('here',i===k)});root.classList.toggle('round',k===3)}}
+  function loop(now){raf=on?requestAnimationFrame(loop):0;const dt=clamp((now-last)/1000,.001,.05);last=now;
+    const d=where()-t,v=(1.05+Math.max(0,Math.abs(d)-1)*1.1)*dt;const n=Math.abs(d)<.0012?t+d:t+clamp(d*(1-Math.exp(-dt*6)),-v,v);
+    if(n!==t||cur<0){t=n;draw()}}
+  const ctl=JV.steps({el:root,stops:()=>{const y=root.getBoundingClientRect().top+scrollY;return[0,1,2,3].map(k=>y+k*STEP*vh)},ms:()=>1000});
+  root.addEventListener('focusin',e=>{const i=cards.findIndex(c=>c.contains(e.target));if(i>=0)ctl.go(i,500)});
+  new IntersectionObserver(([e])=>{if(e.isIntersecting)near()},{rootMargin:'1600px 0px'}).observe(root);
+  new IntersectionObserver(([e])=>document.documentElement.classList.toggle('rn-on',e.intersectionRatio>.55),{threshold:[.5,.6]}).observe(st);   /* phones: the round button steps aside */
+  new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on&&!raf){last=performance.now();raf=requestAnimationFrame(loop)}},{rootMargin:'60px 0px'}).observe(root);
+  let rw=0;const fit=()=>{measure();t=where();cur=-1;draw()};
+  W.addEventListener('resize',()=>{if(W.innerWidth===rw&&matchMedia('(pointer:coarse)').matches)return;rw=W.innerWidth;fit()});
+  rw=W.innerWidth;fit();document.fonts&&document.fonts.ready.then(fit);
+});
 
 /* Work archive: folder tabs, search that unrolls from its icon, grid or list view */
 (window.__scenes=window.__scenes||[]).push(function(JV){
@@ -963,7 +979,7 @@ frame();
 /* Inner pages: pinned sideways sailings, split-flap boards, count-ups, filters, contact form, small scroll moments */
 (window.__scenes=window.__scenes||[]).push(function(JV){
 'use strict';
-const {clamp,ss,$,$$,glider,progress,scrollToY}=JV,RM=JV.reduce,D=document;
+const {clamp,ss,$,$$,glider,scrollToY}=JV,RM=JV.reduce,D=document;
 
 /* scroll-linked helpers: one rAF loop, only for elements on screen */
 const jobs=[];let raf=0;
@@ -1020,13 +1036,6 @@ const bar=$('.in-bar');if(bar){const items=$$('.in-item'),cnt=$('[data-in-count]
 /* service nav: the pill glides to whatever you point at, then settles back on this page */
 $$('.svn').forEach(nav=>{const gl=glider(nav,'a','aria-current');if(!gl)return;const home=()=>gl.to(nav.querySelector('a[aria-current=page]'));
   nav.addEventListener('pointerover',e=>{const a=e.target.closest('a');if(a)gl.to(a)});nav.addEventListener('pointerleave',home);nav.addEventListener('focusin',e=>{const a=e.target.closest('a');if(a)gl.to(a)});nav.addEventListener('focusout',home)});
-
-/* contact form: chips + fields -> an email draft, with the button turning into a progress bar */
-$$('form[data-mailto]').forEach(form=>{form.addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(form),btn=$('button[type=submit]',form);
-  const need=fd.getAll('need').join(', '),get=k=>String(fd.get(k)||'').trim();
-  const lines=[get('message')||'Hi Joel,','',need?'Looking for: '+need:'',get('about')?'This is about: '+get('about'):'',get('company')?'Company: '+get('company'):'','',get('name'),get('email')].filter((l,i,a)=>l!==''||a[i-1]!=='');
-  const subj=encodeURIComponent((get('about')||'Project enquiry')+' from '+(get('name')||'your website'));
-  progress(btn,1100,()=>{location.href='mailto:'+form.dataset.mailto+'?subject='+subj+'&body='+encodeURIComponent(lines.join('\n'));form.closest('.ct-form').classList.add('sent')})})});
 
 if(RM)return;
 

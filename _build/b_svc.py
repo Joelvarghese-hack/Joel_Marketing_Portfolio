@@ -1,8 +1,8 @@
 """Skills hub (sailings board + sideways ferry cards + Spend guard) and the six skill pages: a clay scene, what Joel can do, how the work goes."""
 import os
 from b_core import E, page, faq, mark, img, SKILLS
-from b_home import DECK, BOAT
-from b_clay import clay, loop
+from b_home import DECK
+from b_clay import clay, rounds
 
 # what each sailing "calls at" on the departures board (max 18 characters)
 CALLS = {'ux-web': 'Interviews · Figma', 'design-brand': 'Logos · posters', 'social-content': 'Calendars · reels',
@@ -127,8 +127,7 @@ def svb(slug):
     s = S[slug]
     tl = ''.join(f'<span>{E(a)}</span>' for a in s['tools'])
     return (f'<section class="svb" data-theme="dark" aria-label="Details"><div class="svb-mq" aria-hidden="true"><div class="mq" style="--dur:40s"><span>{E(s["mq"])*3}</span><span>{E(s["mq"])*3}</span></div></div>'
-            f'<div class="svb-in">{svn(slug)}'
-            f'{loop(s["turns"], BOAT)}'
+            f'<div class="svb-in">{svn(slug)}</div>{rounds(s["turns"])}<div class="svb-in svb-two">'
             f'<div class="svb-sec"><h2 data-split>Tools I use <em>every week.</em></h2><div class="areas" data-rv>{tl}</div>'
             f'<p class="svb-see" data-rv><a class="btn" href="{s["see"][1]}" data-mag><span class="lbl">See it in {E(s["see"][0])} →</span></a></p></div>'
             f'{faq(s["faq"])}</div></section>')
