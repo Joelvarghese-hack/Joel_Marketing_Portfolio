@@ -102,7 +102,7 @@
   /* ---- the four compass points, in compass units (see mark() in b_core.py) ---- */
   const L=32.2,PTS=[{d:0,len:49.4,hw:9.5,c1:[225,83,30],c2:[169,58,20]},{d:90,len:L*.7,hw:7,c1:[201,194,180],c2:[244,240,231]},
     {d:180,len:L,hw:9.5,c1:[201,194,180],c2:[244,240,231]},{d:270,len:L*.7,hw:7,c1:[201,194,180],c2:[244,240,231]}];
-  const CARD=[38,44,49],SLOT_OF=[0,1,2,-1,-1,3];  /* N Aura, E Bitlane, S Kingston, W Kasador; the other two join on the wheel */
+  const CARD=[22,63,96],SLOT_OF=[0,1,2,-1,-1,3];  /* N Aura, E Bitlane, S Kingston, W Kasador; the other two join on the wheel */
   const bigSvg=$('svg',big),bigCn=$('.cn',bigSvg),bigPts=['n','e','s','w'].map(n=>$('.cn-'+n,bigSvg)),bigFade=$$('.rg,.hb,.cd,.hi',bigSvg);
   function measureCompass(){const sv=$('svg',tiles[1].__gw);if(!sv)return false;
     const r=sv.getBoundingClientRect(),sr=stage.getBoundingClientRect();if(!r.width)return false;

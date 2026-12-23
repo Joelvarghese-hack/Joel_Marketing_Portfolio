@@ -1861,3 +1861,43 @@ body.menu-open .nav-b{opacity:0}
 .vals li:hover b,.vals li.on b{transform:none;color:#fff}
 /* second button over a skill film: solid, so the scene behind never fights the words */
 .sc.dk .btn-ghost{--bg:#0d2f4c;background-color:#0d2f4c;box-shadow:inset 0 0 0 1.5px #fbf6ea99}
+
+/* ===== One column for every page: content is 1280 wide and starts at the same edge ===== */
+:root{--col:calc(1280px + 2*var(--gutter))}
+.pg,.cs-head,.cs-shot,.svb-in,.in-hero,.in-wrap,.ct,.sv-hero,.pf-hero,.rd-intro-in,.mm-inner{max-width:var(--col)}
+.wrap,.fq-w{max-width:var(--col);padding-inline:var(--gutter)}
+.svb .fq-w{padding-inline:0}
+/* the archive folder: its cards sit on the same edge as the headings above and below */
+.wa{--sp:clamp(12px,1.6vw,24px);padding-inline:calc(var(--gutter) - var(--sp))}
+.wa-folder{max-width:calc(1280px + 2*var(--sp))}
+.wa-sheet{padding-inline:var(--sp)}
+/* skills board fills the column */
+@media (min-width:1101px){.sb-big{--fs:clamp(15px,1.46vw,21px)}}
+.sv-pick{flex:none}
+/* articles: heading, picture and text share one column */
+.ar-head,.ar-fig,.ar-body{max-width:calc(780px + 2*var(--gutter))}
+.ar-head h1{font-size:clamp(36px,4.4vw,60px)}
+.ar-body p,.ar-body li{font-size:18.5px}
+/* footer */
+@media (min-width:1400px){.ft{padding-inline:calc((100% - 1280px)/2)}}
+@media (min-width:641px){.ft-say{right:0;left:auto;bottom:calc(100% + 6px)}}
+.ft-main{align-items:stretch}.ft-kip{align-self:end}
+/* two cards, one baseline */
+.ofc-card{min-height:0}.ofc-card b{margin-top:clamp(30px,3.4vw,46px)}
+.rt-certs ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1000px){.rt-certs ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.rt-certs ul{grid-template-columns:minmax(0,1fr)}}
+.nx{padding-inline:clamp(1rem,2vw,1.5rem)}
+/* phones: the green dot stays with its sentence, status stays on one line */
+.hs-st{white-space:nowrap;flex:none}
+@media (max-width:640px){.cta-trust{display:block;text-wrap:balance}.cta-trust i{display:inline-block;margin:0 .7em .1em 0;vertical-align:middle}}
+/* skill tabs: separate chips once they no longer fit on one row */
+@media (max-width:1180px){.svn{display:flex;gap:8px;padding:0;border-radius:0;background:none}.svn .glide{display:none}.svn a{padding:11px 15px;background:#f1ece114}.svn a[aria-current=page]{background:var(--buoy-fill)}}
+/* tablet footer: Kip beside the headline, three link columns in one row under it */
+@media (min-width:761px) and (max-width:1180px){.ft-lead{grid-column:1/3}.ft-kip{grid-column:3;grid-row:1}}
+@media (min-width:1181px) and (max-width:1399px){.ft-say{max-width:150px}}
+/* contact cards: a handle never breaks in the middle */
+.rc-a small{overflow-wrap:normal;white-space:nowrap}
+@media (min-width:761px) and (max-width:960px){.rc:not(.rc-s) .rc-a{gap:12px;padding:16px 14px}.rc:not(.rc-s) .rc-a .rc-i{width:44px;height:44px;border-radius:13px}}
+/* archive: five to a row on any laptop, so 25 files end on a full row */
+@media (min-width:1180px){.wa:not(.as-list) .wa-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}

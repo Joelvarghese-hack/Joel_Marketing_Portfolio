@@ -420,7 +420,7 @@ if(D.readyState==='complete')setTimeout(start,0);else{D.addEventListener('DOMCon
   /* ---- the four compass points, in compass units (see mark() in b_core.py) ---- */
   const L=32.2,PTS=[{d:0,len:49.4,hw:9.5,c1:[225,83,30],c2:[169,58,20]},{d:90,len:L*.7,hw:7,c1:[201,194,180],c2:[244,240,231]},
     {d:180,len:L,hw:9.5,c1:[201,194,180],c2:[244,240,231]},{d:270,len:L*.7,hw:7,c1:[201,194,180],c2:[244,240,231]}];
-  const CARD=[38,44,49],SLOT_OF=[0,1,2,-1,-1,3];  /* N Aura, E Bitlane, S Kingston, W Kasador; the other two join on the wheel */
+  const CARD=[22,63,96],SLOT_OF=[0,1,2,-1,-1,3];  /* N Aura, E Bitlane, S Kingston, W Kasador; the other two join on the wheel */
   const bigSvg=$('svg',big),bigCn=$('.cn',bigSvg),bigPts=['n','e','s','w'].map(n=>$('.cn-'+n,bigSvg)),bigFade=$$('.rg,.hb,.cd,.hi',bigSvg);
   function measureCompass(){const sv=$('svg',tiles[1].__gw);if(!sv)return false;
     const r=sv.getBoundingClientRect(),sr=stage.getBoundingClientRect();if(!r.width)return false;
@@ -1034,7 +1034,8 @@ const bar=$('.in-bar');if(bar){const items=$$('.in-item'),cnt=$('[data-in-count]
     if(cnt)cnt.textContent=String(n)})}
 
 /* service nav: the pill glides to whatever you point at, then settles back on this page */
-$$('.svn').forEach(nav=>{const gl=glider(nav,'a','aria-current');if(!gl)return;const home=()=>gl.to(nav.querySelector('a[aria-current=page]'));
+$$('.svn').forEach(nav=>{const gl=glider(nav,'a','aria-current');if(!gl)return;const cur=nav.querySelector('a[aria-current=page]'),home=()=>gl.to(cur);gl.to(cur,true);
+  addEventListener('resize',()=>gl.to(cur,true));if(D.fonts&&D.fonts.ready)D.fonts.ready.then(()=>gl.to(cur,true));
   nav.addEventListener('pointerover',e=>{const a=e.target.closest('a');if(a)gl.to(a)});nav.addEventListener('pointerleave',home);nav.addEventListener('focusin',e=>{const a=e.target.closest('a');if(a)gl.to(a)});nav.addEventListener('focusout',home)});
 
 if(RM)return;

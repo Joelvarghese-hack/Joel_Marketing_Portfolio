@@ -56,7 +56,8 @@ const bar=$('.in-bar');if(bar){const items=$$('.in-item'),cnt=$('[data-in-count]
     if(cnt)cnt.textContent=String(n)})}
 
 /* service nav: the pill glides to whatever you point at, then settles back on this page */
-$$('.svn').forEach(nav=>{const gl=glider(nav,'a','aria-current');if(!gl)return;const home=()=>gl.to(nav.querySelector('a[aria-current=page]'));
+$$('.svn').forEach(nav=>{const gl=glider(nav,'a','aria-current');if(!gl)return;const cur=nav.querySelector('a[aria-current=page]'),home=()=>gl.to(cur);gl.to(cur,true);
+  addEventListener('resize',()=>gl.to(cur,true));if(D.fonts&&D.fonts.ready)D.fonts.ready.then(()=>gl.to(cur,true));
   nav.addEventListener('pointerover',e=>{const a=e.target.closest('a');if(a)gl.to(a)});nav.addEventListener('pointerleave',home);nav.addEventListener('focusin',e=>{const a=e.target.closest('a');if(a)gl.to(a)});nav.addEventListener('focusout',home)});
 
 if(RM)return;
