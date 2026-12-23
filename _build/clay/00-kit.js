@@ -33,15 +33,15 @@ const G=(parent,x=0,y=0,z=0)=>{const g=new T.Group();g.position.set(x,y,z);paren
 const M=(geo,mat,parent,x=0,y=0,z=0)=>{const m=new T.Mesh(geo,typeof mat==='string'?clay(mat):mat);m.castShadow=m.receiveShadow=true;m.position.set(x,y,z);parent&&parent.add(m);return m};
 const rod=(a,b,r,mat,parent)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),L=A.distanceTo(B),m=M(hand(new T.CylinderGeometry(r,r,L,14,1),0),mat,parent);m.position.copy(A).lerp(B,.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),B.clone().sub(A).normalize());return m};
 /* pictures: real work, printed on a slab */
-const load=new T.TextureLoader(),texs={};
-const tex=src=>{if(texs[src])return texs[src];const t=load.load(src);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return texs[src]=t};
+const load=new T.TextureLoader(),texs={};let GPU=null;
+const tex=src=>{if(texs[src])return texs[src];const t=load.load(src,q=>GPU&&GPU.initTexture(q));t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return texs[src]=t};
 /* rect = part of the picture, in its own pixels [x, y, w, h, picture width, picture height] */
 function decal(w,h,r,map,o={},rect){const g=new T.ShapeGeometry(rr(w,h,r),8),p=g.attributes.position,u=g.attributes.uv,q=rect?[rect[0]/rect[4],1-(rect[1]+rect[3])/rect[5],rect[2]/rect[4],rect[3]/rect[5]]:[0,0,1,1];
   for(let i=0;i<p.count;i++)u.setXY(i,q[0]+(p.getX(i)/w+.5)*q[2],q[1]+(p.getY(i)/h+.5)*q[3]);
   const m=new T.Mesh(g,o.live?new T.MeshBasicMaterial({map,toneMapped:false,transparent:!!o.fade,...(o.m||{})}):new T.MeshStandardMaterial({map,roughness:.8,transparent:!!o.fade,emissive:0xffffff,emissiveMap:map,emissiveIntensity:o.em===undefined?.22:o.em,...(o.m||{})}));m.receiveShadow=!o.live;return m}
 const print=(w,h,src,o={})=>{const d=o.d||.16,g=G();M(slabG(w+(o.b===undefined?.14:o.b),h+(o.b===undefined?.14:o.b),d,o.r||.12),o.c||'#fbf3e4',g);const f=decal(w,h,max(.02,(o.r||.12)-.05),typeof src==='string'?tex(src):src,o,o.rect);f.position.z=d/2+.006;g.add(f);g.face=f;return g};
 /* words drawn on a small canvas; redrawn once the web fonts are in */
-function paint(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const go=()=>{const x=c.getContext('2d');x.clearRect(0,0,w,h);draw(x,w,h);t.needsUpdate=true};go();document.fonts&&document.fonts.load('700 20px "Schibsted Grotesk"').then(()=>document.fonts.ready).then(go);return t}
+function paint(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const go=()=>{const x=c.getContext('2d');x.clearRect(0,0,w,h);draw(x,w,h);t.needsUpdate=true;GPU&&GPU.initTexture(t)};go();document.fonts&&document.fonts.load('700 20px "Schibsted Grotesk"').then(()=>document.fonts.ready).then(go);return t}
 const sans=(px,wt=700)=>`${wt} ${px}px "Schibsted Grotesk",system-ui,sans-serif`;
 /* a small clay person: body, head, two eyes, hair or a hat */
 function person(o={}){const g=G(),b=o.c||'#e1531e',s=o.skin||'#e8b98f';
@@ -77,14 +77,16 @@ const tint=(m,a,b,t)=>m.color.copy(a).lerp(b,t),col=h=>new T.Color(h);
 export async function start(o){
   MARKS=o.kind==='design-brand'?await fetch('media/clay/marks.json').then(r=>r.json()):null;
   const R=new T.WebGLRenderer({canvas:o.canvas,alpha:true,antialias:true,powerPreference:'high-performance'}),scene=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.5,120);
-  R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=1.06;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.localClippingEnabled=true;R.setClearColor(0,0);
+  R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=1.06;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;R.localClippingEnabled=true;R.setClearColor(0,0);GPU=R;
   const L={sky:new T.HemisphereLight('#eaf4ff','#d8b793',1.75),sun:new T.DirectionalLight('#fff1dd',2.25),fill:new T.DirectionalLight('#9fc7ff',.5),hand:new T.PointLight('#ffb27a',0,0,1.6)};
   L.sun.position.set(-5,9,8);L.fill.position.set(7,3,5);L.sun.castShadow=true;L.sun.shadow.bias=-.0006;L.sun.shadow.normalBias=.03;L.sun.shadow.radius=6;L.sun.shadow.intensity=.72;scene.add(L.sky,L.sun,L.sun.target,L.fill,L.hand);
   const K={T,scene,cam,L,R,calm:o.calm,tall:false};
-  let S=null,kind=null,vw=1,vh=1,dpr=1,slow=0,seen=0,boil=0;
+  let S=null,kind=null,vw=1,vh=1,dpr=1,slow=0,seen=0,boil=0,tick=0,hot=null;
   const shade=(s,n)=>{const c=L.sun.shadow.camera;c.left=c.bottom=-s;c.right=c.top=s;c.near=.5;c.far=40;c.updateProjectionMatrix();L.sun.shadow.mapSize.set(n,n);L.sun.shadow.map&&(L.sun.shadow.map.dispose(),L.sun.shadow.map=null)};
-  function build(tall){if(S){scene.remove(S.root)}K.tall=tall;K.root=G(scene);S=SCENES[o.kind](K);S.root=K.root;shade(S.shadow||8,tall?1024:2048)}
-  function size(w,h,tall){vw=w;vh=h;if(!S||K.tall!==tall)build(tall);dpr=min(devicePixelRatio||1,tall?2:1.75);R.setPixelRatio(dpr);R.setSize(w,h,false);cam.aspect=w/h;K.w=w;K.h=h}
+  function build(tall){if(S){scene.remove(S.root)}K.tall=tall;K.root=G(scene);S=SCENES[o.kind](K);S.root=K.root;shade(S.shadow||8,tall?1024:1280)}
+  function size(w,h,tall){vw=w;vh=h;if(!S||K.tall!==tall)build(tall);dpr=min(devicePixelRatio||1,tall?2:1.5);R.setPixelRatio(dpr);R.setSize(w,h,false);cam.aspect=w/h;K.w=w;K.h=h}
+  /* everything that turns up later is drawn once, very small, while the scene is still fading in: no hitch when it first appears */
+  function warm(){const h=[];scene.traverse(m=>{if(!m.visible){h.push(m);m.visible=true}m.isMesh&&(m.fc=m.frustumCulled,m.frustumCulled=false)});const w=new T.WebGLRenderTarget(8,8);R.shadowMap.needsUpdate=true;R.setRenderTarget(w);R.render(scene,cam);R.setRenderTarget(null);R.compile(scene,cam);w.dispose();h.forEach(m=>m.visible=false);scene.traverse(m=>{if(m.isMesh)m.frustumCulled=m.fc})}
   const v=new T.Vector3(),q=new T.Vector3(),d=new T.Vector3();
   function frame(t,now,dt,mx,my){const C=(K.tall&&S.tallCams)||S.cams,i=min(C.length-2,floor(t)),f=ss(clamp(t-i)),a=C[i],b=C[i+1],p=a.map((x,n)=>lerp(x,b[n],f));
     /* camera: angle around, angle up, what it looks at, and how wide and high the subject is; the words keep their side free */
@@ -93,7 +95,9 @@ export async function start(o){
     /* the light in your hand: on a sheet of air between the scene and the camera */
     v.set(mx,my,.5).unproject(cam).sub(cam.position).normalize();cam.getWorldDirection(d);q.set(p[2],p[3],p[4]);const near=S.near||2.6,s=(q.sub(cam.position).dot(d)-near)/v.dot(d);L.hand.position.copy(cam.position).addScaledVector(v,s);K.ray=v;K.hand=L.hand.position;
     if(!o.calm&&now>boil){boil=now+.17;BUMP.offset.set(Math.random()*.018,Math.random()*.018)}
-    S.update(t,o.calm?0:now,dt,mx,my);R.render(scene,cam);
+    S.update(t,o.calm?0:now,dt,mx,my);if(S!==hot){hot=S;warm();S.update(t,o.calm?0:now,dt,mx,my)}
+    /* shadows are redrawn on every second frame: nobody can tell, and it frees a third of the work */
+    if(o.calm||o.reduce||seen<4||(tick^=1))R.shadowMap.needsUpdate=true;R.render(scene,cam);
     /* slower machines get fewer pixels, never fewer objects */
-    if(++seen>20){slow=lerp(slow,dt,.06);if(slow>.032&&dpr>.9&&seen>70){dpr=max(.85,dpr*.82);R.setPixelRatio(dpr);R.setSize(vw,vh,false);slow=.02;seen=21}}}
+    if(++seen>20){slow=lerp(slow,dt,.06);if(slow>.023&&dpr>.9&&seen>60){dpr=max(.85,dpr*.82);R.setPixelRatio(dpr);R.setSize(vw,vh,false);slow=.016;seen=21}}}
   return{size,frame,K}}

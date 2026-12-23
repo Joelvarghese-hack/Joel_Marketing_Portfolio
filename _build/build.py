@@ -54,7 +54,7 @@ MOVED = {'services.html': 'skills.html', 'service-ux-web.html': 'skill-ux-web.ht
 def main():
     pages = {'index.html': b_home.build_home(b_misc.NOTES), 'portfolio.html': b_work.build_work()}
     # search summary for the preview host (ignored by browsers and search engines)
-    pages['index.html'] = pages['index.html'].replace('</title>', '</title>\n<meta name="claude:search" content="A personal portfolio website for a marketer and UX designer. Scroll scenes: a window that flies over a harbour, a fanned deck of skill cards, a ferry loop with a five-step boarding pass, plus a portfolio, case studies and skill pages. Like an illustrated scrolling portfolio.">', 1)
+    pages['index.html'] = pages['index.html'].replace('</title>', '</title>\n<meta name="claude:search" content="A personal portfolio website for a marketer and UX designer. Scroll scenes: a window that flies over a harbour, a stack of skill cards that open like books, a clay ferry ride that stops at five docks, plus a portfolio, case studies and six skill pages with clay 3D scenes. Like an illustrated scrolling portfolio.">', 1)
     pages.update(b_work.build_cases())
     pages.update(b_svc.build_services())
     pages.update(b_misc.build_misc())
