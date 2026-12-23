@@ -11,7 +11,7 @@ SCENES['design-brand']=K=>{const {root,tall}=K,tb=G(root),rim=new T.MeshStandard
     const [src,w,hh,rect,bc]=s.type,t=print(w,hh,src,{c:'#fbf3e4',rect,em:.35,r:.14});g.add(t);const k=print(s.work[1],s.work[2],s.work[0],{c:'#fbf3e4',em:.35,r:.14});g.add(k);return{h,g,L,c,t,k,s,hh}});
   const T0=['#efe2cb','#6b4d2a','#fe4436','#ffa52e'].map(col);
   return{shadow:8.5,near:3.2,cams:[[0,27,0,.2,0,12.6,8.2],[-7,12,0,1.5,2.4,7.6,5.6],[8,12,0,1.5,2.4,7.8,5.6],[-7,12,0,1.5,2.4,7.8,5.6]],
-    tallCams:[[0,30,0,.2,0,11.6,9],[-7,13,0,1.45,2.6,5.7,5.4],[8,13,0,1.45,2.6,5.9,5.4],[-7,13,0,1.45,2.6,5.9,5.4]],
+    tallCams:[[0,30,0,.2,0,11.6,9],[-7,13,0,1.12,2.6,5.7,6.3],[8,13,0,1.12,2.6,5.9,6.3],[-7,13,0,1.12,2.6,5.9,6.3]],
     update(t,now){const i=min(2,floor(t)),idle=(1-ramp(t,0,.75));tint(rim,T0[i],T0[i+1],ramp(t,i+.2,i+.85));
       /* 0 to 1 stays on the first brand; after that every stop is a third of a turn */
       tb.rotation.y=-max(0,lerp(0,1,0)+(t<1?0:(t<2?ss(clamp((t-1.04)/.86)):1+ss(clamp((t-2.04)/.86)))))*TAU/3+idle*(.5+sin(now*.35)*.55);

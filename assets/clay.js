@@ -84,22 +84,22 @@ export async function start(o){
   let S=null,kind=null,vw=1,vh=1,dpr=1,slow=0,seen=0,boil=0,tick=0,hot=null;
   const shade=(s,n)=>{const c=L.sun.shadow.camera;c.left=c.bottom=-s;c.right=c.top=s;c.near=.5;c.far=40;c.updateProjectionMatrix();L.sun.shadow.mapSize.set(n,n);L.sun.shadow.map&&(L.sun.shadow.map.dispose(),L.sun.shadow.map=null)};
   function build(tall){if(S){scene.remove(S.root)}K.tall=tall;K.root=G(scene);S=SCENES[o.kind](K);S.root=K.root;shade(S.shadow||8,tall?1024:1280)}
-  function size(w,h,tall){vw=w;vh=h;if(!S||K.tall!==tall)build(tall);dpr=min(devicePixelRatio||1,tall?2:1.5);R.setPixelRatio(dpr);R.setSize(w,h,false);cam.aspect=w/h;K.w=w;K.h=h}
+  function size(w,h,tall,foot){vw=w;vh=h;K.foot=foot||.57;K.head=Math.min(.14,70/h);if(!S||K.tall!==tall)build(tall);dpr=min(devicePixelRatio||1,tall?2:1.5);R.setPixelRatio(dpr);R.setSize(w,h,false);cam.aspect=w/h;K.w=w;K.h=h}
   /* everything that turns up later is drawn once, very small, while the scene is still fading in: no hitch when it first appears */
   function warm(){const h=[];scene.traverse(m=>{if(!m.visible){h.push(m);m.visible=true}m.isMesh&&(m.fc=m.frustumCulled,m.frustumCulled=false)});const w=new T.WebGLRenderTarget(8,8);R.shadowMap.needsUpdate=true;R.setRenderTarget(w);R.render(scene,cam);R.setRenderTarget(null);R.compile(scene,cam);w.dispose();h.forEach(m=>m.visible=false);scene.traverse(m=>{if(m.isMesh)m.frustumCulled=m.fc})}
   const v=new T.Vector3(),q=new T.Vector3(),d=new T.Vector3();
   function frame(t,now,dt,mx,my){const C=(K.tall&&S.tallCams)||S.cams,i=min(C.length-2,floor(t)),f=ss(clamp(t-i)),a=C[i],b=C[i+1],p=a.map((x,n)=>lerp(x,b[n],f));
     /* camera: angle around, angle up, what it looks at, and how wide and high the subject is; the words keep their side free */
-    const az=(p[0]+mx*4.5)*PI/180,el=(p[1]-my*3)*PI/180,A=K.tall?{x:.5,y:.335,w:.96,h:.5}:{x:.695,y:.5,w:.58,h:.74},tn=Math.tan(cam.fov*PI/360),dist=max(p[6]/2/(tn*A.h),p[5]/2/(tn*cam.aspect*A.w));
+    const az=(p[0]+mx*4.5)*PI/180,el=(p[1]-my*3)*PI/180,A=K.tall?{x:.5,y:(K.head+K.foot)/2+.005,w:.96,h:K.foot-K.head+.015}:{x:.695,y:.5,w:.58,h:.74},tn=Math.tan(cam.fov*PI/360),dist=max(p[6]/2/(tn*A.h),p[5]/2/(tn*cam.aspect*A.w));
     cam.position.set(p[2]+dist*sin(az)*cos(el),p[3]+dist*sin(el),p[4]+dist*cos(az)*cos(el));cam.lookAt(p[2],p[3],p[4]);cam.setViewOffset(vw,vh,(.5-A.x)*vw,(.5-A.y)*vh,vw,vh);cam.updateMatrixWorld();
     /* the light in your hand: on a sheet of air between the scene and the camera */
     v.set(mx,my,.5).unproject(cam).sub(cam.position).normalize();cam.getWorldDirection(d);q.set(p[2],p[3],p[4]);const near=S.near||2.6,s=(q.sub(cam.position).dot(d)-near)/v.dot(d);L.hand.position.copy(cam.position).addScaledVector(v,s);K.ray=v;K.hand=L.hand.position;
     if(!o.calm&&now>boil){boil=now+.17;BUMP.offset.set(Math.random()*.018,Math.random()*.018)}
     S.update(t,o.calm?0:now,dt,mx,my);if(S!==hot){hot=S;warm();S.update(t,o.calm?0:now,dt,mx,my)}
+    /* slower machines get fewer pixels, never fewer objects. This happens before the drawing, because resizing wipes the canvas */
+    if(++seen>20){slow=lerp(slow,dt,.06);if(slow>.023&&dpr>.9&&seen>60){dpr=max(.85,dpr*.82);R.setPixelRatio(dpr);R.setSize(vw,vh,false);slow=.016;seen=21}}
     /* shadows are redrawn on every second frame: nobody can tell, and it frees a third of the work */
-    if(o.calm||o.reduce||seen<4||(tick^=1))R.shadowMap.needsUpdate=true;R.render(scene,cam);
-    /* slower machines get fewer pixels, never fewer objects */
-    if(++seen>20){slow=lerp(slow,dt,.06);if(slow>.023&&dpr>.9&&seen>60){dpr=max(.85,dpr*.82);R.setPixelRatio(dpr);R.setSize(vw,vh,false);slow=.016;seen=21}}}
+    if(o.calm||o.reduce||seen<4||(tick^=1))R.shadowMap.needsUpdate=true;R.render(scene,cam);}
   return{size,frame,K}}
 
 /* UX & web: a real page (Aura Films) laid out in clay, given its words, then its pictures, then rolled into the finished website */
@@ -125,7 +125,7 @@ SCENES['ux-web']=K=>{const {root,tall}=K;
   const ph=tall?[phone('media/cases/bitlane/site-phone.webp',2.5,2.6)]:[phone('media/cases/aura/site-phone.webp',1.75,3.7),phone('media/cases/bitlane/site-phone.webp',1.6,-3.9)];
   const cA=col(base),cB=col(B.bg);bm.emissive.set(B.bg);bm.emissiveIntensity=0;const cl=new T.Vector3();
   return{shadow:tall?6.5:7.5,near:2.4,cams:[[-24,16,.1,0,.6,11.6,8.2],[-15,24,0,0,.2,10.6,7.4],[13,13,0,0,.1,10.2,7],[-11,15,0,0,.3,10.8,7.6],[7,5,.1,-.1,.3,11.8,7.9]],
-    tallCams:[[-22,10,0,0,.4,5.2,9.4],[-20,16,0,0,.2,4.7,8.9],[16,9,0,0,.1,4.5,8.7],[-14,12,0,0,.3,4.7,8.9],[8,4,.5,0,.2,6.3,9]],
+    tallCams:[[-22,10,0,0,.4,5.2,9.4],[-20,16,0,0,.2,4.7,8.9],[16,9,0,0,.1,4.5,8.7],[-14,12,0,0,.3,4.7,8.9],[8,4,.42,-.4,.2,6.5,9.8]],
     update(t,now){const bk=ramp(t,1.05,1.75);tint(bm,cA,cB,bk);bm.emissiveIntensity=.52*bk;st.rotation.z=sin(now*.5)*.008;
       for(const o of bits){const i=o.i,n=bits.length,k=spring(t,.08+i/n*.5,.52+i/n*.48),f=far[i],bob=(1-k)*sin(now*1.1+i*1.7)*.12;
         place(o.g,[f[0],f[1]+bob,f[2],f[3]+bob*.6,f[4],f[5]],[o.cx,o.cy,0,0,0,0],k);
@@ -148,7 +148,7 @@ SCENES['design-brand']=K=>{const {root,tall}=K,tb=G(root),rim=new T.MeshStandard
     const [src,w,hh,rect,bc]=s.type,t=print(w,hh,src,{c:'#fbf3e4',rect,em:.35,r:.14});g.add(t);const k=print(s.work[1],s.work[2],s.work[0],{c:'#fbf3e4',em:.35,r:.14});g.add(k);return{h,g,L,c,t,k,s,hh}});
   const T0=['#efe2cb','#6b4d2a','#fe4436','#ffa52e'].map(col);
   return{shadow:8.5,near:3.2,cams:[[0,27,0,.2,0,12.6,8.2],[-7,12,0,1.5,2.4,7.6,5.6],[8,12,0,1.5,2.4,7.8,5.6],[-7,12,0,1.5,2.4,7.8,5.6]],
-    tallCams:[[0,30,0,.2,0,11.6,9],[-7,13,0,1.45,2.6,5.7,5.4],[8,13,0,1.45,2.6,5.9,5.4],[-7,13,0,1.45,2.6,5.9,5.4]],
+    tallCams:[[0,30,0,.2,0,11.6,9],[-7,13,0,1.12,2.6,5.7,6.3],[8,13,0,1.12,2.6,5.9,6.3],[-7,13,0,1.12,2.6,5.9,6.3]],
     update(t,now){const i=min(2,floor(t)),idle=(1-ramp(t,0,.75));tint(rim,T0[i],T0[i+1],ramp(t,i+.2,i+.85));
       /* 0 to 1 stays on the first brand; after that every stop is a third of a turn */
       tb.rotation.y=-max(0,lerp(0,1,0)+(t<1?0:(t<2?ss(clamp((t-1.04)/.86)):1+ss(clamp((t-2.04)/.86)))))*TAU/3+idle*(.5+sin(now*.35)*.55);
@@ -177,7 +177,7 @@ SCENES['social-content']=K=>{const {root,tall}=K,S='media/cases/sandy-pines/post
   const heartG=(()=>{const s=new T.Shape();s.moveTo(0,-.3);s.bezierCurveTo(-.5,.02,-.34,.36,-.14,.32);s.bezierCurveTo(-.04,.3,0,.2,0,.16);s.bezierCurveTo(0,.2,.04,.3,.14,.32);s.bezierCurveTo(.34,.36,.5,.02,0,-.3);const g=new T.ExtrudeGeometry(s,{depth:.08,bevelThickness:.05,bevelSize:.05,bevelSegments:4});g.translate(0,0,-.04);return hand(g,.004)})();
   const hearts=[1,3,4,6,7].map(i=>({m:M(heartG,'#e1531e',root),at:i}));
   const p=new T.Vector3(),q=new T.Vector3();
-  return{shadow:8.5,near:3,cams:[[-22,3,0,3,0,9.6,9.4],[-9,2,.1,3.55,.3,8,7],[9,9,0,2.5,1.4,10,7.3],[-6,5,0,2.6,1.9,9.6,7.1]],tallCams:[[-22,4,0,3,0,8.8,9.2],[-9,3,0,3.05,.2,7.4,8.4],[8,10,0,2.5,1.4,9.4,8.2],[-5,5,0,2.6,1.9,9.2,8]],
+  return{shadow:8.5,near:3,cams:[[-22,3,0,3,0,9.6,9.4],[-9,2,.1,3.55,.3,8,7],[9,9,0,2.5,1.4,10,7.3],[-6,5,0,2.6,1.9,9.6,7.1]],tallCams:[[-22,4,0,3,0,8.8,9.2],[-9,3,0,2.85,.2,7.4,9],[8,10,0,2.5,1.4,9.4,8.2],[-5,5,0,2.6,1.9,9.2,8]],
     update(t,now){const turn=now*.13+t*.9;wh.rotation.z=turn;bulb.rotation.z=-turn;const b1=ramp(t,.55,1);bulb.scale.setScalar(1+.28*b1*(1-ramp(t,1.2,1.7))+sin(now*2.4)*.02);
       spokes.forEach((s,i)=>{const k=ramp(t,.3+i*.06,.6+i*.06)*(1-ramp(t,1.25,1.7)),r=((now*.35+i*.37)%1);s.L.position.set(cos(s.a)*R0*(.22+.72*r),sin(s.a)*R0*(.22+.72*r),.5);s.L.scale.setScalar(max(.001,(.25+.75*k)*sin(r*PI)))});
       const dn=ramp(t,1.1,1.8);st.position.z=0;const back=dn;fr.position.z=-2.6*back;fr.position.y=3.9;const up=spring(t,1.12,1.86);cal.position.set(0,lerp(-6.4,2.5,ramp(t,1.1,1.7)),2.1);cal.rotation.x=lerp(-.9,-.07,up);cal.visible=t>1.08;st.children.forEach(o=>{if(o!==cal&&o!==fr){o.position.z=(o.z0===undefined?(o.z0=o.position.z):o.z0)-2.6*back}});

@@ -712,12 +712,15 @@ new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on){load();measure();if(
    follows the cursor; assets/clay.js (built from _build/clay) builds and draws the objects. Without WebGL a still picture takes its place. */
 (window.__scenes=window.__scenes||[]).push(function(JV){
   const {clamp,ss,$,$$,reduce,calm,fine}=JV,W=window,root=$('.clay');if(!root)return;
-  const stage=$('.clay-stage',root),cv=$('.clay-cv',root),caps=$$('.clay-cap',root),tabs=$$('.clay-tabs button',root),N=caps.length,STEP=.62;
+  const stage=$('.clay-stage',root),cv=$('.clay-cv',root),box=$('.clay-w',root),caps=$$('.clay-cap',root),tabs=$$('.clay-tabs button',root),N=caps.length,STEP=.62;
   const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),BG=root.dataset.bg.split(' ').map(hex),TH=root.dataset.th.split(' ');
   root.classList.add('live');
-  let vw=1,vh=1,tall=false,view=null,t=0,on=false,raf=0,last=0,cur=-1,px=0,py=0,mx=0,my=0,hot=0;
+  let vw=1,vh=1,tall=false,view=null,t=0,on=false,raf=0,last=0,cur=-1,foot=0,px=0,py=0,mx=0,my=0,hot=0;
   const where=()=>clamp(-root.getBoundingClientRect().top/vh/STEP,0,N-1);
-  function measure(){vw=stage.clientWidth;vh=stage.clientHeight;tall=vw<820||vw/vh<1;root.classList.toggle('tall',tall);root.style.height=((N-1)*STEP+1.12)*vh+'px';view&&view.size(vw,vh,tall)}
+  function measure(){vw=stage.clientWidth;vh=stage.clientHeight;tall=vw<820||vw/vh<1;root.classList.toggle('tall',tall);
+    /* phones: the words take the room they need at the bottom, and the scene fits whatever is left above them */
+    if(tall){root.style.setProperty('--cap',Math.max(...caps.map(c=>c.offsetHeight))+4+'px');foot=box.offsetTop;root.style.setProperty('--foot',foot+'px')}
+    root.style.height=((N-1)*STEP+1.12)*vh+'px';view&&view.size(vw,vh,tall,foot/vh)}
   function words(){const k=Math.round(t),i=Math.min(N-2,Math.floor(t)),f=ss(clamp(t-i,0,1));
     stage.style.backgroundColor=`rgb(${BG[i].map((a,n)=>Math.round(a+(BG[i+1][n]-a)*f))})`;
     caps.forEach((c,n)=>{const d=t-n,o=1-clamp((Math.abs(d)-.16)/.24,0,1);if(c._o===o&&o===0)return;c._o=o;c.style.opacity=o.toFixed(3);c.style.transform=`translate3d(0,${(-d*(tall?26:54)).toFixed(1)}px,0)`;c.style.pointerEvents=o>.6?'auto':'none'});
@@ -734,7 +737,7 @@ new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on){load();measure();if(
   root.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||!calm){px=e.clientX/vw*2-1;py=1-e.clientY/vh*2}},{passive:true});
   new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on&&!raf){last=performance.now();raf=requestAnimationFrame(loop)}},{rootMargin:'80px 0px'}).observe(root);
   let rw=0;W.addEventListener('resize',()=>{if(W.innerWidth===rw&&!fine)return;rw=W.innerWidth;measure()});
-  rw=W.innerWidth;measure();t=where();words();
+  rw=W.innerWidth;measure();t=where();words();document.fonts&&document.fonts.ready.then(measure);
   const fail=()=>root.classList.add('nogl');
   let ok=false;try{const c=document.createElement('canvas');ok=!!(c.getContext('webgl2'))}catch(e){}
   if(!ok)fail();else import(new URL('assets/clay.js',document.baseURI).href).then(m=>m.start({kind:root.dataset.sk,canvas:cv,calm,reduce})).then(v=>{view=v;W.__clay=v;measure();cv.classList.add('in')}).catch(e=>{console.warn('clay scene:',e);fail()});

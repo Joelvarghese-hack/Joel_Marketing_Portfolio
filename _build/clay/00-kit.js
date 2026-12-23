@@ -84,20 +84,20 @@ export async function start(o){
   let S=null,kind=null,vw=1,vh=1,dpr=1,slow=0,seen=0,boil=0,tick=0,hot=null;
   const shade=(s,n)=>{const c=L.sun.shadow.camera;c.left=c.bottom=-s;c.right=c.top=s;c.near=.5;c.far=40;c.updateProjectionMatrix();L.sun.shadow.mapSize.set(n,n);L.sun.shadow.map&&(L.sun.shadow.map.dispose(),L.sun.shadow.map=null)};
   function build(tall){if(S){scene.remove(S.root)}K.tall=tall;K.root=G(scene);S=SCENES[o.kind](K);S.root=K.root;shade(S.shadow||8,tall?1024:1280)}
-  function size(w,h,tall){vw=w;vh=h;if(!S||K.tall!==tall)build(tall);dpr=min(devicePixelRatio||1,tall?2:1.5);R.setPixelRatio(dpr);R.setSize(w,h,false);cam.aspect=w/h;K.w=w;K.h=h}
+  function size(w,h,tall,foot){vw=w;vh=h;K.foot=foot||.57;K.head=Math.min(.14,70/h);if(!S||K.tall!==tall)build(tall);dpr=min(devicePixelRatio||1,tall?2:1.5);R.setPixelRatio(dpr);R.setSize(w,h,false);cam.aspect=w/h;K.w=w;K.h=h}
   /* everything that turns up later is drawn once, very small, while the scene is still fading in: no hitch when it first appears */
   function warm(){const h=[];scene.traverse(m=>{if(!m.visible){h.push(m);m.visible=true}m.isMesh&&(m.fc=m.frustumCulled,m.frustumCulled=false)});const w=new T.WebGLRenderTarget(8,8);R.shadowMap.needsUpdate=true;R.setRenderTarget(w);R.render(scene,cam);R.setRenderTarget(null);R.compile(scene,cam);w.dispose();h.forEach(m=>m.visible=false);scene.traverse(m=>{if(m.isMesh)m.frustumCulled=m.fc})}
   const v=new T.Vector3(),q=new T.Vector3(),d=new T.Vector3();
   function frame(t,now,dt,mx,my){const C=(K.tall&&S.tallCams)||S.cams,i=min(C.length-2,floor(t)),f=ss(clamp(t-i)),a=C[i],b=C[i+1],p=a.map((x,n)=>lerp(x,b[n],f));
     /* camera: angle around, angle up, what it looks at, and how wide and high the subject is; the words keep their side free */
-    const az=(p[0]+mx*4.5)*PI/180,el=(p[1]-my*3)*PI/180,A=K.tall?{x:.5,y:.335,w:.96,h:.5}:{x:.695,y:.5,w:.58,h:.74},tn=Math.tan(cam.fov*PI/360),dist=max(p[6]/2/(tn*A.h),p[5]/2/(tn*cam.aspect*A.w));
+    const az=(p[0]+mx*4.5)*PI/180,el=(p[1]-my*3)*PI/180,A=K.tall?{x:.5,y:(K.head+K.foot)/2+.005,w:.96,h:K.foot-K.head+.015}:{x:.695,y:.5,w:.58,h:.74},tn=Math.tan(cam.fov*PI/360),dist=max(p[6]/2/(tn*A.h),p[5]/2/(tn*cam.aspect*A.w));
     cam.position.set(p[2]+dist*sin(az)*cos(el),p[3]+dist*sin(el),p[4]+dist*cos(az)*cos(el));cam.lookAt(p[2],p[3],p[4]);cam.setViewOffset(vw,vh,(.5-A.x)*vw,(.5-A.y)*vh,vw,vh);cam.updateMatrixWorld();
     /* the light in your hand: on a sheet of air between the scene and the camera */
     v.set(mx,my,.5).unproject(cam).sub(cam.position).normalize();cam.getWorldDirection(d);q.set(p[2],p[3],p[4]);const near=S.near||2.6,s=(q.sub(cam.position).dot(d)-near)/v.dot(d);L.hand.position.copy(cam.position).addScaledVector(v,s);K.ray=v;K.hand=L.hand.position;
     if(!o.calm&&now>boil){boil=now+.17;BUMP.offset.set(Math.random()*.018,Math.random()*.018)}
     S.update(t,o.calm?0:now,dt,mx,my);if(S!==hot){hot=S;warm();S.update(t,o.calm?0:now,dt,mx,my)}
+    /* slower machines get fewer pixels, never fewer objects. This happens before the drawing, because resizing wipes the canvas */
+    if(++seen>20){slow=lerp(slow,dt,.06);if(slow>.023&&dpr>.9&&seen>60){dpr=max(.85,dpr*.82);R.setPixelRatio(dpr);R.setSize(vw,vh,false);slow=.016;seen=21}}
     /* shadows are redrawn on every second frame: nobody can tell, and it frees a third of the work */
-    if(o.calm||o.reduce||seen<4||(tick^=1))R.shadowMap.needsUpdate=true;R.render(scene,cam);
-    /* slower machines get fewer pixels, never fewer objects */
-    if(++seen>20){slow=lerp(slow,dt,.06);if(slow>.023&&dpr>.9&&seen>60){dpr=max(.85,dpr*.82);R.setPixelRatio(dpr);R.setSize(vw,vh,false);slow=.016;seen=21}}}
+    if(o.calm||o.reduce||seen<4||(tick^=1))R.shadowMap.needsUpdate=true;R.render(scene,cam);}
   return{size,frame,K}}

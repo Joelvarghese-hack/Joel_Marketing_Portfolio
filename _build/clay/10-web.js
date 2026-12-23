@@ -21,7 +21,7 @@ SCENES['ux-web']=K=>{const {root,tall}=K;
   const ph=tall?[phone('media/cases/bitlane/site-phone.webp',2.5,2.6)]:[phone('media/cases/aura/site-phone.webp',1.75,3.7),phone('media/cases/bitlane/site-phone.webp',1.6,-3.9)];
   const cA=col(base),cB=col(B.bg);bm.emissive.set(B.bg);bm.emissiveIntensity=0;const cl=new T.Vector3();
   return{shadow:tall?6.5:7.5,near:2.4,cams:[[-24,16,.1,0,.6,11.6,8.2],[-15,24,0,0,.2,10.6,7.4],[13,13,0,0,.1,10.2,7],[-11,15,0,0,.3,10.8,7.6],[7,5,.1,-.1,.3,11.8,7.9]],
-    tallCams:[[-22,10,0,0,.4,5.2,9.4],[-20,16,0,0,.2,4.7,8.9],[16,9,0,0,.1,4.5,8.7],[-14,12,0,0,.3,4.7,8.9],[8,4,.5,0,.2,6.3,9]],
+    tallCams:[[-22,10,0,0,.4,5.2,9.4],[-20,16,0,0,.2,4.7,8.9],[16,9,0,0,.1,4.5,8.7],[-14,12,0,0,.3,4.7,8.9],[8,4,.42,-.4,.2,6.5,9.8]],
     update(t,now){const bk=ramp(t,1.05,1.75);tint(bm,cA,cB,bk);bm.emissiveIntensity=.52*bk;st.rotation.z=sin(now*.5)*.008;
       for(const o of bits){const i=o.i,n=bits.length,k=spring(t,.08+i/n*.5,.52+i/n*.48),f=far[i],bob=(1-k)*sin(now*1.1+i*1.7)*.12;
         place(o.g,[f[0],f[1]+bob,f[2],f[3]+bob*.6,f[4],f[5]],[o.cx,o.cy,0,0,0,0],k);
