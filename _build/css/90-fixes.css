@@ -34,12 +34,15 @@ body.menu-open .nav-b{opacity:0}
 .cs-win-bar span{font-size:12px;letter-spacing:.02em}
 .cs-cap{font:500 16px/1.45 var(--f-sans);letter-spacing:0;text-transform:none;color:var(--body)}
 .cs-gl{padding:0 var(--gutter) clamp(56px,6vw,88px)}
-.cs-gl dl{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.cs-gl dl>div{padding:26px 24px 30px;border-radius:18px;background:var(--sheet,#fff);box-shadow:0 0 0 1px #0b243814}
-.cs-gl dt{font:700 22px/1.1 var(--f-sans);letter-spacing:-.02em;color:var(--buoy-ink,var(--buoy))}
-.cs-gl dd{margin:12px 0 0;font-size:17px;line-height:1.55;color:var(--night)}
-@media (max-width:1040px){.cs-gl dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.cs-gl dl{grid-template-columns:minmax(0,1fr)}}
+.cs-gl dl{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:repeat(3,auto);column-gap:clamp(32px,5vw,84px);padding:clamp(26px,3.4vw,52px);border-radius:24px;background:var(--sheet,#fff);box-shadow:0 0 0 1px #0b243814}
+.cs-gl dl>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:6px 22px;align-items:baseline;padding:20px 0;border-top:1px solid #0b24381a}
+.cs-gl dl>div:nth-child(2){padding-top:0;border-top:0}.cs-gl dl>div:last-child{padding-bottom:0}
+.cs-gl dt{font:600 18px/1.5 var(--f-sans);color:var(--buoy-ink,var(--buoy))}
+.cs-gl dd{margin:0;font-size:18px;line-height:1.55;color:var(--night);text-wrap:pretty}
+.cs-gl dl>div:first-child{grid-row:1/4;display:block;padding:0;border:0}
+.cs-gl dl>div:first-child dd{margin-top:12px;font:600 clamp(25px,2.35vw,36px)/1.2 var(--f-sans);letter-spacing:-.022em;text-wrap:balance}
+@media (max-width:940px){.cs-gl dl{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.cs-gl dl>div:first-child{grid-row:auto;padding-bottom:26px}.cs-gl dl>div:nth-child(2){padding-top:20px;border-top:1px solid #0b24381a}}
+@media (max-width:560px){.cs-gl dl>div{grid-template-columns:minmax(0,1fr);gap:2px}}
 .cs-nums{padding:clamp(48px,5.4vw,80px) var(--gutter)}
 .cs-nums ul{margin-top:0;gap:clamp(24px,3.6vw,60px)}
 .cs-nums b{font-size:clamp(44px,4.7vw,70px);line-height:1;letter-spacing:-.04em;white-space:nowrap}
@@ -100,7 +103,8 @@ body.menu-open .nav-b{opacity:0}
 .tagpill{font:600 14px/1 var(--f-sans);letter-spacing:0;text-transform:none;padding:6px 11px}
 @media (max-width:600px){.pill{font-size:12.5px;letter-spacing:.03em}}
 .pf-note .tagpill{color:var(--stone);box-shadow:inset 0 0 0 1px #f4f0e766}
-@media (min-width:1180px){.dd-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.dd-l{display:block;padding-top:12px;margin-top:4px;border-top:1px solid #f1ece11f;font-size:16.5px;line-height:1.5;color:#f1ece1d9}.dd-l b{display:block;margin-bottom:2px;font-weight:600;color:#fff}.dd-l+.dd-l{margin-top:0}
+.dg .t.b{font-size:23px}
 @media (max-width:760px){.scrl{width:46px;height:46px}}
 /* ---- skill films: four steps you can read while the camera moves */
 /* ---- sideways skill cards: each one stops dead centre */

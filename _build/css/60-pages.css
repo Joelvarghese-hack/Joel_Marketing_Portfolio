@@ -486,7 +486,7 @@
 .rc-i{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#e1531e1c;color:var(--buoy-ink)}
 .rc-mail .rc-i{width:clamp(44px,6.4cqw,82px);height:clamp(44px,6.4cqw,82px);border-radius:clamp(13px,1.9cqw,24px);background:var(--buoy-fill);color:#fff;transition:background .3s}.rc-mail:hover .rc-i{background:#0b243859}
 .ic{display:block;width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.ic .f{fill:currentColor;stroke:none}
-.rc-t{min-width:0;font:700 clamp(17px,5.35cqw,68px)/1.05 var(--f-sans);letter-spacing:-.04em}
+.rc-t{min-width:0;font:700 clamp(17px,5.2cqw,66px)/1.05 var(--f-sans);letter-spacing:-.018em}
 .rc ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
 .rc-a{display:flex;align-items:center;gap:16px;height:100%;padding:18px 20px;border-radius:22px;background:var(--page);box-shadow:inset 0 0 0 1.5px #0b24381a;color:var(--night);transition:box-shadow .25s}
 .rc-a:hover{box-shadow:inset 0 0 0 2px var(--buoy)}

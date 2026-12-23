@@ -88,6 +88,7 @@ CASES = [  # (slug, short name): order used in menus, "next" links and the foote
     ('sandy-pines', 'Sandy Pines Wildlife'),
     ('kasador', 'Kasador'),
     ('design', 'Design work'),
+    ('nightwood-theatre', 'Nightwood Theatre'),
     ('kingston-transit', 'Kingston Transit'),
 ]
 TOOLS = ['Figma', 'Miro', 'Photoshop', 'Premiere Pro', 'Canva', 'CapCut', 'Claude', 'Claude Code', 'Gemini', 'Hootsuite']

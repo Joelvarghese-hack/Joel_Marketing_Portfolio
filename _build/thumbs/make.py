@@ -23,11 +23,11 @@ body:before{content:"";position:absolute;inset:0;background:radial-gradient(90% 
 
 
 def tile(src, w, h, pos='top'):
-    return f'<div style="width:{w}px;height:{h}px"><img src="file://{M / src}" style="object-position:{pos}"></div>'
+    return f'<div style="width:{w}px;height:{h}px"><img src="{(M / src).as_uri()}" style="object-position:{pos}"></div>'
 
 
 def win(src):
-    return f'<div style="width:1360px;height:894px"><div class="bar"><i></i><i></i><i></i></div><img src="file://{M / src}" style="height:850px"></div>'
+    return f'<div style="width:1360px;height:894px"><div class="bar"><i></i><i></i><i></i></div><img src="{(M / src).as_uri()}" style="height:850px"></div>'
 
 
 slide = lambda s, pos='top': tile(s, 1360, 765, pos)
@@ -60,9 +60,12 @@ T = {  # key: (category, logo file or name, art)
     'church': ('design', 'Prayer meetings', posters(DS + 'church-2.webp', DS + 'church-1.webp')),
     'invites': ('design', 'Save the date', posters(DS + 'invite-1.webp', DS + 'invite-2.webp', DS + 'invite-4.webp')),
     'dmc': ('design', 'DMC T-shirt', slide('extras/dmc-thumb.webp', 'center')),
-    'aeternum': ('design', 'Aeternum', slide('extras/aeternum-thumb.webp')),
+    'aeternum': ('design', 'Aeternum', slides(DS + 'aeternum-1.webp', DS + 'aeternum-2.webp', DS + 'aeternum-4.webp')),
+    'nightwood': ('arts', 'Nightwood Theatre', win('nightwood/wire-show.webp')),
+    'pitch-night': ('design', 'Innovate for Impact', squares('pitch-night/email.webp', 'pitch-night/linkedin.webp', 'pitch-night/instagram.webp')),
+    'posters': ('design', 'Two posters', tile(DS + 'health-poster.webp', 560, 746) + tile(DS + 'brew-display.webp', 900, 600)),
 }
 for k, (cat, lab, art) in T.items():
     logo, name = lab if isinstance(lab, tuple) else (None, lab) if isinstance(lab, str) else (lab, '')
-    lb = (f'<img src="file://{logo}">' if logo else '') + (f'<b>{name}</b>' if name else '')
-    (H / f'{k}.html').write_text(f'<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="{FONT}"><style>:root{{--c:{CAT[cat]}}}{CSS}</style><div class="lab">{lb}</div><div class="art">{art}</div>')
+    lb = (f'<img src="{Path(logo).as_uri()}">' if logo else '') + (f'<b>{name}</b>' if name else '')
+    (H / f'{k}.html').write_text(f'<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="{FONT}"><style>:root{{--c:{CAT[cat]}}}{CSS}</style><div class="lab">{lb}</div><div class="art">{art}</div>', encoding='utf-8')

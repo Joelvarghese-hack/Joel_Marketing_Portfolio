@@ -110,6 +110,19 @@ def dg_bitlane():
     return svg('0 0 1000 160', ''.join(b), 'Timeline: first build on June 12, 2026, a black redesign on July 11, rounds of polish from July 12 to 29, a content refresh on August 3, and a motion pass from September 28 to October 28.')
 
 
+def dg_nightwood():
+    t = lambda x, y, w, l, c='', lc='t b': bx(x, y, w, 58, l, '', c, lc)
+    top = ['About', 'Shows', 'Tickets', 'Support', 'Contact']
+    b = [g(0, t(300, 0, 160, 'Home', 'o', 't b w'))]
+    b.append(g(1, ''.join(f'<path class="ln s" d="M380 58V88H{70 + i * 155}V118"/>' for i in range(5))))
+    b.append(g(2, ''.join(t(i * 155, 118, 140, l, 'o' if l == 'Shows' else '', 't b w' if l == 'Shows' else 't b') for i, l in enumerate(top))))
+    b.append(g(3, ''.join(f'<path class="ln s" d="M225 176V206H{x}V236"/>' for x in (110, 350, 610))))
+    b.append(g(4, t(0, 236, 220, 'Current season', 'o', 't b w') + t(250, 236, 200, 'Upcoming') + t(480, 236, 260, 'Past productions')))
+    b.append(g(5, ''.join(f'<path class="ln s" d="M110 294V324H{70 + i * 155}V354"/>' for i in range(3))))
+    b.append(g(6, ''.join(t(i * 155, 354, 140, f'Show {i + 1}') for i in range(3))))
+    return svg('0 0 760 414', ''.join(b), 'Site map: Home leads to About, Shows, Tickets, Support and Contact. Shows opens to Current season, Upcoming and Past productions. Current season opens to each show.')
+
+
 # ---------------------------------------------------------------- figures
 # ('img'|'wide', src, alt, w, h, cap) · ('win', src, alt, w, h, url, cap[, 'wide']) · ('vid', src, poster, alt, w, h, cap[, 'wide'])
 # ('shelf', cap, rows, id) where a tile is ('img'|'vid'|'ph', src, poster, alt, w, h) · ('dg', fn, cap)
@@ -170,7 +183,7 @@ def sec(fid, title, what, goal, did, outcome):
 
 
 # ---------------------------------------------------------------- case data
-A, B, K, SP, KA, AL, IM, D, X = ('media/cases/' + d for d in ('aura', 'bitlane', 'kingston', 'sandy-pines', 'kasador', 'alchemist', 'impact', 'design', 'extras'))
+A, B, K, SP, KA, AL, IM, D, X, NW = ('media/cases/' + d for d in ('aura', 'bitlane', 'kingston', 'sandy-pines', 'kasador', 'alchemist', 'impact', 'design', 'extras', 'nightwood'))
 C = {}
 C['aura-films'] = dict(
     name='Aura Films', kind='Social media and website', client='Aura Films · Kingston, Ontario', thumb='media/thumbs/aura-films.webp',
@@ -179,10 +192,10 @@ C['aura-films'] = dict(
     shot=('vid', f'{A}/hero.mp4', f'{A}/hero.webp', 'The looping photo reel from the Aura Films home page', 960, 600), url='itsaurafilms.com',
     cap='The home page reel on itsaurafilms.com',
     links=[('Website ↗', 'https://itsaurafilms.com'), ('Instagram ↗', 'https://www.instagram.com/aura.filmsca/'), ('Facebook ↗', 'https://www.facebook.com/1527634730427526')],
-    glance=[('The goal', 'Help more people in Kingston and across Ontario find the studio, like what they see and book a session.'),
-            ('My role', 'I manage the studio’s social media: planning the posts, writing the captions and making the posters and reels. I look after the website too.'),
-            ('What I made', 'Seasonal posters, silent reels, a sorted gallery of 128 photos, pages that close themselves when a season ends, and a booking form that works.'),
-            ('The outcome', 'Posts now lead to the right page, and the page leads to the studio’s inbox. Booking numbers belong to the studio, so they stay private.')],
+    glance=[('The goal', 'Help people in Kingston and across Ontario find the studio, like what they see and book a session.'),
+            ('What I did', 'I run the studio’s social media: I plan the posts, write the captions and make the posters and reels. I built the website too, and I keep it up to date.'),
+            ('What I made', 'Seasonal posters, reels that work with the sound off, a gallery of 128 photos, holiday pages that close themselves and a booking form that goes straight to the studio’s inbox.'),
+            ('How it ended', 'The website is live and the posts keep going out. Booking numbers belong to the studio, so they stay private.')],
     nums=[(128, '', '', 'photos sorted into the website gallery', True), (8, '', '', 'kinds of shoot the posts and pages cover, from weddings to architecture', False),
           (31, '', '', 'December, the day the holiday page closes itself', False)],
     nnote='These are facts about the work. Results belong to the studio, so they stay with the studio.',
@@ -231,7 +244,10 @@ C['bitlane'] = dict(
     meta=[('Client', 'Bitlane Relocations, a moving company based in Kingston'), ('Role', 'Web design and build, with AI-assisted coding'), ('When', 'June to October 2026'), ('Stack', 'Next.js, Tailwind, GSAP, Three.js, Leaflet')],
     shot=('img', f'{B}/site-hero.webp', 'The Bitlane Relocations home page: “Kingston’s most trusted movers”, with a quote form', 1440, 900), url='joelvarghese-hack.github.io/Bitlane-Website',
     cap='The preview build on GitHub Pages', links=[('See the preview ↗', 'https://joelvarghese-hack.github.io/Bitlane-Website/')],
-    glance=[('The goal', 'Win the call. Show people moving home that Bitlane covers their city, roughly what a move takes, and that the crew can be trusted.'), ('My role', 'Web designer and builder. I planned the pages, wrote the copy, designed every screen and built it with AI-assisted coding.'), ('What I made', 'A seven-page site with the quote form on the first screen, a live service map, a straight comparison page section and a truck that drives in as you scroll.'), ('The outcome', 'A complete preview build, checked for security, accessibility and search. It goes live once the client sends the final phone number, reviews and photos.')],
+    glance=[('The goal', 'Get people who are planning a move to ask Bitlane for a quote.'),
+            ('What I did', 'I designed and built the whole website: the page plan, the words, every screen and the code, with AI-assisted coding.'),
+            ('What I made', 'Seven pages, with a quote form on the first screen, a map of every city they serve, a side-by-side comparison with other movers and a truck that drives in as you scroll.'),
+            ('How it ended', 'The full site is built and in preview. It goes live once the client sends the final phone number, reviews and photos.')],
     nums=[(7, '', '', 'pages, from the home page to a PIPEDA-aligned privacy policy', False), (13, '', '', 'sections on the home page, from the quote form to the FAQ', False),
           (4, '', '', 'regions on the service map: the GTA, Eastern Ontario, Ottawa and Montreal', False), (5, '', '', 'months of build rounds, June to October 2026', True)],
     nnote='A preview build, not launched yet. The phone number, ratings and some photos are placeholders until the client sends real ones.',
@@ -270,7 +286,10 @@ C['city-of-kingston'] = dict(
     meta=[('Client', 'City of Kingston, through my St. Lawrence College UX program'), ('Role', 'Lead UX researcher: journey maps and wireframes'), ('Team', 'Four students'), ('When', 'January to April 2026')],
     shot=('img', f'{K}/proto-dashboard.webp', 'Prototype staff dashboard for a City grants portal, with counts of active grants and applications that need action', 1440, 900), url='student concept · grants portal',
     cap='Student concept prototype, not an official City of Kingston site', links=[],
-    glance=[('The goal', 'Find out how the City could run its community grants better, for the groups that apply and the staff who review them.'), ('My role', 'Lead UX researcher on a team of four. I led the research, the journey map and the wireframes.'), ('What I made', 'A scan of six municipalities, a staff focus group, partner interviews, an 11-phase journey map and a 10-screen prototype.'), ('The outcome', 'A tested direction for one shared portal, with completeness checks and adaptive forms. It is a student concept, so it has not been launched.')],
+    glance=[('The goal', 'Make the City’s community grants easier to apply for, and easier for staff to review.'),
+            ('What I did', 'I led the research on a team of four, then worked on the journey map and the wireframes.'),
+            ('What I made', 'A comparison of six municipalities, a focus group with five City staff, partner interviews, a map of all 11 steps in a grant cycle and a 10-screen prototype.'),
+            ('How it ended', 'One clear idea for a single grants portal, shown as a working prototype. It is a student concept, so the City has not launched it.')],
     nums=[(6, '', '', 'municipalities compared, from Thunder Bay to Halifax', False), (5, '', '', 'City staff in the focus group, from three departments', False),
           (11, '', '', 'phases in the staff journey map', False), (10, '', '', 'screens in the working prototype', True)],
     nnote='A college project with the City as a real client. Staff and partners stay unnamed, and no live results are claimed.',
@@ -311,10 +330,10 @@ C['alchemist'] = dict(
     meta=[('Agency', 'Alchemist Marketing and Talent Solutions, and its entertainment arm, Au-ntourage'), ('Role', 'Project Associate'), ('When', '2023 to 2024, Mumbai'), ('Work', 'Sponsorship proposals, brand pitches, research and creator outreach')],
     shot=('img', 'media/thumbs/alchemist.webp', 'Three proposal covers from Alchemist: Anoushka Shankar, Delhi Theatre Festival and Coolberg', 1600, 1000), url='case file · agency work',
     cap='Three of the seven decks on this page', links=[],
-    glance=[('The goal', 'Win sponsors and brands: show each one why this tour, festival or idea is the right place to put its name.'),
-            ('My role', 'Project Associate. I researched and built proposals and pitches, and I was the contact person named on them.'),
-            ('What I made', 'Proposals for a five-city tour, a theatre festival, a concert series and a podcast, pitches for two brands, and a music research deck.'),
-            ('The outcome', 'Seven finished decks the agency could take into the room. Which sponsors signed, and for how much, is the agency’s to share.')],
+    glance=[('The goal', 'Win sponsors and brand work for the agency. Show each company why this tour, festival or idea is the right place for its name.'),
+            ('What I did', 'I was a Project Associate. I researched and built the proposals and pitches, and I was the contact person named on them.'),
+            ('What I made', 'Seven decks: a five-city tour, a theatre festival, a concert series, a podcast, two brand pitches and a music research deck.'),
+            ('How it ended', 'All seven were finished and ready to present. Which sponsors signed, and for how much, is the agency’s to share.')],
     nums=[(7, '', '', 'decks on this page, from tours to brand pitches', True), (5, '', '', 'cities in the Anoushka Shankar India Tour 2024 proposal', False),
           (8, '', '', 'shows across six plays in the Delhi Theatre Festival deck', False), (6, '', '', 'episodes planned for the podcast concept', False)],
     nnote='Fees, budgets and contacts in these decks stay private. The agency’s earlier case studies aren’t claimed as mine.',
@@ -390,7 +409,10 @@ C['sandy-pines'] = dict(
     meta=[('Client', 'Sandy Pines Wildlife Centre, a wildlife charity near Napanee'), ('Role', 'Social media plan and campaign posts'), ('Team', 'Three students'), ('When', 'Spring 2025')],
     shot=('img', 'media/thumbs/sandy-pines.webp', 'Sandy Pines Wildlife Centre logo with the campaign’s fundraiser and Mother’s Day posts', 1600, 1000), url='case file · spring campaign',
     cap='Campaign posts from the plan', links=[],
-    glance=[('The goal', 'Raise $10,000 by May 31 and find 10 new volunteers by July 31, right when spring brings in the most injured and orphaned animals.'), ('My role', 'Social media planner and designer on a team of three. I worked on the plan and the campaign posts.'), ('What I made', 'An audit of the centre’s channels, a plan for Facebook, Instagram and TikTok, a dated May calendar and nine finished post designs.'), ('The outcome', 'A ready-to-run campaign with a target beside every number. It is a college project, so the figures here are targets, not results.')],
+    glance=[('The goal', 'Raise $10,000 by May 31 and find 10 new volunteers by July 31, right when spring brings in the most injured and orphaned animals.'),
+            ('What I did', 'I worked on the social media plan and designed the campaign posts, on a team of three.'),
+            ('What I made', 'A check of the centre’s channels, a plan for Facebook, Instagram and TikTok, a dated calendar for May and nine finished posts.'),
+            ('How it ended', 'A campaign that was ready to run. It was a college project, so the numbers here are targets, not results.')],
     nums=[(10, '$', 'K', 'raised by May 31, the fundraising target', True), (10, '', '', 'new volunteers by July 31, target', False),
           (25, '', '%', 'engagement lift, target', False), (9, '', '', 'post designs across three platforms', False)],
     nnote='Targets from the plan, dated March 31, 2025. A college project, so no results are claimed.',
@@ -439,7 +461,10 @@ C['kasador'] = dict(
     meta=[('Client', 'Kasador, an indie rock band from Kingston'), ('Team', 'Nova Solutions, a three-person student agency'), ('Role', 'Copywriter'), ('When', '2025')],
     shot=('img', 'media/thumbs/kasador.webp', 'Kasador and Nova Solutions logos beside two slides from the Nova Solutions pitch deck', 1600, 1000), url='case file · marketing plan',
     cap='From the Nova Solutions pitch deck', links=[],
-    glance=[('The goal', 'Turn 22,000 TikTok followers into people who stream the music, open the emails and come to the May tour.'), ('My role', 'Copywriter at Nova Solutions, our three-person student agency.'), ('What I made', 'The words in the plan and the pitch deck, built on a fan persona, goals with deadlines, city-by-city email and a coffee partnership.'), ('The outcome', 'A finished marketing plan and an agency pitch deck. It is a college project, so the goals are goals, not results.')],
+    glance=[('The goal', 'Turn the band’s 22,000 TikTok followers into people who stream the songs, open the emails and come to the shows.'),
+            ('What I did', 'I was the copywriter on a team of three. I wrote the words in the marketing plan and the pitch deck.'),
+            ('What I made', 'A marketing plan with a fan profile, goals with deadlines, emails sorted by city and a coffee partnership, plus the deck to pitch it.'),
+            ('How it ended', 'A finished plan and pitch. It was a college project, so the goals are goals, not results.')],
     nums=[(22000, '', '+', 'TikTok followers the band had before the plan, up from about 500', False), (15, '+', '%', 'Spotify monthly listeners, goal for 60 days', False),
           (25, '+', '%', 'Instagram engagement, goal for 6 weeks', False), (20, '+', '%', 'May tour attendance, goal by the end of April', True)],
     nnote='The follower count is where the band started. The rest are goals from the plan, and as a college project, no results are claimed.',
@@ -484,7 +509,10 @@ C['kingston-transit'] = dict(
     meta=[('Client', 'Kingston Transit, through my St. Lawrence College UX program'), ('Role', 'Information architecture and user flows'), ('When', '2025 to 2026 UX program'), ('Work', 'IA review, task analysis, user flows, site map')],
     shot=('img', 'media/thumbs/kingston-transit.webp', 'Kingston Transit logo beside a site map grouped by rider task', 1600, 1000), url='case file · site map',
     cap='Cover graphic, not project material', links=[],
-    glance=[('The goal', 'Make it quicker for riders to find what they came for: the next bus, how to pay and what has changed today.'), ('My role', 'Information architect. I reviewed the structure, analysed the tasks and redrew the flows.'), ('What I made', 'An information architecture review, a task analysis, new user flows and a restructured site map.'), ('The outcome', 'One site map grouped by what riders do, shallower than the one it started from. It is a college project, so there are no live results.')],
+    glance=[('The goal', 'Help riders find what they came for faster: the next bus, how to pay and what has changed today.'),
+            ('What I did', 'I reviewed how the website was organised, listed what riders come to do and redrew the paths to get there.'),
+            ('What I made', 'A review of the site’s structure, a task analysis, new user flows and a new site map.'),
+            ('How it ended', 'One simpler site map, grouped by what riders do. It was a college project, so it is not live.')],
     nums=[(4, '', '', 'deliverables: an IA review, a task analysis, new user flows and a site map', True), (1, '', '', 'site map, restructured from the top level down', False)],
     nnote='College project. No live results are claimed.',
     prob_h='A transit site has one job: <em>get people moving.</em>',
@@ -509,22 +537,67 @@ C['kingston-transit'] = dict(
     tbtn=('See the UX and web skill', 'skill-ux-web.html', False),
     tags=['College project', 'UX', 'IA'],
 )
+C['nightwood-theatre'] = dict(
+    name='Nightwood Theatre', kind='Information architecture · College project', client='Nightwood Theatre · St. Lawrence College project', thumb='media/thumbs/nightwood.webp',
+    h1='A theatre’s website, sorted by <em>the people who use it.</em>',
+    meta=[('Subject', 'Nightwood Theatre, a women-led theatre company in Toronto'), ('Role', 'Card sorting, site map and wireframes'), ('Team', 'Three students for the research, then my own menu and prototype'), ('When', 'September to November 2025')],
+    shot=('img', f'{NW}/wire-show.webp', 'Wireframe of a show page with a menu, a path back to the season and a list of current shows', 1440, 902), url='college project · wireframe',
+    cap='My wireframe of a show page. A college project, not the theatre’s real site', links=[],
+    glance=[('The goal', 'Help people find a show, buy a ticket or support the theatre without hunting through the menu.'),
+            ('What I did', 'I ran card sorts with real people on a team of three. Then, on my own, I redrew the site map and built the menu as a wireframe in Figma.'),
+            ('What I made', 'Two card sorts with 33 cards each, a shared report on how people group things, a three-level site map and a clickable wireframe.'),
+            ('How it ended', 'A menu with five clear choices, with every show under one of them. It was a college project, so it is not live.')],
+    nums=[(33, '', '', 'cards, one for each thing on the site', True), (2, '', '', 'card sorts I ran myself', False), (7, '', '', 'groups the team agreed on, from Shows to Support', False), (5, '', '', 'choices in the final menu', False)],
+    nnote='A college project. The theatre did not commission it and no live results are claimed.',
+    prob_h='A theatre serves many people. <em>One menu has to fit them all.</em>',
+    prob=['Someone wants a ticket for Friday. An actor is looking for a residency. A teacher needs a school program, and a company wants to sponsor a show. They all arrive at the same menu.',
+          'So we didn’t guess how to sort it. We wrote every item on a card and asked people outside our class to group them in a way that made sense to them.'],
+    built_h='Cards on a table first, <em>screens second.</em>',
+    built='Each of us ran our own sessions and stayed quiet while people sorted. Then we compared the piles, and the patterns became the menu.',
+    cards=[('Listen', 'People grouped 33 cards their own way. No hints, and no wrong answers.'),
+           ('Compare', 'We looked for the piles that kept coming back, like Donate and Support Our Theatre.'),
+           ('Redraw', 'I turned the groups into a site map with three levels and five choices at the top.'),
+           ('Try it', 'I built the menu in Figma, with dropdowns and a trail that shows where you are.')],
+    figs=[sec('sorting', 'The card sort', 'Real index cards on a real table. White cards are the pages, pink titles are the groups people made.',
+              'Learn how visitors would sort the site, not how the theatre would.',
+              'Ran two sessions, took notes on where people paused, and compared my results with the team’s.',
+              'Seven groups that made sense to most people, and a short list of labels that confused them.'),
+          ('shelf', 'My two sessions. Two people, two different ways to sort the same site', [[T('img', f'{NW}/cards-1.webp', 'Handwritten index cards sorted into seven columns on a table', 1199, 747), T('img', f'{NW}/cards-2.webp', 'The same cards sorted another way by a second person', 1199, 747)]], ''),
+          sec('new-menu', 'The new menu', 'The site map and a simple wireframe, in grey on purpose, so the talk stays on the structure.',
+              'Get anyone to the right show without guessing.',
+              'Cut the top level to five choices, put the shows by season under one of them, and added a trail so people can step back.',
+              'A clickable wireframe of the menu, the dropdown and a show page.'),
+          ('dg', dg_nightwood, 'The site map: five choices, then the season, then the show.'),
+          ('win', f'{NW}/wire-menu.webp', 'Wireframe of the home page with the Shows menu open', 1440, 890, 'wireframe · shows menu', 'The Shows menu, open'),
+          ('win', f'{NW}/wire-show.webp', 'Wireframe of a show page', 1440, 902, 'wireframe · show page', 'A show page, with the trail at the top')],
+    strip='CARD SORTING ✳ SITE MAP ✳ DROPDOWNS ✳ WIREFRAMES ✳ FIGMA ✳ ',
+    quote='If people keep putting two cards together, <em>so should the menu.</em>', qcap='The rule I worked by',
+    hard_h='Where people <em>got stuck.</em>', hard='The labels that made people pause were the most useful part:',
+    hcards=[('Support or donate?', '“Support Our Theatre” and “Corporate Donations” sounded like the same thing, so they belong under one label.'),
+            ('Two kinds of accessibility', 'Some people read it as help with tickets and seats. Others read it as a legal page.'),
+            ('Our Team, Our Staff', 'Two names for almost the same page. One clear name is better.'),
+            ('Hard to place', 'Contact Us and Privacy Policy never settled in one pile, so they need a fixed spot people already expect.')],
+    take_h='Ask people to sort it, <em>then draw it.</em>',
+    take=['A menu is a promise about where things are. An hour with a stack of cards tells you more about that promise than a week of moving boxes around on a screen.'],
+    tbtn=('See the UX and web skill', 'skill-ux-web.html', False),
+    tags=['College project', 'UX', 'IA'],
+)
 C['design'] = dict(
     name='Design work', kind='Brand, event and print design', client='Selected design work · 2022 to 2026', thumb='media/thumbs/design.webp',
     h1='Logos, posters and whole event looks, <em>made to be noticed.</em>',
-    meta=[('What it is', 'My design work in one place'), ('For', 'A church community, a summer camp, college briefs, friends and my own brand'), ('When', '2022 to 2026'), ('Work', 'Logos, brand guides, posters, banners, invitations, live-stream screens')],
+    meta=[('What it is', 'My design work in one place'), ('For', 'A church community, a summer camp, a moving company, college briefs, friends and my own brand'), ('When', '2022 to 2026'), ('Work', 'Logos, brand guides, posters, banners, invitations, live-stream screens')],
     shot=('img', 'media/thumbs/design.webp', 'Three posters side by side: IMPACT 2K26 worship, Fender and IMPACT 2K26 Uncompromised', 1600, 1000), url='case file · design',
     cap='Three posters from the sets below', links=[],
-    glance=[('The goal', 'Make each piece easy to recognise and quick to read, on a phone, a projector or a wall.'),
-            ('My role', 'Designer, from the first layout to the finished files.'),
-            ('What I made', 'Event looks, weekly live-stream screens, logos and brand guides, posters, invitations, a T-shirt and an infographic.'),
-            ('The outcome', 'Finished sets that were posted, projected, printed or handed in. Each one below says what it was for.')],
+    glance=[('The goal', 'Make every piece easy to spot and quick to read, on a phone, a projector or a wall.'),
+            ('What I did', 'I designed each piece, from the first layout to the finished file.'),
+            ('What I made', 'Event looks, live-stream screens, logos, brand guides, posters, invitations, a pitch night campaign and a T-shirt.'),
+            ('How it ended', 'Finished work that was posted, projected, printed or handed in. Each set below says what it was for.')],
     nums=[(11, '', '', 'designs for one summer camp', True), (4, '', '', 'Sunday Service screens, each with its own look', False), (4, '', '', 'logos', False), (6, '', '', 'pages in my own brand guide', False)],
-    nnote='The Fender set is practice work, not a job for Fender. The T-shirt and the infographic are college projects.',
+    nnote='The Fender set is practice work, not a job for Fender. The pitch night, the Brew Tour and health posters, Aeternum and the T-shirt are college projects.',
     prob_h='People give a design <em>about a second.</em>',
     prob=['Most of this work gets seen in a feed, on a projector or taped to a door. People decide in a second whether to read on.',
           'So every piece starts with the same questions. What must they see first, what should they do next, and will they know who it is from?'],
-    built_h='Eight sets, <em>one habit.</em>',
+    built_h='Many sets, <em>one habit.</em>',
     built='Big type, one focus and a layout that holds together when the size changes.',
     cards=[('One thing first', 'A name, a date or a face leads. Everything else waits its turn.'),
            ('Type that carries', 'Lettering does most of the work, so it is chosen before the background.'),
@@ -550,6 +623,17 @@ C['design'] = dict(
               'Set the title big, grouped the speakers and kept the practical details in one band.',
               'Two finished posters, three years apart. Phone numbers are removed here.'),
           ('shelf', '', [[T('img', f'{D}/church-1.webp', '21 Days Fasting Prayer Meeting poster', 1000, 1250), T('img', f'{D}/church-2.webp', '7 Days Fasting Prayer poster', 1000, 1157)]], ''),
+          sec('posters', 'Two posters · Brew Tour and SLC Health', 'College briefs with real names on them: a brewery tour for Fine Balance Brewing in Kingston, and the student health service at St. Lawrence College.',
+              'Stop someone walking past, then tell them where to go and when.',
+              'For the Brew Tour I had to work in black and white, so one tilted glass and its splash carry the whole page. For the health service I led with a friendly face and a promise, “Your health is covered. We’ve got you.”, with the five services in a list you can read in seconds.',
+              'Two finished posters: an 11 by 17 inch print for the brewery, shown here in a display case, and a portrait poster for campus.'),
+          ('shelf', 'The Brew Tour poster in a display case, and the SLC Health Services poster', [[T('img', f'{D}/brew-display.webp', 'Brew Tour 2024 poster in a lit display case', 1600, 1067), T('img', f'{D}/health-poster.webp', 'SLC Health Services poster: Your health is covered. We’ve got you.', 1200, 1600)]], ''),
+          sec('pitch-night', 'Innovate for Impact · Pitch night', 'A pitch night for the Innovation Hub at St. Lawrence College, planned by a team of four students in April 2025: six teams, three judges and a $500 prize.',
+              'Get students and local founders to sign up and pitch their idea live.',
+              'Designed the four pieces people would meet on the way: the registration page, the LinkedIn post, the email and the Instagram post. Each one says it the way that channel talks.',
+              'Four designs that all lead to one button: register. It was a class project, so there are no sign-up numbers.'),
+          ('shelf', 'The registration page, then the email, the LinkedIn post and the Instagram post', [[T('img', 'media/cases/pitch-night/landing.webp', 'Innovate for Impact registration page with a Register now button', 1280, 800), T('img', 'media/cases/pitch-night/email.webp', 'Email: You have the idea. We have the stage.', 1080, 1080)],
+                         [T('img', 'media/cases/pitch-night/linkedin.webp', 'LinkedIn post for the pitch night with the date, time and place', 1080, 1080), T('img', 'media/cases/pitch-night/instagram.webp', 'Instagram post for the pitch night with a code to scan', 1080, 1080)]], ''),
           sec('fender', 'Fender · Designed to be Louder', 'A practice campaign built around the Fender name. It was not commissioned by Fender.',
               'Give one idea, “Designed to be Louder”, a look that works on a poster, a billboard and a web banner.',
               'Set heavy slanted type against rough concrete, let the guitars bring the colour, and resized the idea for each format.',
@@ -571,6 +655,13 @@ C['design'] = dict(
                          [T('img', f'{D}/bitlane-3.webp', 'Four versions of the Bitlane logo: on white, on black, on red and the truck alone', 1800, 1012), T('img', f'{D}/bitlane-4.webp', 'Bitlane colours: red #FE4436, black #163f60 and their support shades', 1800, 1012)],
                          [T('img', f'{D}/bitlane-5.webp', 'Bitlane type: Montserrat ExtraBold for titles, Open Sauce Sans for the rest', 1800, 1012), T('img', f'{D}/bitlane-6.webp', 'The Bitlane truck wrapped in packing-tape lettering, seen from both sides', 1800, 1012)],
                          [T('img', f'{D}/bitlane-7.webp', 'The Bitlane identity on a website, a phone and an app icon', 1800, 1012), T('img', f'{D}/bitlane-8.webp', 'Bitlane photo style and brand lines', 1800, 1012)]], ''),
+          sec('aeternum', 'Aeternum · A brand from scratch', 'A made-up luxury watch reseller, built for a college brief: the name, the logo, the look and the voice.',
+              'Make a brand nobody has heard of feel like it has been trusted for years.',
+              'Wrote the mission and the brand voice, and designed a logo that works like a watch dial, with infinity signs in place of the numbers, because Aeternum is Latin for eternal. Then I set the type, five colours and the reason for each one.',
+              'An 11-page brand guide and a one-page infographic on the watch market.'),
+          ('shelf', 'The cover, the logo, the type and the colours', [[T('img', f'{D}/aeternum-1.webp', 'Aeternum brand guide cover: Crafting Moments of Timeless Luxury', 1600, 900), T('img', f'{D}/aeternum-2.webp', 'The Aeternum logo: a dial with infinity signs in place of numbers', 1600, 900)],
+                         [T('img', f'{D}/aeternum-3.webp', 'Aeternum typography page: Gamgote and Montserrat', 1600, 900), T('img', f'{D}/aeternum-4.webp', 'Aeternum colours: midnight blue, ivory, charcoal, burgundy and gold', 1600, 900)]], ''),
+          ('wide', f'{X}/watch-infographic.webp', 'Aeternum infographic on watch investments', 1600, 1280, 'The infographic'),
           sec('brand-kit', 'My first brand kit', 'The brand guide I made for myself before this website.',
               'Set rules I could follow without thinking: logo, colours, type and pattern.',
               'Drew the J mark, chose four colours, paired the type, made two patterns and laid it out as a guide.',
@@ -582,13 +673,12 @@ C['design'] = dict(
               'Made four versions from their own photos, from a quiet close-up to a film strip.',
               'Four finished designs that clearly belong to one couple.'),
           ('shelf', '', [[T('img', f'{D}/invite-{n}.webp', a, 1000, 1401) for n, a in ((1, 'Mark your calendar design'), (2, 'Save the date design'), (3, 'Portrait announcement design'), (4, 'Film strip announcement design'))]], ''),
-          sec('college', 'College briefs', 'Two design briefs from my St. Lawrence College program.',
-              'A T-shirt mark for the Digital Marketing Communications program, and a one-page infographic for a luxury watch reseller concept called Aeternum.',
-              'Turned the program’s initials into a winning tic-tac-toe line, “Choose the master-stroke”. Then laid out Aeternum’s market, models and data on one page.',
-              'A one-colour and a full-colour shirt version, and a finished infographic.'),
-          ('img', f'{X}/dmc-thumb.webp', 'DMC program T-shirt with the tic-tac-toe mark', 1600, 1000, 'DMC program T-shirt'),
-          ('img', f'{X}/aeternum-thumb.webp', 'Aeternum watch infographic', 1600, 1000, 'Aeternum infographic')],
-    strip='IMPACT 2K26 ✳ SUNDAY SERVICE ✳ FENDER ✳ LOGOS ✳ BRAND KIT ✳ POSTERS ✳ INVITATIONS ✳ ',
+          sec('college', 'DMC · Program T-shirt', 'A T-shirt for the Digital Marketing Communications program at St. Lawrence College.',
+              'Give the program a mark students would want to wear.',
+              'Turned the program’s initials into a winning line of tic-tac-toe, with the words “Choose the master-stroke”.',
+              'A one-colour version and a full-colour version.'),
+          ('wide', f'{X}/dmc-thumb.webp', 'DMC program T-shirt with the tic-tac-toe mark', 1600, 1000, 'The program T-shirt')],
+    strip='IMPACT 2K26 ✳ SUNDAY SERVICE ✳ PITCH NIGHT ✳ FENDER ✳ LOGOS ✳ BRAND KIT ✳ POSTERS ✳ INVITATIONS ✳ ',
     quote='Design is a system, <em>not a pile of posters.</em>', qcap='The rule I worked by',
     hard_h='Small space, <em>big job.</em>', hard='The same choices come up in every set:',
     hcards=[('Read it on a phone', 'Names, dates and titles have to be clear at thumbnail size.'),
@@ -614,6 +704,7 @@ FILES = [
     fl('Bitlane Relocations · Website', 'A seven-page site for a Kingston moving company, with the quote form first and a live service map.', 'smallbiz', 'bitlane', 'case-bitlane.html', 'Client website', 'Web design'),
     fl('City of Kingston · Grants portal', 'A staff focus group, an 11-phase journey map and a 10-screen prototype for a scattered grants process.', 'civic', 'city-of-kingston', 'case-city-of-kingston.html', 'College project', 'UX research'),
     fl('Kingston Transit · Site map', 'A transit website re-sorted around what riders come to do.', 'civic', 'kingston-transit', 'case-kingston-transit.html', 'College project', 'UX'),
+    fl('Nightwood Theatre · Menu redesign', 'A theatre’s website, sorted by the people who use it, then redrawn as a simpler menu.', 'arts', 'nightwood', 'case-nightwood-theatre.html', 'College project', 'UX'),
     fl('Kasador × Nova Solutions · Marketing plan', 'A plan to turn a Kingston band’s 22,000 TikTok followers into listeners and ticket buyers.', 'arts', 'kasador', 'case-kasador.html', 'College project', 'Strategy'),
     fl('Anoushka Shankar · India Tour 2024', 'A sponsorship proposal for a five-city tour, plus a version tailored to one sponsor.', 'arts', 'anoushka', 'case-alchemist.html#anoushka', 'Agency', 'Sponsorship'),
     fl('Delhi Theatre Festival · Season 4', 'A sponsorship proposal for three days, six plays and eight shows.', 'arts', 'dtf', 'case-alchemist.html#dtf', 'Agency', 'Sponsorship'),
@@ -631,7 +722,9 @@ FILES = [
     fl('Prayer meeting posters', 'Two event posters that keep five speakers and a full schedule readable.', 'design', 'church', 'case-design.html#church', 'Poster design'),
     fl('Save the date · Wedding set', 'Four announcements made from the couple’s own photos.', 'design', 'invites', 'case-design.html#invites', 'Invitations'),
     fl('DMC · Program T-shirt', 'A tic-tac-toe mark for the Digital Marketing Communications program.', 'design', 'dmc', 'case-design.html#college', 'College project'),
-    fl('Aeternum · Brand infographic', 'A luxury watch reseller concept explained on one page.', 'design', 'aeternum', 'case-design.html#college', 'College project'),
+    fl('Aeternum · Brand guide', 'A made-up watch reseller with a full brand: name, logo, type, colours and voice.', 'design', 'aeternum', 'case-design.html#aeternum', 'College project', 'Brand design'),
+    fl('Innovate for Impact · Pitch night', 'A registration page, an email and two social posts that all lead to one button.', 'design', 'pitch-night', 'case-design.html#pitch-night', 'College project', 'Campaign'),
+    fl('Brew Tour and SLC Health · Posters', 'A black-and-white brewery poster and a friendly campus health poster.', 'design', 'posters', 'case-design.html#posters', 'College project', 'Poster design'),
 ]
 KINDS = [('all', 'All files'), ('smallbiz', 'Small businesses'), ('civic', 'Civic and transit'), ('arts', 'Music and arts'), ('brands', 'Brand pitches'), ('nonprofit', 'Nonprofits'), ('design', 'Design')]
 
@@ -653,7 +746,7 @@ def build_work():
     for i, (slug, short) in enumerate(CASES):
         c = C[slug]
         dd.append(f'<li data-rv style="transition-delay:{(i % 3) * 90}ms"><a class="dd-card" href="case-{slug}.html">{sk(c["thumb"], "", 1600, 1000)}<span class="dd-b"><span class="dd-tag">{E(c["kind"])}</span>'
-                  f'<span class="dd-name">{E(c["name"])}</span><p>{strip_em(c["h1"])}</p><span class="dd-go">Read the case study →</span></span></a></li>')
+                  f'<span class="dd-name">{E(c["name"])}</span><span class="dd-l"><b>The goal</b>{E(c["glance"][0][1])}</span><span class="dd-l"><b>What I did</b>{E(c["glance"][1][1])}</span><span class="dd-go">Read the case study →</span></span></a></li>')
     body = f'''<section class="pf" data-theme="dark" aria-labelledby="pf-h"><div class="pf-hero">
 <div class="pf-row"><h1 class="pf-h1" id="pf-h" data-split>The full <em>archive.</em></h1>
 <div class="pf-r" data-rv><p>Client work, agency work from Mumbai, college projects and design. Every file opens to what the project was, what I did and how it ended up.</p></div></div>
@@ -676,7 +769,7 @@ def strip_em(s):
 def sec_html(f):
     _, fid, title, what, goal, did, outcome = f
     return (f'<div class="cs-sec" id="{fid}" data-rv><div class="cs-sec-h"><h3>{E(title)}</h3><p>{E(what)}</p></div>'
-            f'<dl><div><dt>The goal</dt><dd>{E(goal)}</dd></div><div><dt>What I did</dt><dd>{E(did)}</dd></div><div><dt>The outcome</dt><dd>{E(outcome)}</dd></div></dl></div>')
+            f'<dl><div><dt>The goal</dt><dd>{E(goal)}</dd></div><div><dt>What I did</dt><dd>{E(did)}</dd></div><div><dt>How it ended</dt><dd>{E(outcome)}</dd></div></dl></div>')
 
 
 def figs_html(figs):
