@@ -4,7 +4,7 @@ import bpy, sys, os, time, argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 bpy.ops.wm.read_factory_settings(use_empty=True)
 from docks import *
-import world, ferry as fr
+import docks, world, ferry as fr
 
 F = [0, 48, 96, 144, 228]                       # the frame where the ferry stands still at each stop
 SIDE = [1, -1, 1, -1, -1]
@@ -83,36 +83,35 @@ def build(font):
     # land behind the second, third and fourth docks
     for (k, sx, sy) in ((1, 13, 17), (2, 14, 19), (3, 13, 17)):
         x, y, _ = at(S[k])
-        cx = x + SIDE[k] * (8.2 + sx)
+        cx = x + SIDE[k] * (8.2 + GAP + sx)
         blob('ld', 1, clay('rock', '#d3c4a2'), None, (cx, y - 1, -.4), sub=5, lump=.05, seed=k, freq=2.4, sq=(sx, sy, 1.7))
         blob('lg', 1, grass, None, (cx, y - 1, .25), sub=5, lump=.05, seed=k + 5, freq=2, sq=(sx * .9, sy * .9, 1.35))
         W.still.append((cx, y - 1, sx * .98, sy * .98))
         for i in range(17):
             a, q = r.uniform(0, 6.28), r.uniform(.5, .86)
             tx, ty = cx + sx * q * math.cos(a), y - 1 + sy * q * math.sin(a)
-            if abs(tx - x) < 11 or (k == 2 and abs(tx - x) < 20 and ty > y - 12):
+            if abs(tx - x) < 11 + GAP or (k == 2 and abs(tx - x) < 20 + GAP and ty > y - 12):
                 continue
             inst(T[r.choice((0, 1, 3, 4, 2))], 't', None, (tx, ty, .9), (0, 0, r.uniform(0, 6)), r.uniform(1.0, 1.7))
     x, y, _ = at(S[1])                                                     # coloured boathouses behind Design
     for i, (w, rf) in enumerate(((3, 0), (4, 2), (1, 0), (2, 1), (3, 2))):
-        inst(house_mesh(20 + i, 3.3, 3.6, 3.7 + (i % 2) * .8, walls[w], roofs[rf], p, chim=False), 'bh', None, (x - 11.6 - (i % 2) * .5, y - 9.5 + i * 4.1, 1.25), (0, 0, PI / 2 - PI * .28))
+        inst(house_mesh(20 + i, 3.3, 3.6, 3.7 + (i % 2) * .8, walls[w], roofs[rf], p, chim=False), 'bh', None, (x - 11.6 - GAP - (i % 2) * .5, y - 9.5 + i * 4.1, 1.25), (0, 0, PI / 2 - PI * .28))
     x, y, _ = at(S[2])
-    inst(H[7], 'shed', None, (x + 18.5, y - 14.5, 1.1), (0, 0, -.25), 1.25)
+    inst(H[7], 'shed', None, (x + 18.5 + GAP, y - 14.5, 1.1), (0, 0, -.25), 1.25)
     x, y, _ = at(S[3])
     for i in range(3):
-        inst(H[(i * 2 + 1) % 9], 'fh', None, (x - 13 - i * 1.0, y - 10 + i * 6.4, 1.2), (0, 0, .5), 1.0)
+        inst(H[(i * 2 + 1) % 9], 'fh', None, (x - 13 - GAP - i * 1.0, y - 10 + i * 6.4, 1.2), (0, 0, .5), 1.0)
     # ---- boats and buoys
     G['bob'] = []
     for i, (x, y, rot, s, c) in enumerate(((-33, -8, .5, 1.25, 'org'), (-15, 6, -.5, .9, 'blue'), (24, 4, 2.2, 1.0, 'org'), (-15, 44, .8, 1.1, 'yellow'), (18, 52, -.7, 1.0, 'blue'), (-14, 78, .4, 1.1, 'org'), (22, 146, 2.6, 1.2, 'blue'),
                                             (-14, 112, .5, 1.0, 'blue'), (24, 176, .7, 1.3, 'org'), (33, 184, .5, 1.0, 'yellow'), (x5 + 17, 226, .3, 1.15, 'blue'), (x5 + 24, 214, -.4, .95, 'org'))):
         G['bob'].append((sailboat(p, (x, y, 0), rot, s, c), i * 1.3, .05))
-    for i, s in enumerate((21, 30, 70, 78, 117, 126, 168, 182)):
+    for i, s in enumerate((21, 30, 70, 78, 117, 126)):
         x, y, h = at(s)
         sd = 1 if i % 2 else -1
         G['bob'].append((buoy(p, (x + sd * 7.4 * math.cos(h), y - sd * 7.4 * math.sin(h), .1), ('red', 'green')[i % 2]), i * .8, .09))
-    G['gulls'] = [(gull(p, i), q, i * 1.7) for i, q in enumerate(((4.6, -3.5, 7.0), (-4.4, -2.0, 7.7), (-3.2, -7.0, 6.6), (6.4, .5, 7.8), (-7.0, 1.0, 6.7)))]
     # ---- Wolfe Island
-    for i, (x, y, a, b, h) in enumerate(((x5 - 34, 226, 27, 32, 2.2), (x5 - 20, 268, 70, 26, 4.5), (x5 + 62, 286, 62, 30, 5.5), (x5 - 70, 300, 60, 34, 11), (x5 + 10, 318, 74, 30, 10), (x5 + 110, 320, 60, 30, 12))):
+    for i, (x, y, a, b, h) in enumerate(((x5 - 34 - GAP, 226, 27, 32, 2.2), (x5 - 20, 268, 70, 26, 4.5), (x5 + 62, 286, 62, 30, 5.5), (x5 - 70, 300, 60, 34, 11), (x5 + 10, 318, 74, 30, 10), (x5 + 110, 320, 60, 30, 12))):
         if i < 3:
             blob('wr', 1, clay('rock', '#d3c4a2'), None, (x, y, -.8), sub=5, lump=.045, seed=i, freq=2.6, sq=(a * 1.03, b * 1.03, h * .75))
             W.still.append((x, y, a * 1.0, b * 1.0))
@@ -120,7 +119,7 @@ def build(font):
     lav, sunf = clay('lav', '#8b7cc0', bump=1, scale=1.5), clay('sunf', '#f0b437', bump=1, scale=1.5)
     for k in range(9):                                                      # crop rows on the slope
         blob('row', 1, lav if k % 2 else sunf, None, (x5 + 26 + k * 3.4, 268 - k * .3, 3.3 + k * .12), sub=4, lump=.09, seed=k, freq=5, sq=(1.2, 11, 1.0))
-    for i, (x, y, m, rot, s) in enumerate(((x5 - 15, 236, 1, .2, 1.05), (x5 - 21, 241, 0, -.1, 1.0), (x5 - 12, 246, 5, .1, 1.1), (x5 - 27, 235, 3, .3, 1.0), (x5 - 5, 252, 8, 0, 1.1), (x5 + 4, 256, 4, -.1, 1.1), (x5 - 20, 252, 7, .1, 1.0))):
+    for i, (x, y, m, rot, s) in enumerate(((x5 - 15 - GAP, 236, 1, .2, 1.05), (x5 - 21 - GAP, 241, 0, -.1, 1.0), (x5 - 12, 246, 5, .1, 1.1), (x5 - 27 - GAP, 235, 3, .3, 1.0), (x5 - 5, 252, 8, 0, 1.1), (x5 + 4, 256, 4, -.1, 1.1), (x5 - 20, 252, 7, .1, 1.0))):
         inst(H[m], 'vh', None, (x, y, 1.9 + (y - 236) * .07), (0, 0, PI + rot), s)
     for i in range(70):
         x, y = x5 + r.uniform(-62, 70), r.uniform(240, 300)
@@ -128,7 +127,7 @@ def build(font):
             continue
         inst(T[r.choice((0, 1, 2, 3, 4))], 't', None, (x, y, 1.6 + (y - 236) * .05), (0, 0, r.uniform(0, 6)), r.uniform(1.1, 2.0))
     for x, y in ((x5 - 13, 214), (x5 - 12, 224), (x5 - 14.5, 205), (x5 - 17, 218), (x5 - 11.5, 231)):
-        inst(T[r.choice((0, 1, 3))], 't', None, (x, y, 1.3), (0, 0, r.uniform(0, 6)), r.uniform(1.2, 1.7))
+        inst(T[r.choice((0, 1, 3))], 't', None, (x - GAP, y, 1.3), (0, 0, r.uniform(0, 6)), r.uniform(1.2, 1.7))
     lh = empty('light', None, (x5 + 21, 249, 1.2))                          # lighthouse
     lathe('lh', [(2.1, 0), (1.9, 2), (1.35, 9.5), (1.7, 9.9), (1.7, 10.3)], p['white'], lh, segs=24, sub=1, lump=.03)
     for z, q in ((2.4, 1.88), (5.6, 1.66)):
@@ -154,8 +153,6 @@ def build(font):
         inst(C[i % 5], 'cl', None, (x, y, z), (0, 0, 0), s)
     blob('sun', 13, clay('sund', '#f59a2e', emit='#ffa02e', es=1.6, bump=.3, scale=.1), None, (-122, -232, 116), sub=4, lump=.01)
     G['sun2'] = blob('sun2', 21, clay('sung', '#ffb04a', emit='#ffae45', es=3.2, bump=.2, scale=.1), None, (x5 + 78, 470, 34), sub=4, lump=.01)
-    balloon(p, (30, 118, 24), 2.4)
-    balloon(p, (-34, 146, 31), 1.7)
     L = bpy.data.lights.new('key', 'SUN')
     L.angle = .16
     G['key'] = bpy.data.objects.new('key', L)
@@ -166,18 +163,6 @@ def build(font):
     SC.collection.objects.link(G['cam'])
     SC.camera = G['cam']
     return G
-
-
-def balloon(p, loc, s):
-    B = empty('hot', None, loc)
-    B.scale = (s,) * 3
-    n = 24
-    V, Fc = lathe_mesh([(.32, -1.7), (.6, -1.2), (1.35, -.2), (1.6, .7), (1.3, 1.6), (.6, 2.1), (0, 2.2)], n, .0, sub=4)
-    m = [(i % n) // 3 % 2 for i in range(len(Fc) - 2)] + [0, 0]
-    add('env', V, Fc, [p['blue'], p['org']], B, midx=m)
-    rbox('bsk', .6, .6, .5, p['wood'], .1, B, (0, 0, -2.75))
-    for a, b in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
-        tube('bl', [(a * .26, b * .26, -2.5), (a * .24, b * .24, -1.6)], p['rope'], .02, B, segs=5)
 
 
 def state(f):
@@ -204,7 +189,7 @@ def pose(G, f, ph, view):
     turn = (at(s + 4)[2] - at(s - 4)[2]) * .25 * v
     fe.rotation_euler = (math.radians(.35 * math.sin(w + 1) + 1.1 * v), math.radians(.7 * math.sin(w)) + turn, -h)
     phone = view == 'p'
-    A0, H0, B0, TS0, lens, tz, tf = (17.7, 3.55, 3.75, 1.5, 31, 2.75, 2.2) if not phone else (22.0, 4.9, 3.5, 3.0, 30, 1.15, 2.0)
+    A0, H0, B0, TS0, lens, tz, tf = (17.7, 3.7, 3.9, 4.35, 31, 2.7, 2.2) if not phone else (28.5, 6.2, 4.7, 4.75, 30, .75, 2.0)
     if i < 3 or (i == 3 and t == 0):
         a = SIDE[i]
         b = SIDE[min(i + 1, 3)]
@@ -212,14 +197,12 @@ def pose(G, f, ph, view):
         q = lerp(a, b, m) + .26 * a * math.sin(2 * PI * t) * (a != b)
         A, B, H = A0 - .8 * math.sin(PI * t), B0 * q, H0 + .35 * math.sin(PI * t)
         TS, TF, TZ, gold = TS0 * q, tf, tz, 0.0
-        wide = 0.0
     else:
         t = t if i == 3 else 1.0
         m = sm((t - .06) / .66)
         bump = math.sin(PI * min(1, max(0, (t - .06) / .66))) ** 2
-        wide = bump
         A = lerp(A0, -(A0 + .8), m)
-        B = lerp(-B0, -(B0 + .35), m) - (4.7 if not phone else 7.5) * bump
+        B = lerp(-B0, -(B0 + .35), m) - (8.0 if not phone else 14.0) * bump
         H = lerp(H0, H0 + .75, m) - (.5 if not phone else 0) * bump
         TS = lerp(-TS0, -TS0 * 1.15, m) * (1 - bump)
         TF, TZ = lerp(tf, 1.5, m), tz + (.35 * m if not phone else .5 * m)
@@ -251,13 +234,13 @@ def pose(G, f, ph, view):
     p['bulb'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = lerp(1.6, 6.5, gold)
     # Kip: stands at the bow, waves at every dock; meets us at the stern at the end
     k = G['kip']
-    J0, J1 = .15, .46                                        # last leg: one big somersault from the bow to the stern
+    J0, J1 = .16, .5                                         # last leg: a short walk down the far side of the cabin, from the bow to the stern
     jt = 1.0 if i == 4 else (min(1, max(0, (t - J0) / (J1 - J0))) if i == 3 else 0.0)
     end = jt > .5
-    k.location = (lerp(-.62, .95, jt), lerp(4.35, -4.75, jt), lerp(1.5, 2.76, jt) + 8.2 * 4 * jt * (1 - jt))
+    k.location = (lerp(-.62, .95, jt) + 1.1 * math.sin(PI * jt), lerp(4.35, -4.75, jt), lerp(1.5, 2.76, jt))
     still = 1 - min(1, v * 1.7)
     side = SIDE[st['i']] if st['t'] < .5 else SIDE[st['j']]
-    k.rotation_euler = (-2 * PI * sm(jt), 0, lerp(-.12 * side * still, PI - .16, sm(jt)) if jt else -.12 * side * still)
+    k.rotation_euler = (0, 0, lerp(-.12 * side * still, PI - .16, sm(jt)) if jt else -.12 * side * still)
     hd = bpy.data.objects['kip_head']
     hd.rotation_euler = (.03 * math.sin(w), .05 * math.sin(w), (-.42 * side * still if not end else .15) + .05 * math.sin(w))
     bpy.data.objects['kip_body'].scale = (1, 1, 1 + .012 * math.sin(w))
@@ -283,21 +266,6 @@ def pose(G, f, ph, view):
         o.rotation_euler.y = .045 * math.sin(w + a)
     for o, a in G['rot']:
         o.rotation_euler = (0, 2 * PI / 3 * (ph / 12) + a, 0)
-    for o, q, a in G['gulls']:
-        z = P + d * q[1] + n * (q[0] + 10 * wide)
-        o.location = (z.x + .25 * math.sin(w + a), z.y, q[2] + .22 * math.sin(w + a))
-        o.rotation_euler = (0, .12 * math.sin(w + a), -h + .15)
-        for sg in (1, -1):
-            bpy.data.objects[f'{o.name}_w{sg}'].rotation_euler = (0, -sg * (.1 + .5 * math.sin(2 * w + a)), 0)
-    dk = G['docks'][3]
-    for o, q, a in dk.balloons:
-        o.location = (q[0] + .06 * math.sin(w + a), q[1], q[2] + .04 * math.sin(w + a + 1))
-        o.rotation_euler = (0, .07 * math.sin(w + a), 0)
-    for o in dk.confetti:
-        if 'z0' not in o:
-            o['z0'] = o.location.z
-        o.location.z = o['z0'] - 1.1 * ((ph / 12 + o['ph']) % 1)
-        o.rotation_euler = (w * o['spin'] + o['ph'] * 6, w + o['ph'] * 9, o['ph'] * 6)
     bpy.data.objects['hook'].rotation_euler = (.05 * math.sin(w), .06 * math.sin(w + 1), 0)
 
 
@@ -338,6 +306,8 @@ if __name__ == '__main__':
     q.add_argument('--blend', default=None)
     a = q.parse_args()
     t = time.time()
+    if a.view == 'p':                                       # a tall screen is narrow, so the water between boat and dock is a little tighter
+        docks.GAP = globals()['GAP'] = 2.7
     G = build(a.font)
     setup(a)
     print(f'BUILT {time.time() - t:.1f}s objects {len(bpy.data.objects)}', flush=True)

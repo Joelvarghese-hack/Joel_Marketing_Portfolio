@@ -1,0 +1,67 @@
+/* ===== Skill pages: the clay scene (js/45-clay.js, clay/*.js) ===== */
+.clay{position:relative;background:var(--bg);color:var(--night)}
+.clay[data-theme=dark]{color:var(--on-dark)}
+.clay-stage{position:relative;overflow:hidden;background-color:var(--bg);display:flex;flex-direction:column;gap:clamp(40px,6vw,72px);padding:calc(var(--navh) + 24px) var(--gutter) 64px}
+.clay-cv,.clay-still{display:none}
+.clay-cap h1{font-size:clamp(44px,5.7vw,96px);line-height:.95;letter-spacing:-.05em;font-weight:800;text-wrap:balance}
+.clay-cap h2{font-size:clamp(36px,4.1vw,68px);line-height:1;letter-spacing:-.045em;font-weight:800;text-wrap:balance}
+.clay-cap p{margin-top:clamp(12px,1.5vw,22px);font-size:clamp(18px,1.42vw,23px);line-height:1.48;max-width:27em;text-wrap:pretty}
+.clay-cap .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(18px,2vw,30px)}
+.clay-w{display:grid;gap:44px}
+.clay-tabs{display:none}
+.live.clay .clay-stage{position:sticky;top:0;height:100vh;padding:0;display:block}
+@supports (height:100lvh){.live.clay .clay-stage{height:100lvh}}
+.live .clay-cv{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s var(--e-std);touch-action:pan-y}
+.live .clay-cv.in{opacity:1}
+.nogl .clay-still{display:block;position:absolute;right:0;top:0;width:62%;height:100%;object-fit:cover;object-position:50% 50%;-webkit-mask:linear-gradient(90deg,#0000,#000 22%);mask:linear-gradient(90deg,#0000,#000 22%)}
+.live .clay-w{position:absolute;left:var(--gutter);top:50%;width:min(37vw,620px);height:0;display:block;transform:translateY(-1.5vh)}
+.live .clay-cap{position:absolute;left:0;top:0;width:100%;opacity:0;pointer-events:none;will-change:opacity,transform}
+.live .clay-cap>*{position:relative}
+.live .clay-cap{translate:0 -50%}
+.live .clay-hero{opacity:1;pointer-events:auto}
+.live .clay-tabs{display:flex;gap:4px;position:absolute;left:var(--gutter);bottom:clamp(20px,3.6vh,38px);margin-left:-13px}
+.clay-tabs button{padding:11px 14px;border-radius:99px;font:600 15px/1 var(--f-sans);color:#37506a;white-space:nowrap;transition:background .3s,color .3s}
+.clay-tabs button:hover{color:var(--night)}
+.clay[data-theme=dark] .clay-tabs button{color:#c3d6e4}.clay[data-theme=dark] .clay-tabs button:hover{color:#fff}
+.clay .clay-tabs button[aria-current=true]{background:var(--buoy-fill);color:#fff}
+.clay[data-theme=dark] .clay-cap em{color:#ff8a57}.clay[data-theme=light] .clay-cap em{color:var(--buoy-ink)}
+/* upright screens: the scene on top, the words under it */
+.tall .clay-w{top:auto;bottom:calc(66px + (100lvh - 100svh));width:auto;right:var(--gutter);height:max(35svh,300px);transform:none}
+.tall .clay-cap{translate:none;top:0}
+.tall .clay-cap h1{font-size:clamp(35px,10.4vw,72px)}.tall .clay-cap h2{font-size:clamp(31px,8.8vw,60px)}
+.tall .clay-cap p{font-size:clamp(17px,4.4vw,24px);line-height:1.42;margin-top:12px}
+.tall .clay-cap .ctas{gap:8px;margin-top:16px}.tall .clay-cap .btn{padding-inline:17px}
+.tall .clay-tabs{left:0;right:0;margin:0;justify-content:center;gap:2px;bottom:calc(14px + (100lvh - 100svh))}
+.tall .clay-tabs button{font-size:0;padding:0;width:34px;height:34px;display:grid;place-items:center;background:none!important}
+.tall .clay-tabs button:before{content:"";width:9px;height:9px;border-radius:9px;background:currentColor;opacity:.45;transition:width .35s var(--e-std),opacity .3s}
+.tall .clay-tabs button[aria-current=true]:before{width:28px;opacity:1;background:var(--buoy-hi)}
+.nogl.tall .clay-still{width:100%;height:56%;-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}
+@media (max-height:640px) and (min-width:820px){.live .clay-cap h1{font-size:clamp(38px,4.6vw,60px)}.live .clay-cap h2{font-size:clamp(32px,3.6vw,50px)}.live .clay-cap p{font-size:17px;margin-top:10px}}
+/* the short line under "What I can do" */
+.cn-lead{max-width:46rem;margin-top:18px;font-size:clamp(17px,1.3vw,20px);line-height:1.5;color:var(--body)}
+/* three stops, then round again */
+.lp-map{position:relative;margin-top:clamp(28px,3.4vw,48px);padding-top:104px}
+.lp-sea{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.lp-sea path{fill:none;stroke-linecap:round;stroke-width:5;stroke:#f1ece12e;stroke-dasharray:.1 14}
+.lp-sea .lp-b{stroke:var(--buoy-hi);stroke-width:4}
+.lp ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);padding-right:clamp(0px,9vw,150px)}
+.lp-dock{position:relative;z-index:1;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;font:800 25px/1 var(--f-sans);color:var(--on-dark);background:var(--night-3);box-shadow:0 0 0 7px var(--lp-bg,#0b2438),inset 0 -5px 8px #0004,inset 0 3px 4px #ffffff2e;transition:background .4s,transform .5s var(--e-spring)}
+.lp li.on .lp-dock{background:var(--buoy-fill);color:#fff}.lp li.here .lp-dock{transform:scale(1.14)}
+.lp li b{display:block;margin-top:24px;font:700 clamp(26px,2.2vw,36px)/1.08 var(--f-sans);letter-spacing:-.03em}
+.lp li p{margin-top:10px;font-size:clamp(17px,1.3vw,20px);line-height:1.48;color:#f1ece1c4;max-width:25em}
+.lp-boat{position:absolute;left:0;top:0;z-index:2;width:62px;height:35px;margin:-34px 0 0 -31px;will-change:transform;filter:drop-shadow(0 5px 5px #0007)}.lp-boat svg{display:block;width:100%;height:100%}
+.lp-back{margin-top:30px;font:italic 500 clamp(20px,1.7vw,27px)/1.35 var(--f-serif);color:#f1ece1c4}
+@media (max-width:760px){.lp-map{padding:44px 34px 46px 0}.lp ol{grid-template-columns:minmax(0,1fr);gap:38px;padding:0}.lp li{display:grid;grid-template-columns:58px 1fr;column-gap:20px}.lp-dock{grid-row:1/3;width:48px;height:48px;font-size:21px}.lp li b{margin-top:8px}.lp-boat{width:50px;height:28px;margin:-26px 0 0 -25px}}
+/* ===== Kip's happy wave: his forearm really swings ===== */
+.kip .kip-arm{opacity:0;transform-origin:21.6% 52%}
+.kip.wave .kip-arm{opacity:1;animation:kip-hello .62s ease-in-out infinite alternate}
+@keyframes kip-hello{from{transform:rotate(-15deg)}to{transform:rotate(17deg)}}
+.kip.spinning .kip-arm{opacity:0!important}
+.kip.hello .kip-bod{animation:kip-hop 1.24s var(--e-std) infinite}
+@keyframes kip-hop{0%,100%{transform:none}18%{transform:scale(1.035,.955)}46%{transform:translateY(-6.5%) rotate(-2.4deg) scale(.985,1.02)}74%{transform:scale(1.03,.965)}}
+@media (prefers-reduced-motion:reduce){.kip.wave .kip-arm{animation:none}}
+/* he greets you right beside the links, on every screen size */
+.mm .mm-kip{right:auto;left:36vw;bottom:-.7rem;width:min(20vw,30vh,270px)}
+@media (max-width:820px){.mm .mm-kip{position:absolute;left:auto;right:calc(var(--gutter) - 2px);top:5.7rem;bottom:auto;width:min(27vw,118px);margin:0;transform:translateX(150%)}
+  .mm-link:nth-child(-n+4) .mm-n{display:none}}
+.nogl.tall .clay-still{object-position:80% 50%}

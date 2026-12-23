@@ -135,9 +135,10 @@ function initMenu(){const mm=$('.mm');if(!mm)return;let open=false,from=null,ani
     if(lenis)lenis.stop();anim&&anim.cancel();
     const ox=mm.style.getPropertyValue('--ox'),oy=mm.style.getPropertyValue('--oy');
     anim=mm.animate([{clipPath:`circle(0px at ${ox} ${oy})`},{clipPath:`circle(${R()}px at ${ox} ${oy})`}],{duration:reduce?1:760,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'});
-    const k=$('.mm-kip [data-kip]',mm);if(k)setTimeout(()=>kipWave(k),650);
+    /* Kip says hello for as long as the menu is open: a long wave first, then a short one now and then */
+    const k=$('.mm-kip [data-kip]',mm);if(k){k.classList.add('hello');clearTimeout(k._hi);const hi=ms=>{if(!open)return;if(!k.classList.contains('busy'))kipWave(k,ms);k._hi=setTimeout(()=>hi(2500),ms+2600)};k._hi=setTimeout(()=>hi(5000),420)}
     setTimeout(()=>{const f=$('.mm-link',mm);f&&f.focus({preventScroll:true})},300)}
-  function hide(){if(!open)return;open=false;const b=from&&from.isConnected&&from.getBoundingClientRect().width?from:$('.nav [data-menu]');if(b)setO(b);
+  function hide(){if(!open)return;open=false;const kp=$('.mm-kip [data-kip]',mm);if(kp){clearTimeout(kp._hi);setTimeout(()=>{if(!open)kp.classList.remove('hello','wave','happy')},560)}const b=from&&from.isConnected&&from.getBoundingClientRect().width?from:$('.nav [data-menu]');if(b)setO(b);
     const ox=mm.style.getPropertyValue('--ox'),oy=mm.style.getPropertyValue('--oy');anim&&anim.cancel();
     anim=mm.animate([{clipPath:`circle(${R()}px at ${ox} ${oy})`},{clipPath:`circle(0px at ${ox} ${oy})`}],{duration:reduce?1:560,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});
     D.body.classList.remove('menu-open');$$('[data-menu]').forEach(x=>x.setAttribute('aria-expanded','false'));

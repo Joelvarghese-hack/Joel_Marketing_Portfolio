@@ -62,6 +62,8 @@ def main():
     os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
     css = '\n'.join(open(f, encoding='utf-8').read() for f in sorted(glob.glob('css/*.css')))
     css = css.replace('url(media/', 'url(../media/')
+    clay = '\n'.join(open(f, encoding='utf-8').read() for f in sorted(glob.glob('clay/*.js')))
+    open(os.path.join(ROOT, 'assets', 'clay.js'), 'w', encoding='utf-8', newline='\n').write(clay)
     js = '\n'.join(open(f, encoding='utf-8').read() for f in sorted(glob.glob('js/*.js')))
     with open(os.path.join(ROOT, 'assets', 'site.css'), 'w', encoding='utf-8') as f:
         f.write(css)

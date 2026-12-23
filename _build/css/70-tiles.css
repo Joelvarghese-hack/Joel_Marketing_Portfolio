@@ -1,0 +1,31 @@
+/* ---- what I can do: six tiles, each one links to the piece of work behind it */
+.cn{padding:clamp(72px,8vw,124px) var(--gutter);background:var(--sky);color:var(--night)}
+.cn-in{max-width:1280px;margin:0 auto}
+.cn h2{font:600 clamp(38px,4.8vw,72px)/1.02 var(--f-sans);letter-spacing:-.035em;text-wrap:balance}.cn h2 em{font-weight:400;color:var(--buoy-ink)}
+.cn-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin:clamp(30px,3.6vw,52px) 0 0;padding:0;list-style:none}
+.cn-t{grid-column:span 5}.cn-t.w4{grid-column:span 4}.cn-t.w6{grid-column:span 6}.cn-t.w7{grid-column:span 7}.cn-t.w8{grid-column:span 8}
+.cn-t>a{display:flex;flex-direction:column;height:100%;border-radius:24px;overflow:hidden;background:#fbf8f1;box-shadow:0 20px 44px -34px #0b2438aa;transition:transform .5s var(--e-spring),box-shadow .5s}
+.cn-t>a:hover{transform:translateY(-6px);box-shadow:0 30px 54px -32px #0b2438cc}
+.cn-im{display:block;position:relative;height:clamp(220px,23.5vw,340px);overflow:hidden;background:#cfe2ee}.cn-im img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);transition:transform .8s var(--e-out)}
+.cn-im.fit{background:#fff}.cn-im.fit img{object-fit:contain}
+.cn-t>a:hover .cn-im img{transform:scale(1.04)}
+.cn-tx{display:flex;flex-direction:column;flex:1;padding:24px 26px 24px}
+.cn-tx b{font:700 clamp(23px,2vw,31px)/1.08 var(--f-sans);letter-spacing:-.032em}.cn-tx>span{margin-top:10px;font-size:18px;line-height:1.5;color:#1d3a50}
+.cn-tx i{margin-top:auto;padding-top:18px;font:700 16px/1.25 var(--f-sans);font-style:normal;color:var(--lake-2)}
+.cn-t.solid>a{background:var(--lake);color:#fff}.cn-t.solid .cn-tx>span{color:#eaf4fa}.cn-t.solid i{color:#fff}
+.cn-t.text .cn-tx{justify-content:flex-end;padding:32px 30px}.cn-t.text .cn-tx b{font-size:clamp(30px,3vw,46px)}.cn-t.text .cn-tx i{margin-top:0}
+@media (max-width:900px){.cn-t,.cn-t.w4,.cn-t.w7,.cn-t.w8{grid-column:span 6}}
+@media (max-width:900px){.cn-im{height:clamp(200px,31vw,280px)}}@media (max-width:680px){.cn-g{gap:14px}.cn-t,.cn-t.w4,.cn-t.w6,.cn-t.w7,.cn-t.w8{grid-column:1/-1}.cn-im{height:214px}.cn-tx{padding:20px 20px 20px}.cn-t.text .cn-tx{padding:26px 22px}}
+.sv-hero{position:relative;isolation:isolate}.sv-hero:before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:linear-gradient(180deg,var(--sky-2),var(--sky))}
+.hs{background:linear-gradient(180deg,var(--lake),var(--lake-2) 55%,var(--night-2))}.hs .hs-hint{color:#e6f2f9}.hs .hs-prog{background:#ffffff40}.hs .hs-prog i{background:#fff}
+.in-hero,.ct{position:relative;isolation:isolate}.in-hero:before,.ct:before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:linear-gradient(180deg,var(--sky-2),var(--sky) 55%,var(--stone))}
+.cta-card{background-color:#ece6d9}
+.ab-dim{background:radial-gradient(110% 95% at 50% 46%,var(--lake),var(--night-3) 42%,var(--night) 100%)}
+.ab-hero.painted .ab-copy{left:0;top:0;right:auto;max-width:none;transform-origin:0 0;display:flex;flex-direction:column;justify-content:center;color:#f7f2e8}
+.ab-hero.painted .ab-copy h1{margin:0;font-size:calc(var(--w)*.172);line-height:1;color:inherit;white-space:nowrap}.ab-hero.painted .ab-copy .h-xl em{color:#ff8a57}
+.ab-hero.painted .ab-copy .lede{display:block;max-width:none;margin-top:calc(var(--w)*.035);padding:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:#e3ecf2;font-size:clamp(15.5px,calc(var(--w)*.0375),24px);line-height:1.45}
+.ab-cue{right:auto;left:var(--gutter);color:#0b2438}
+.rt-stop b a>span{white-space:nowrap}
+.ab-cue{transition:opacity .3s}.ab-hero[data-theme=dark] .ab-cue,.ab-hero.go .ab-cue{opacity:0}
+.svb{background:linear-gradient(180deg,var(--night),var(--night-2))}
+.svb .areas span{font-size:clamp(18px,1.35vw,21px);padding:13px 21px;color:#fff;background:#ffffff14}

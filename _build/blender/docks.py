@@ -1,12 +1,14 @@
 """The five docks. a = distance out from the ferry's centre line, y = along the route. side +1 is screen left while the camera looks back."""
 from world import *
 
+GAP = 3.3                                       # open water between the hull and every dock: a ferry never touches the platform
+
 
 class Dock:
     def __init__(self, p, k, side, y0=-11.0, y1=20.0, edge='org'):
         self.p, self.k, self.side = p, k, side
         x, y, _ = at(S[k])
-        self.D = empty(f'dock{k}', None, (x, y, 0))
+        self.D = empty(f'dock{k}', None, (x + side * GAP, y, 0))
         self.y0, self.y1 = y0, y1
         r = random.Random(k * 7 + 1)
         lime = clay('limeb', '#e4d4b0', scale=1.1, rnd=.09, var=.12, bump=.75, prints=.12)
@@ -76,7 +78,7 @@ class Dock:
         slab('sb', rrect(bw, 1.12, .3), 0, .2, p[board], .06, D, (self.X(c), yb, z + .42), (-face * PI / 2, 0, 0), lump=.012)
         torus_ = [(bw / 2 * math.copysign(1, q[0]) * 0 + q[0], q[1], .1) for q in rrect(bw + .06, 1.18, .32)]
         tube('sbr', torus_, p[ink], .07, D, (self.X(c), yb, z + .42), (-face * PI / 2, 0, 0), closed=True, segs=8)
-        text('sign', label, p['navy'], size, .07, .025, D, (self.X(c), yb + face * .22, z + .42), (PI / 2, 0, PI if face > 0 else 0), fr.FONT)
+        text('sign', label, p['navy'], size, .04, .015, D, (self.X(c), yb + face * .22, z + .42), (PI / 2, 0, PI if face > 0 else 0), fr.FONT, space=1.06)
 
     def pot(self, a, y, col='org', plant='g', sc=1.0, z=.98):
         p = self.p
@@ -109,18 +111,6 @@ class Dock:
             rbox('bb', 1.7, .08, .17, p['wood'], .03, b, (0, -.34, .7 + i * .22), m=1)
         for s in (1, -1):
             rbox('bl', .1, .5, .48, p['navy'], .04, b, (s * .68, 0, .24), m=1)
-
-
-def confetti(p, D, n, box, seed):
-    r = random.Random(seed)
-    out = []
-    for i in range(n):
-        O = rrect(r.uniform(.1, .2), r.uniform(.06, .1), .02, 2)
-        o = slab('cf', O, -.012, .012, p[r.choice(('org', 'yellow', 'blue', 'pink', 'white', 'skyb' if 'skyb' in p else 'sky'))], .008, D, (r.uniform(*box[0]), r.uniform(*box[1]), r.uniform(*box[2])), rings=1)
-        o['ph'] = r.uniform(0, 1)
-        o['spin'] = r.choice((1, -1, 2, -2))
-        out.append(o)
-    return out
 
 
 def dock_discover(p):
@@ -307,20 +297,6 @@ def dock_launch(p):
                 q = Vector(b) - Vector(a)
                 V, F = slab_mesh(np.array([(-.2, 0), (0, -.44), (.2, 0)]), -.018, .018, .012, 1)
                 add('bf', V, F, p[cols[i % 6]], D, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2 - .02), (PI / 2, 0, math.atan2(q.y, q.x)))
-    # balloons
-    d.balloons = []
-    r = random.Random(5)
-    for (a, y, n) in ((3.35, 1.2, 8), (9.0, 3.6, 9), (3.3, -7.5, 7)):
-        lathe('bwt', [(0, 0), (.22, 0), (.2, .22), (0, .26)], p['navy'], D, (X(a), y, .98), segs=14, sub=1)
-        for i in range(n):
-            h = 2.3 + (i % 3) * .5 + r.uniform(0, .25)
-            an = i * 2.4
-            q = .2 + .3 * (i / n) ** .5 * 1.6
-            pos = (X(a) + q * math.cos(an), y + q * math.sin(an), .98 + h)
-            c = p[('org', 'blue', 'yellow', 'white', 'pink', 'sky')[i % 6]]
-            o = lathe('ball', [(0, -.52), (.05, -.46), (.24, -.22), (.36, .06), (.3, .34), (.12, .47), (0, .49)], c, D, pos, segs=18)
-            tube('str', [(X(a), y, 1.2), ((X(a) + pos[0]) / 2, (y + pos[1]) / 2, .98 + h * .45), (pos[0], pos[1], pos[2] - .5)], p['white'], .012, D, segs=4)
-            d.balloons.append((o, pos, i * .9))
     # ribbon and rosettes, megaphone, star
     for y in (3.3, 9.0):
         lathe('rp', [(.16, 0), (.16, .1), (.06, .2), (.055, 1.2), (.12, 1.28), (0, 1.38)], p['brass'], D, (X(4.45), y, .98), segs=14, sub=1)
@@ -338,7 +314,6 @@ def dock_launch(p):
     rbox('mgs', 1.0, 1.0, .5, p['blue'], .1, D, (X(6.9), 6.75, 1.22), lump=.015)
     O = [(math.sin(i * PI / 5) * (.95 if i % 2 == 0 else .42), math.cos(i * PI / 5) * (.95 if i % 2 == 0 else .42)) for i in range(10)][::-1]
     slab('star', O, -.17, .17, p['yellow'], .1, D, (X(7.6), 8.6, 1.95), (PI / 2, 0, .2))
-    d.confetti = confetti(p, D, 90, ((min(X(1), X(12)), max(X(1), X(12))), (-6, 13), (2.2, 8.5)), 3)
     d.pot(8.2, 3.3, 'blue', sc=1.1)
     return d
 

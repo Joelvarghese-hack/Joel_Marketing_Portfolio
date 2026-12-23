@@ -7,7 +7,6 @@
 .nav.on-dark .nav-b:after{background:linear-gradient(#0b2438a6 0,#0b243878 26%,#0b243842 50%,#0b243817 74%,#0b243800 100%)}
 .nav.scrolled .nav-b{opacity:1}
 body.menu-open .nav-b{opacity:0}
-
 /* ===== What I work by ===== */
 /* the split-word spans must never pick up small label styles from their section */
 .vals-head h2 span{font:inherit;letter-spacing:inherit;color:inherit}
@@ -18,17 +17,14 @@ body.menu-open .nav-b{opacity:0}
 .vals li p{font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:#f1ece1cc}
 .vals li:hover p,.vals li.on p{color:var(--on-dark)}
 @media (max-width:760px){.vals li{grid-template-columns:34px minmax(0,1fr);row-gap:10px;align-items:baseline}}
-
 /* ===== Skills board and cards ===== */
 .sv-pick{font:700 clamp(21px,2vw,30px)/1.2 var(--f-sans);letter-spacing:-.015em;text-transform:none;color:var(--night);white-space:normal;gap:14px}
 .sv-pick b{width:44px;height:44px;border-radius:12px;font-size:20px;flex:none}
 :has(+.hs-tk){margin-bottom:26px}
 .hs-tk{letter-spacing:.08em;font-size:13px}
-
 /* ===== Two-column intros: heading and text share one centre line ===== */
 @media (min-width:901px){.duo{align-items:center}}
 .cs-ch .duo{margin-top:0}
-
 /* ===== Case pages ===== */
 .cs-back{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:99px;font:600 17px/1 var(--f-sans);letter-spacing:-.005em;text-transform:none;color:var(--night);box-shadow:inset 0 0 0 1.5px #0b243840;transition:background .25s,color .25s}
 .cs-back:hover{background:var(--night);color:var(--stone)}
@@ -60,7 +56,6 @@ body.menu-open .nav-b{opacity:0}
 .cs-quote:before{margin-bottom:6px;font-size:clamp(80px,8vw,116px)}
 .cs-quote p{margin-top:20px;font:500 clamp(18px,1.5vw,21px)/1.4 var(--f-sans);letter-spacing:0;text-transform:none;color:var(--body)}
 .cs-next small{font:600 18px/1 var(--f-sans);letter-spacing:0;text-transform:none}
-
 /* one project inside a case page: what it was, the goal, the work, the outcome */
 .cs-figs{gap:18px}
 .cs-sec{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px clamp(32px,5vw,80px);align-items:start;margin-top:clamp(34px,4.4vw,64px);padding-top:clamp(28px,3vw,40px);border-top:1px solid #f1ece12e;scroll-margin-top:100px}
@@ -76,7 +71,6 @@ body.menu-open .nav-b{opacity:0}
 @media (max-width:560px){.cs-sec dl>div{grid-template-columns:minmax(0,1fr);gap:2px}}
 .cs-figs figcaption,.ar-fig figcaption{font:500 16px/1.45 var(--f-sans);letter-spacing:0;text-transform:none}
 .cs-figs figcaption{color:#f1ece1b8}
-
 /* ===== Portfolio cards ===== */
 .wa-card:hover,.wa-card:focus-visible{transform:translateY(-5px)}
 .wa:not(.as-list) .wa-shot{aspect-ratio:16/10}
@@ -88,50 +82,29 @@ body.menu-open .nav-b{opacity:0}
 .rt-certs ul{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:900px){.rt-certs ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.rt-certs ul{grid-template-columns:minmax(0,1fr)}}
-
 /* ===== Footer: room for the scroll button ===== */
 @media (min-width:601px){.ft-bottom{padding-right:84px}}
 @media (max-width:600px){.ft-bottom{padding-right:72px}}
-
 /* ===== Skill pages ===== */
-.why{padding:clamp(64px,7vw,104px) var(--gutter)}
 .svb-sec{margin-top:clamp(56px,6.4vw,92px)}
-.why-card small,.svb-mq{font-size:14px;letter-spacing:.06em}
+.svb-mq{font-size:14px;letter-spacing:.06em}
 .svb-see{margin-top:34px}
 .pr-one h2+*{margin-top:22px}
 .pr-one>*+*{margin-top:0}
 .pr-one{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:center}
 @media (max-width:900px){.pr-one{grid-template-columns:minmax(0,1fr)}}
 .dd{padding-top:clamp(56px,6vw,88px)}.dd-h2{margin-top:0}
-
 /* ===== Small text, raised everywhere ===== */
 .btn{font-size:14px}
 .pill{font-size:14px;letter-spacing:.05em}
 .tagpill{font:600 14px/1 var(--f-sans);letter-spacing:0;text-transform:none;padding:6px 11px}
 .ct-f label,.ct-f legend{font-size:16px}.ct-f label small,.ct-f legend small{font-size:14px}
 @media (max-width:600px){.pill{font-size:12.5px;letter-spacing:.03em}}
-
 .pf-note .tagpill{color:var(--stone);box-shadow:inset 0 0 0 1px #f4f0e766}
 @media (min-width:1180px){.dd-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:760px){.scrl{width:46px;height:46px}}
 .ct-f legend{margin-bottom:12px}
-
 /* ---- skill films: four steps you can read while the camera moves */
-.sc-steps{position:absolute;left:var(--gutter);top:50%;width:min(430px,34vw);transform:translateY(-50%);padding:28px 30px 26px;border-radius:22px;background:#0b2438e6;color:var(--on-dark);box-shadow:0 30px 70px -30px #000c;opacity:0;visibility:hidden}
-.sc-st{margin:0 0 18px;font:600 16px/1.3 var(--f-sans);color:#f1ece1b8}
-.sc-steps ol{display:grid;margin:0;padding:0;list-style:none}
-.sc-step{grid-area:1/1;opacity:0;transform:translateY(22px);transition:opacity .28s,transform .5s var(--e-std)}
-.sc-step.past{transform:translateY(-22px)}
-.sc-step.on{opacity:1;transform:none;transition-delay:.1s}
-.sc-step b{display:block;font:600 clamp(30px,2.9vw,44px)/1.04 var(--f-sans);letter-spacing:-.035em}
-.sc-step p{margin:14px 0 0;font-size:clamp(17px,1.3vw,19px);line-height:1.5;color:#f1ece1db}
-.sc-segs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:24px}
-.sc-segs span{height:4px;border-radius:4px;background:#f1ece12e;overflow:hidden}
-.sc-segs i{display:block;height:100%;background:var(--buoy-hi);transform-origin:0 50%;transform:scaleX(0)}
-.sc.reduce .sc-steps{position:relative;opacity:1;visibility:visible;left:auto;top:auto;transform:none;width:auto;margin:24px var(--gutter)}
-.sc.reduce .sc-step{grid-area:auto;opacity:1;transform:none;margin-bottom:18px}.sc.reduce .sc-segs,.sc.reduce .sc-film{display:none}
-@media (max-aspect-ratio:4/5){.sc-steps{left:var(--gutter);right:var(--gutter);width:auto;top:calc(var(--navh) + 18px);transform:none;padding:20px 20px 18px;border-radius:20px}
-  .sc-st{margin-bottom:12px}.sc-step b{font-size:clamp(28px,7.6vw,44px)}.sc-step p{margin-top:8px;font-size:clamp(16.5px,4.3vw,20px)}.sc-segs{margin-top:16px}}
 /* ---- sideways skill cards: each one stops dead centre */
 .hs-track{padding-inline:0}
 .hs-card{transition:box-shadow .4s}
@@ -141,16 +114,4 @@ body.menu-open .nav-b{opacity:0}
 .hs.flat .hs-art{aspect-ratio:1/1}.hs.flat .hs-art img{object-position:50% 62%;transform:none!important}
 @media (min-width:600px){.hs.flat .hs-card{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.hs.flat .hs-art{aspect-ratio:auto;min-height:480px}}
 /* ---- what's happening now: figures with their sources */
-.why-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:clamp(32px,4vw,52px) 0 0;padding:0;list-style:none}
-.why-st.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.why-st li{display:flex;flex-direction:column;padding:26px 26px 24px;border-radius:20px;background:var(--night);color:var(--on-dark)}
-.why-st b{font:600 clamp(46px,5vw,76px)/1 var(--f-sans);letter-spacing:-.05em;color:var(--buoy-hi)}
-.why-st p{margin:14px 0 18px;font-size:17px;line-height:1.5;color:#f1ece1e0;max-width:44ch}
-.why-st a{margin-top:auto;font-size:14.5px;line-height:1.4;color:#f1ece1b3;text-decoration:underline;text-underline-offset:3px}
-.why-st a:hover{color:var(--on-dark)}
-.why-st+.why-grid{margin-top:16px}
-.why-card .tx{padding:26px 26px 28px}.why-card b{font-size:21px}.why-card p{font-size:16.5px}
-.why-src{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font-size:14.5px}
-@media (max-width:900px){.why-st,.why-st.n2{grid-template-columns:minmax(0,1fr)}}
-@media (min-width:640px) and (max-width:980px){.why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lede+div>.in-meta,p+div>.in-meta{margin-top:22px}

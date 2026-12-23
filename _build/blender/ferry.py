@@ -171,7 +171,7 @@ def ferry():
         tube('nbp', [(x, 1.42, 5.35), (x, 1.42, 5.75)], p['navy'], .045, F, segs=8)
     slab('nb', rrect(2.05, .74, .2), 0, .13, p['cream'], .05, F, (0, 1.42, 5.98), (-PI / 2, 0, 0), lump=.01)
     tube('nbr', [(a, b, .065) for a, b in rrect(2.08, .77, .21)], p['org'], .05, F, (0, 1.42, 5.98), (-PI / 2, 0, 0), closed=True, segs=8)
-    text('name_f', 'joel', p['navy'], .66, .05, .02, F, (0, 1.57, 5.98), (PI / 2, 0, PI), FONT)
+    text('name_f', 'joel', p['navy'], .66, .03, .012, F, (0, 1.57, 5.98), (PI / 2, 0, PI), FONT, space=1.14)
     # railings
     rail(p, F, plan(3.42, -5.45, 2.95, 1.1, .45), 2.74)
     rail(p, F, plan(2.84, -3.25, 2.3, .95, .38), 4.12, .36, .7, skip=lambda x, y: y > -.6)
@@ -206,8 +206,8 @@ def ferry():
             rbox('bn', .95, .3, .08, p['wood'], .03, F, (s * .85, y, 3.02), m=1)
             rbox('bnb', .8, .1, .26, p['dwood'], .03, F, (s * .85, y, 2.86), m=1)
     # stern name
-    text('name_s', 'joel', p['navy'], .74, .035, .014, F, (0, -6.13, 1.02), (PI / 2, 0, 0), FONT)
-    text('name_k', 'KINGSTON', p['blue'], .2, .02, .008, F, (0, -6.13, .56), (PI / 2, 0, 0), FONT, space=1.25)
+    text('name_s', 'joel', p['navy'], .74, .025, .01, F, (0, -6.13, 1.02), (PI / 2, 0, 0), FONT, space=1.12)
+    text('name_k', 'KINGSTON', p['blue'], .22, .012, .004, F, (0, -6.13, .54), (PI / 2, 0, 0), FONT, space=1.3)
     # string lights from mast to bow and to stern
     for y1, z1 in ((-5.72, 4.2),):
         P = [(-1.2 * t, .06 + (y1 - .06) * t, 6.9 + (z1 - 6.9) * t - 1.1 * 4 * t * (1 - t) * .55) for t in np.linspace(0, 1, 21)]

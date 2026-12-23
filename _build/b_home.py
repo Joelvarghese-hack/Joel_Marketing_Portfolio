@@ -13,42 +13,42 @@ WHEEL = [
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 
-DECK = [  # can = what Joel can do (back of the plate), did = where it has been done: (name, what, link, thumbnail)
+DECK = [  # can = what Joel can do (right side of the open plate), did = where it has been done: (name, what, link, thumbnail)
     dict(slug='ux-web', name='UX & web', img='media/svc/ux.webp', alt='Kip the robot beside a laptop and a board of research notes, Kingston City Hall in the window',
          q='The site looks fine, but people leave before they find what they came for.', hd='Pages people can actually <em>use.</em>',
          d='I talk to the people who use it, find where they get stuck, then design and build the page that fixes it.',
          chips=['User interviews', 'Journey maps', 'Wireframes in Figma', 'Websites, phones first'],
-         can=['Run interviews and focus groups', 'Map the journey and find where people get stuck', 'Design wireframes and clickable prototypes in Figma', 'Build the website, phones first'],
+         can=['Interviews and focus groups', 'Maps of where people get stuck', 'Wireframes and Figma prototypes', 'Websites, designed and coded'],
          did=[('City of Kingston', 'Research and a 10-screen prototype', 'case-city-of-kingston.html', 'city-of-kingston'), ('Aura Films', 'Website, live now', 'case-aura-films.html', 'aura-films'), ('Bitlane', 'Website, in preview', 'case-bitlane.html', 'bitlane')]),
     dict(slug='design-brand', name='Design & brand', img='media/svc/design.webp', alt='Kip the robot painting a colourful poster on an easel in a small studio',
          q='Every poster, post and page looks like it came from a different company.', hd='One look, <em>everywhere.</em>',
          d='Logos, style guides, posters, stage screens and social graphics that clearly belong together.',
          chips=['Logos & marks', 'Style guides', 'Posters & print', 'Event screens'],
-         can=['Design logos and the rules that go with them', 'Make posters, event graphics and stage screens', 'Build templates a team can reuse', 'Keep web, print and social in one look'],
+         can=['Logos and full brand kits', 'Posters, print and event screens', 'Templates a team can reuse', 'One look on web, print and social'],
          did=[('IMPACT 2K26', 'Eleven event graphics', 'case-design.html#impact', 'impact'), ('Bitlane identity', 'Colours, type and layouts', 'case-design.html#bitlane-identity', 'bitlane'), ('Logos', 'Nova Solutions, Aura Films and mine', 'case-design.html#logos', 'logos')]),
     dict(slug='social-content', name='Social & content', img='media/svc/social.webp', alt='Kip the robot filming a croissant with a phone on a tripod and a ring light',
          q='The feed goes quiet for weeks, then everything posts at once.', hd='Posts that sound like <em>a person.</em>',
          d='A calendar a team can keep, with posters, silent reels and captions in the brand’s own voice.',
          chips=['Content calendars', 'Reels & posters', 'Copywriting', 'Canva + CapCut'],
-         can=['Run the page: plan it, post it, reply', 'Edit reels and short videos', 'Design posts and write the captions', 'Plan a whole campaign, post by post'],
+         can=['Run the page: plan, post, reply', 'Reels and short videos', 'Posters, posts and captions', 'Full campaigns, post by post'],
          did=[('Aura Films', 'Social media and posts, live now', 'case-aura-films.html', 'aura-films'), ('Sandy Pines Wildlife', 'Spring campaign, post by post', 'case-sandy-pines.html', 'sandy-pines'), ('IMPACT 2K26', 'Speaker posts and recaps', 'case-design.html#impact', 'impact')]),
     dict(slug='influencer', name='Influencer marketing', img='media/svc/influencer.webp', alt='Kip the robot on a small stage, filming with a phone and a ring light while clay hearts float up',
          q='People scroll past the brand, but they stop for a creator they trust.', hd='The right creator, in <em>their own words.</em>',
          d='I find creators who fit the audience, write the brief, and keep track of every post until it is live.',
          chips=['Creator research', 'Outreach', 'Campaign briefs', 'Tracking'],
-         can=['Find creators who fit the audience', 'Reach out and write the brief', 'Track deliverables so posts go live on time', 'Build a pitch around creator videos'],
+         can=['Find creators who fit the audience', 'Reach out and write the brief', 'Track every post until it’s live', 'Pitches built on creator videos'],
          did=[('Alchemist, Mumbai', 'Creator outreach, briefs, tracking', 'case-alchemist.html', 'alchemist'), ('Kärcher', 'A pitch built on creator videos', 'case-alchemist.html#karcher', 'karcher'), ('Coolberg', 'Social, creators and offline', 'case-alchemist.html#coolberg', 'coolberg')]),
     dict(slug='brand-partnerships', name='Partnerships', img='media/svc/brand.webp', alt='Kip the robot shaking hands with a shop owner over coffee and a pitch deck',
          q='A good idea needs a sponsor, or a second brand, to happen.', hd='Two brands, one <em>story.</em>',
          d='Audience research, sponsorship decks and pitches, from a five-city concert tour to a three-day theatre festival.',
          chips=['Audience research', 'Sponsorship decks', 'Brand pitches', 'Launch plans'],
-         can=['Research the audience and the competition', 'Build sponsorship decks and brand pitches', 'Rewrite one pitch for one sponsor', 'Plan a launch with a partner brand'],
+         can=['Audience and competitor research', 'Sponsorship decks and pitches', 'A version for each sponsor', 'Launch plans with a partner brand'],
          did=[('Anoushka Shankar', 'Sponsorship deck, five-city tour', 'case-alchemist.html#anoushka', 'anoushka'), ('Delhi Theatre Festival', 'Sponsorship proposal, season 4', 'case-alchemist.html#dtf', 'dtf'), ('Kasador', 'Band and coffee roaster, one plan', 'case-kasador.html', 'kasador')]),
     dict(slug='ai-automation', name='AI & automation', img='media/svc/ai.webp', alt='Kip the robot running a small conveyor belt that sorts letters and blocks',
-         q='The same small marketing jobs eat the whole week.', hd='AI that handles the <em>busywork.</em>',
-         d='First drafts, images, video and whole websites made faster with AI, with a person checking every result.',
-         chips=['First drafts', 'AI image & video', 'AI-assisted websites', 'A person checks'],
-         can=['Turn one idea into drafts for every channel', 'Make images and short videos with AI', 'Build websites with AI-assisted coding', 'Check every result before it goes out'],
+         q='The same small marketing jobs eat the whole week.', hd='The busywork, <em>handled.</em>',
+         d='Assistants that answer the easy questions and automations that move the small jobs along, with a person checking.',
+         chips=['Assistants', 'Automations', 'AI image & video', 'A person checks'],
+         can=['Assistants that know your notes', 'Automations for the weekly busywork', 'Images, video and 3D scenes', 'Websites and small tools'],
          did=[('Bitlane', 'Website built with AI-assisted coding', 'case-bitlane.html', 'bitlane'), ('This website', 'Clay art and films, made with AI', 'skill-ai-automation.html', 'this-site')]),
 ]
 
@@ -205,18 +205,18 @@ def did_links(d, n=3):
 
 
 def deck():
-    """Skills: six clay plates in 3D. The front shows the skill, the back shows what Joel can do and the work that proves it."""
+    """Skills: six clay plates. Each one opens like a book: the skill on the left, what Joel can do and the work that proves it on the right."""
     n = len(DECK)
     ps = []
     for i, c in enumerate(DECK):
         can = ''.join(f'<li>{E(x)}</li>' for x in c['can'])
-        ps.append(f'<li class="pl-p" data-name="{E(c["name"])}" style="--c:{PLATE[i % 6]}"><div class="pl-f pl-front"><div class="pl-pic">{img(c["img"], c["alt"], 800, 1000, extra=" draggable=\"false\"")}</div><b class="pl-no" aria-hidden="true">{i+1}</b>'
-                  f'<div class="pl-tx"><h3 class="pl-nm">{E(c["name"])}</h3><p class="pl-hd">{c["hd"]}</p><button class="pl-turn" type="button">Turn it over <i aria-hidden="true">↻</i></button></div><i class="pl-dim" aria-hidden="true"></i></div>'
-                  f'<div class="pl-f pl-back"><span class="pl-big" aria-hidden="true">{i+1}</span><div class="pl-in"><h4>What I can do</h4><ul class="pl-can">{can}</ul>'
+        ps.append(f'<li class="pl-p" data-name="{E(c["name"])}" data-c="{PLATE[i % 6]}" style="--c:{PLATE[i % 6]}"><div class="pl-f pl-front"><div class="pl-pic">{img(c["img"], c["alt"], 800, 1000, extra=" draggable=\"false\"")}</div><b class="pl-no" aria-hidden="true">{i+1}</b>'
+                  f'<div class="pl-tx"><h3 class="pl-nm">{E(c["name"])}</h3><p class="pl-hd">{c["hd"]}</p></div><i class="pl-dim" aria-hidden="true"></i></div>'
+                  f'<div class="pl-f pl-back"><div class="pl-in"><h4>What I can do</h4><ul class="pl-can">{can}</ul>'
                   f'<div class="pl-wk"><h4>Where I’ve done it</h4>{did_links(c)}</div><p class="pl-go"><a class="btn" href="skill-{c["slug"]}.html"><span class="lbl">Open {E(c["name"])} →</span></a></p></div><i class="pl-dim" aria-hidden="true"></i></div></li>')
     tabs = ''.join(f'<button type="button" aria-label="Go to {E(c["name"])}">{E(c["name"])}</button>' for c in DECK)
-    return f'''<section class="pl" id="skills" data-theme="light" aria-labelledby="pl-h"><div class="pl-track"><div class="pl-stage"><div class="pl-night" aria-hidden="true"></div><div class="pl-glow" aria-hidden="true"></div>
-<div class="pl-title"><h2 id="pl-h" data-split>Six skills, stacked <em>for your team.</em></h2><p data-rv>Keep scrolling. Each plate comes forward, then turns over to show what I can do and where I’ve done it.</p></div>
+    return f'''<section class="pl" id="skills" data-theme="light" aria-labelledby="pl-h"><div class="pl-track"><div class="pl-stage"><div class="pl-night" aria-hidden="true"></div>
+<div class="pl-title"><h2 id="pl-h" data-split>Six skills, stacked <em>for your team.</em></h2><p data-rv>One scroll, one skill. Each one opens to show what I can do and where I’ve done it.</p></div>
 <div class="pl-sh" aria-hidden="true"></div><ol class="pl-world" aria-label="The six skills">{"".join(ps)}</ol>
 <div class="pl-hud"><p class="pl-num" aria-live="polite"><b>1</b><u>of {n}</u><span>{E(DECK[0]["name"])}</span></p><div class="pl-bar" aria-hidden="true"><i></i></div><div class="pl-tabs">{tabs}</div></div>
 </div></div></section>'''
@@ -256,7 +256,7 @@ def ride():
                   f'<p>{E(s["desc"])}</p><p><b>What comes out:</b> {E(s["get"])}</p></div></li>' for i, s in enumerate(STOPS))
     return f'''<header class="rd-intro" data-theme="light"><div class="rd-intro-in"><div class="rd-intro-l"><h2 class="rd-intro-h" data-split>Same route, <em>every</em> project.</h2></div>
 <p class="rd-intro-sub" data-rv>All aboard the Wolfe Island ferry. Every project I take on makes the same five stops.</p></div></header>
-<section class="rd" id="ride" data-theme="light" data-pq="{RIDE_PQ}" data-film=\'{json.dumps(film)}\' aria-label="How I work, step by step"><div class="rd-stage" data-rd="stage">
+<section class="rd" id="ride" data-side="l" data-theme="light" data-pq="{RIDE_PQ}" data-film=\'{json.dumps(film)}\' aria-label="How I work, step by step"><div class="rd-stage" data-rd="stage">
 <div class="rd-film" aria-hidden="true"><picture><source media="{RIDE_PQ}" srcset="media/ride/p-poster.webp" width="648" height="1152"><img src="media/ride/d-poster.webp" alt="" width="1280" height="720" decoding="async" draggable="false"></picture>
 <canvas class="rd-cv" data-rd="film" width="1280" height="720"></canvas></div>
 <article class="rd-card" data-rd="card" aria-live="polite"><div class="rd-main"><p class="rd-top"><span aria-hidden="true">Boarding pass</span><span data-rd="no">Stop 1 of {n}</span></p>

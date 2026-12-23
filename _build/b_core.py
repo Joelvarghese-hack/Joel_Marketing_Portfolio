@@ -157,7 +157,8 @@ def kip(cls=''):
     # the pad stays put; the body (.kip-bod) is what hops, spins and tips over
     return (f'<div class="kip{c}" data-kip aria-hidden="true"><i class="kip-pad"></i><div class="kip-bod">'
             '<img class="kip-a" src="media/robot/kip.webp" alt="" width="551" height="760" loading="lazy" decoding="async" draggable="false">'
-            '<img class="kip-b" src="media/robot/kip-wave.webp" alt="" width="551" height="760" loading="lazy" decoding="async" draggable="false">'
+            '<img class="kip-b kip-arm" src="media/robot/kip-wave-arm.webp" alt="" width="551" height="760" loading="lazy" decoding="async" draggable="false">'
+            '<img class="kip-b" src="media/robot/kip-wave-body.webp" alt="" width="551" height="760" loading="lazy" decoding="async" draggable="false">'
             f'{kip_screen(KIP_SCREENS["a"], "a")}{kip_screen(KIP_SCREENS["b"], "b")}'
             '<i class="kip-spin"></i><i class="kip-ant"></i></div></div>')
 
