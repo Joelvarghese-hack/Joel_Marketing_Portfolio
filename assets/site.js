@@ -306,7 +306,22 @@ if(D.readyState==='complete')setTimeout(start,0);else{D.addEventListener('DOMCon
   /* touch: invisible markers the browser may not scroll past in one swipe */
   const mark=s=>{const top=s.el.getBoundingClientRect().top+W.scrollY,v=s.stops();while(s.m.length<v.length){const i=D.createElement('i');i.className='snap-at';i.setAttribute('aria-hidden','true');s.el.appendChild(i);s.m.push(i)}
     s.m.forEach((m,k)=>{m.style.display=k<v.length?'':'none';if(k<v.length)m.style.top=(v[k]-top).toFixed(1)+'px'})};
-  W.addEventListener('touchstart',()=>{if(S.length&&performance.now()>endT){S.forEach(mark);H.classList.add('snap')}},{passive:true});
+  /* a slow swipe can end between two stops, out of reach of the snapping: once the page is still it glides on to the next stop
+     in the direction of the swipe, or back if the finger barely moved. A new touch always wins over the glide */
+  let down=false,armed=false,idle=0,from=0;
+  W.addEventListener('touchstart',()=>{if(!S.length)return;down=true;clearTimeout(idle);
+    if(performance.now()<endT){endT=0;cancelAnimationFrame(raf);const L=JV.lenis;L&&L.scrollTo(W.scrollY,{immediate:true,force:true})}
+    if(!armed)from=W.scrollY;S.forEach(mark);H.classList.add('snap')},{passive:true});
+  const wait=()=>{clearTimeout(idle);if(armed&&!down)idle=setTimeout(settle,130)};
+  const lift=e=>{if(e.touches&&e.touches.length)return;down=false;armed=true;wait()};
+  W.addEventListener('touchend',lift,{passive:true});W.addEventListener('touchcancel',lift,{passive:true});W.addEventListener('scroll',wait,{passive:true});
+  function settle(){armed=false;if(down||busy()||performance.now()<endT)return;
+    const y=W.scrollY,d=y-from,h=innerHeight;if(Math.abs(d)<2)return;
+    for(const s of S){const v=s.stops();if(!v.length)continue;const a=v[0],b=v[v.length-1];let q=null;
+      if(y>a&&y<b){const near=v.reduce((m,k)=>Math.abs(k-y)<Math.abs(m-y)?k:m,a);
+        q=Math.abs(near-y)<h*.1||Math.abs(d)<h*.06?near:d>0?v.find(k=>k>y):v[v.findIndex(k=>k>y)-1]}
+      else if(d>0&&y<a&&a-y<h*.3)q=a;else if(d<0&&y>b&&y-b<h*.3)q=b;
+      if(q===null)continue;if(Math.abs(q-y)>2)go(q,clamp(Math.abs(q-y)*1.25,240,640));return}}
   /* stops(): page positions in order. ms(i,dir): how long the move to stop i takes */
   JV.steps=s=>{s.m=[];S.push(s);return{go:(i,ms)=>{const v=s.stops();go(v[clamp(i,0,v.length-1)],ms||s.ms(i,1))},mark:()=>mark(s)}};
 });
