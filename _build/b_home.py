@@ -5,7 +5,7 @@ from b_core import E, mark, eb, img, sk, faq, ARROW, page
 WHEEL = [
     dict(title='Aura Films', ind='Small businesses', res='Website, social media & content · live', href='case-aura-films.html', img='media/thumbs/aura-films.webp'),
     dict(title='Bitlane Relocations', ind='Small businesses', res='Website · design & build', href='case-bitlane.html', img='media/thumbs/bitlane.webp'),
-    dict(title='City of Kingston grants portal', ind='Civic & transit', res='UX research & prototype · college project', href='case-city-of-kingston.html', img='media/thumbs/city-of-kingston.webp'),
+    dict(title='City of Kingston grants portal', ind='Civic', res='UX research & prototype · college project', href='case-city-of-kingston.html', img='media/thumbs/city-of-kingston.webp'),
     dict(title='Alchemist · Au-ntourage', ind='Music & arts', res='Sponsorship decks & brand pitches · Mumbai', href='case-alchemist.html', img='media/thumbs/alchemist.webp'),
     dict(title='Sandy Pines Wildlife Centre', ind='Nonprofits', res='Spring fundraiser plan · college project', href='case-sandy-pines.html', img='media/thumbs/sandy-pines.webp'),
     dict(title='Kasador', ind='Music & arts', res='Band marketing plan · college project', href='case-kasador.html', img='media/thumbs/kasador.webp'),
@@ -88,7 +88,7 @@ BOAT = ('<svg viewBox="0 0 34 19" aria-hidden="true"><path d="M1.5 11.5h31l-4 6.
 
 HOME_FAQ = [
     ('What kind of role are you looking for?', 'A full-time role in marketing, content, design or UX. I’m strongest where they overlap: I can research the audience, design the page, write the words and make the posts that go with it.'),
-    ('Which of these projects were real, and which were coursework?', 'Aura Films is live: I look after its website, social media and posts. Bitlane Relocations is a client website still in preview. The sponsorship decks and brand pitches come from my agency role at Alchemist in Mumbai. City of Kingston, Kingston Transit, Sandy Pines and Kasador were done in my St. Lawrence College programs. Every case study says which is which.'),
+    ('Which of these projects were real, and which were coursework?', 'Aura Films is live: I look after its website, social media and posts. Bitlane Relocations is a client website still in preview. The sponsorship decks and brand pitches come from my agency role at Alchemist in Mumbai. City of Kingston, Sandy Pines and Kasador were done in my St. Lawrence College programs. Every case study says which is which.'),
     ('How do you use AI at work?', 'Every day, as a fast first draft and a second pair of eyes. It helps me draft captions, make images and video, sum up reports and build pages like this one. I check every result before anyone else sees it.'),
     ('Which tools do you work in?', 'Figma and Miro for UX. Photoshop, Premiere Pro, Canva and CapCut for design and content. Hootsuite for planning posts. Claude, Claude Code and Gemini for AI work.'),
     ('Where are you based?', 'Kingston, Ontario. On site, hybrid and remote all work for me.'),

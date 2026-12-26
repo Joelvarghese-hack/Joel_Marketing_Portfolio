@@ -105,13 +105,12 @@ scenes = [
              [(236, 46, 380, 676), (664, 46, 380, 676)], 3.2, '#1b1916', 30, 'AURA FILMS · SILENT REELS', '#a39b8c'),
     still('s06_kasador', f'{M}/kasador/thumb.webp', 2.4, drift=-40),
     still('s07_impact', f'{M}/impact/thumb.webp', 2.4, drift=40),
-    still('s08_transit', f'{M}/transit/thumb.webp', 2.4, drift=-40),
     composed('s09_coolberg', [(f'{M}/alchemist/coolberg-xmas.mp4', 3.0), (f'{M}/alchemist/coolberg-zero.mp4', 0.8)],
              [(108, 112, 516, 516), (656, 112, 516, 516)], 3.2, '#f1ece2', 26, 'COOLBERG · DIGITAL PITCH AT ALCHEMIST', '#6f685c'),
     still('s10_alchemist', f'{M}/alchemist/thumb.webp', 2.4, drift=40),
     still('s11_end', f'{W}/end.png', 2.8, zoom=0.03),
 ]
-trans = ['smoothleft', 'fade', 'smoothleft', 'fade', 'smoothleft', 'fade', 'smoothleft', 'fade', 'smoothleft', 'fade']
+trans = ['smoothleft', 'fade', 'smoothleft', 'fade', 'smoothleft', 'fade', 'fade', 'smoothleft', 'fade']
 
 cmd = ['ffmpeg', '-v', 'error', '-y']
 for p, _ in scenes:

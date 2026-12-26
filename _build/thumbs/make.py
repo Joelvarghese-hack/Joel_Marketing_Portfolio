@@ -35,12 +35,10 @@ slides = lambda *s: ''.join(tile(x, 1120, 630) for x in s)          # centre sli
 posters = lambda *s: ''.join(tile(x, 540, 675) for x in s)          # 4:5
 squares = lambda *s: ''.join(tile(x, 640, 640) for x in s)
 AN, SPW, IMP, DS = 'alchemist/', 'sandy-pines/', 'impact/', 'design/'
-sitemap = '<div class="map"><div class="n">Home</div><div class="r">' + '<div class="k"><b>Rider task</b><span></span><span></span><span></span></div>' * 3 + '</div></div>'
 T = {  # key: (category, logo file or name, art)
     'aura-films': ('smallbiz', (L / 'aura-logo-black.webp', 'Aura Films'), win('aura/site-home.webp')),
     'bitlane': ('smallbiz', L / 'bitlane-logo-light.webp', win('bitlane/site-hero.webp')),
     'city-of-kingston': ('civic', (L / 'cok-logo.svg', 'City of Kingston'), win('kingston/proto-dashboard.webp')),
-    'kingston-transit': ('civic', (L / 'kt-colour.svg', 'Kingston Transit'), sitemap),
     'kasador': ('arts', M / 'kasador' / 'logo.png', slides('kasador/nova-research.webp', 'kasador/nova-intro.webp', 'kasador/nova-process.webp')),
     'alchemist': ('arts', L / 'alchemist.png', slides(AN + 'dtf-cover.webp', AN + 'anoushka-stage.webp', AN + 'coolberg-cover.webp')),
     'anoushka': ('arts', 'Anoushka Shankar', slide(AN + 'anoushka-stage.webp')),
@@ -61,7 +59,6 @@ T = {  # key: (category, logo file or name, art)
     'invites': ('design', 'Save the date', posters(DS + 'invite-1.webp', DS + 'invite-2.webp', DS + 'invite-4.webp')),
     'dmc': ('design', 'DMC T-shirt', slide('extras/dmc-thumb.webp', 'center')),
     'aeternum': ('design', 'Aeternum', slides(DS + 'aeternum-1.webp', DS + 'aeternum-2.webp', DS + 'aeternum-4.webp')),
-    'nightwood': ('arts', 'Nightwood Theatre', win('nightwood/wire-show.webp')),
     'pitch-night': ('design', 'Innovate for Impact', squares('pitch-night/email.webp', 'pitch-night/linkedin.webp', 'pitch-night/instagram.webp')),
     'posters': ('design', 'Two posters', tile(DS + 'health-poster.webp', 560, 746) + tile(DS + 'brew-display.webp', 900, 600)),
 }

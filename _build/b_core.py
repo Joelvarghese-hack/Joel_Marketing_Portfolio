@@ -66,7 +66,7 @@ FAVICON = ('data:image/svg+xml,' + _FAV.replace('class="cmp" ', '').replace('ari
 
 PAGES = [  # (file, word, live count shown beside it in the menu)
     ('index.html', 'Home', 'Start here'),
-    ('portfolio.html', 'Portfolio', '22 projects'),
+    ('portfolio.html', 'Portfolio', '23 projects'),
     ('skills.html', 'Skills', '6 skills'),
     ('about.html', 'About', 'Kingston, ON'),
     ('insights.html', 'Insights', '7 notes'),
@@ -88,8 +88,6 @@ CASES = [  # (slug, short name): order used in menus, "next" links and the foote
     ('sandy-pines', 'Sandy Pines Wildlife'),
     ('kasador', 'Kasador'),
     ('design', 'Design work'),
-    ('nightwood-theatre', 'Nightwood Theatre'),
-    ('kingston-transit', 'Kingston Transit'),
 ]
 TOOLS = ['Figma', 'Miro', 'Photoshop', 'Premiere Pro', 'Canva', 'CapCut', 'Claude', 'Claude Code', 'Gemini', 'Hootsuite']
 

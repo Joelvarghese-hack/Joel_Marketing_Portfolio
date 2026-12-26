@@ -44,32 +44,6 @@ def dg_city():
     return svg('0 0 1000 370', ''.join(b), 'Diagram: today a grant application passes through email, Excel, SharePoint, Google Drive and Dropbox. The prototype tested one portal with completeness checks and adaptive forms.')
 
 
-def dg_transit():
-    b = [g(0, '<text x="0" y="22">BEFORE</text><text x="540" y="22">AFTER</text>')]
-    b.append(g(1, bx(180, 44, 100, 36, 'Home')))
-    kids = [12, 66, 120, 174, 228, 282, 336, 390]
-    depth = [3, 1, 4, 0, 2, 3, 1, 2]
-    s = ''
-    for x, d in zip(kids, depth):
-        s += f'<path class="ln s" d="M230 80V104H{x+18:g}V128" opacity=".55"/>'
-        s += f'<rect class="bx" x="{x}" y="128" width="36" height="22" rx="5"/>'
-        for k in range(d):
-            y = 170 + k * 40
-            s += f'<path class="ln s" d="M{x+18:g} {y-20 if k else 150:g}V{y:g}" opacity=".4"/><rect class="bx" x="{x+4}" y="{y}" width="28" height="20" rx="4" opacity="{.95 - k*.18:.2f}"/>'
-    b.append(g(2, s))
-    b.append(g(3, bx(720, 44, 100, 36, 'Home')))
-    cx = [600, 770, 940]
-    s2 = ''
-    for i, x in enumerate(cx):
-        s2 += f'<path class="ln o s" d="M770 80V104H{x:g}V128"/>' + f'<rect class="bx o" x="{x-62:g}" y="128" width="124" height="36" rx="9"/><text class="t w" x="{x:g}" y="152" text-anchor="middle">Task {i+1}</text>'
-        for k in range(3):
-            xx = x - 54 + k * 38
-            s2 += f'<path class="ln s" d="M{x:g} 164V180H{xx+16:g}V196" opacity=".55"/><rect class="bx" x="{xx}" y="196" width="32" height="22" rx="5"/>'
-    b.append(g(4, s2))
-    b.append(g(5, '<text x="0" y="380">DEEP AND UNEVEN</text><text x="540" y="380">GROUPED BY RIDER TASK</text>'))
-    return svg('0 0 1000 392', ''.join(b), 'Schematic: a deep, uneven site map before, and a shallow site map grouped into three rider tasks after.')
-
-
 def dg_kasador():
     steps = [('TikTok', '22K+ FOLLOWERS'), ('Second look', 'VIEWERS SEE THEM AGAIN'), ('Email', 'MAILCHIMP SEGMENTS'), ('Shows', 'TOUR · SPOTIFY · MERCH')]
     b = [g(0, '<text x="0" y="26">THE FAN PATH THE PLAN BUILT</text>')]
@@ -108,19 +82,6 @@ def dg_bitlane():
         b.append(g(1 + i, f'<circle class="bx{" o" if last else ""}" cx="{x + 90}" cy="40" r="8"/><text class="k" x="{x + 90}" y="18" text-anchor="middle">{d}</text>'
                           + bx(x, 74, 180, 76, t, s, 'o' if last else '', 't w' if last else 't')))
     return svg('0 0 1000 160', ''.join(b), 'Timeline: first build on June 12, 2026, a black redesign on July 11, rounds of polish from July 12 to 29, a content refresh on August 3, and a motion pass from September 28 to October 28.')
-
-
-def dg_nightwood():
-    t = lambda x, y, w, l, c='', lc='t b': bx(x, y, w, 58, l, '', c, lc)
-    top = ['About', 'Shows', 'Tickets', 'Support', 'Contact']
-    b = [g(0, t(300, 0, 160, 'Home', 'o', 't b w'))]
-    b.append(g(1, ''.join(f'<path class="ln s" d="M380 58V88H{70 + i * 155}V118"/>' for i in range(5))))
-    b.append(g(2, ''.join(t(i * 155, 118, 140, l, 'o' if l == 'Shows' else '', 't b w' if l == 'Shows' else 't b') for i, l in enumerate(top))))
-    b.append(g(3, ''.join(f'<path class="ln s" d="M225 176V206H{x}V236"/>' for x in (110, 350, 610))))
-    b.append(g(4, t(0, 236, 220, 'Current season', 'o', 't b w') + t(250, 236, 200, 'Upcoming') + t(480, 236, 260, 'Past productions')))
-    b.append(g(5, ''.join(f'<path class="ln s" d="M110 294V324H{70 + i * 155}V354"/>' for i in range(3))))
-    b.append(g(6, ''.join(t(i * 155, 354, 140, f'Show {i + 1}') for i in range(3))))
-    return svg('0 0 760 414', ''.join(b), 'Site map: Home leads to About, Shows, Tickets, Support and Contact. Shows opens to Current season, Upcoming and Past productions. Current season opens to each show.')
 
 
 # ---------------------------------------------------------------- figures
@@ -183,7 +144,7 @@ def sec(fid, title, what, goal, did, outcome):
 
 
 # ---------------------------------------------------------------- case data
-A, B, K, SP, KA, AL, IM, D, X, NW = ('media/cases/' + d for d in ('aura', 'bitlane', 'kingston', 'sandy-pines', 'kasador', 'alchemist', 'impact', 'design', 'extras', 'nightwood'))
+A, B, K, SP, KA, AL, IM, D, X = ('media/cases/' + d for d in ('aura', 'bitlane', 'kingston', 'sandy-pines', 'kasador', 'alchemist', 'impact', 'design', 'extras'))
 C = {}
 C['aura-films'] = dict(
     name='Aura Films', kind='Social media and website', client='Aura Films · Kingston, Ontario', thumb='media/thumbs/aura-films.webp',
@@ -503,85 +464,6 @@ C['kasador'] = dict(
     tbtn=('See the social and content skill', 'skill-social-content.html', False),
     tags=['College project', 'Strategy', 'Social'],
 )
-C['kingston-transit'] = dict(
-    name='Kingston Transit', kind='Information architecture · College project', client='Kingston Transit · St. Lawrence College project', thumb='media/thumbs/kingston-transit.webp',
-    h1='A transit website, re-sorted around <em>what riders do.</em>',
-    meta=[('Client', 'Kingston Transit, through my St. Lawrence College UX program'), ('Role', 'Information architecture and user flows'), ('When', '2025 to 2026 UX program'), ('Work', 'IA review, task analysis, user flows, site map')],
-    shot=('img', 'media/thumbs/kingston-transit.webp', 'Kingston Transit logo beside a site map grouped by rider task', 1600, 1000), url='case file · site map',
-    cap='Cover graphic, not project material', links=[],
-    glance=[('The goal', 'Help riders find what they came for faster: the next bus, how to pay and what has changed today.'),
-            ('What I did', 'I reviewed how the website was organised, listed what riders come to do and redrew the paths to get there.'),
-            ('What I made', 'A review of the site’s structure, a task analysis, new user flows and a new site map.'),
-            ('How it ended', 'One simpler site map, grouped by what riders do. It was a college project, so it is not live.')],
-    nums=[(4, '', '', 'deliverables: an IA review, a task analysis, new user flows and a site map', True), (1, '', '', 'site map, restructured from the top level down', False)],
-    nnote='College project. No live results are claimed.',
-    prob_h='A transit site has one job: <em>get people moving.</em>',
-    prob=['Riders open a transit website for quick answers: when the next bus comes, how to pay, whether a route is changing. The project asked how well Kingston Transit’s site was organised for those jobs.',
-          'I reviewed its information architecture, analysed the tasks riders come to do, and redesigned the flows and the site map around them.'],
-    built_h='Four pieces of work, <em>one site map.</em>',
-    built='Each step fed the next: the review showed where things lived, the task analysis showed what riders needed, and the flows and site map joined the two.',
-    cards=[('IA review', 'How the site’s pages and menus were organised and labelled.'),
-           ('Task analysis', 'The jobs riders come to do, broken into the steps each one takes.'),
-           ('User-flow redesign', 'Shorter, clearer paths through the most common tasks.'),
-           ('Restructured site map', 'A new site map built around those rider tasks.')],
-    figs=[('dg', dg_transit, 'Schematic of the change in shape, not the real page list.')],
-    strip='IA REVIEW ✳ TASK ANALYSIS ✳ USER FLOWS ✳ SITE MAP ✳ ',
-    quote='Organise the site around what riders are trying to <em>do.</em>', qcap='The rule I worked by',
-    hard_h='Designing for someone about to <em>miss a bus.</em>', hard='Transit information gets used in a hurry, often on a phone. That shaped every decision:',
-    hcards=[('Speed over completeness', 'The answer a rider needs right now goes first. The full detail sits one tap away.'),
-            ('Words riders use', 'Labels should match how riders talk, not how the organisation is structured.'),
-            ('Changes up front', 'Detours and alerts matter most on the day, so they can’t be buried.'),
-            ('Flows before visuals', 'The structure was worked out in flows and site maps before any visual design.')],
-    take_h='Good navigation is a <em>list of jobs,</em> in the right order.',
-    take=['Start from what people come to do, then build the menus. It works for transit, and for any site with more pages than patience.'],
-    tbtn=('See the UX and web skill', 'skill-ux-web.html', False),
-    tags=['College project', 'UX', 'IA'],
-)
-C['nightwood-theatre'] = dict(
-    name='Nightwood Theatre', kind='Information architecture · College project', client='Nightwood Theatre · St. Lawrence College project', thumb='media/thumbs/nightwood.webp',
-    h1='A theatre’s website, sorted by <em>the people who use it.</em>',
-    meta=[('Subject', 'Nightwood Theatre, a women-led theatre company in Toronto'), ('Role', 'Card sorting, site map and wireframes'), ('Team', 'Three students for the research, then my own menu and prototype'), ('When', 'September to November 2025')],
-    shot=('img', f'{NW}/wire-show.webp', 'Wireframe of a show page with a menu, a path back to the season and a list of current shows', 1440, 902), url='college project · wireframe',
-    cap='My wireframe of a show page. A college project, not the theatre’s real site', links=[],
-    glance=[('The goal', 'Help people find a show, buy a ticket or support the theatre without hunting through the menu.'),
-            ('What I did', 'I ran card sorts with real people on a team of three. Then, on my own, I redrew the site map and built the menu as a wireframe in Figma.'),
-            ('What I made', 'Two card sorts with 33 cards each, a shared report on how people group things, a three-level site map and a clickable wireframe.'),
-            ('How it ended', 'A menu with five clear choices, with every show under one of them. It was a college project, so it is not live.')],
-    nums=[(33, '', '', 'cards, one for each thing on the site', True), (2, '', '', 'card sorts I ran myself', False), (7, '', '', 'groups the team agreed on, from Shows to Support', False), (5, '', '', 'choices in the final menu', False)],
-    nnote='A college project. The theatre did not commission it and no live results are claimed.',
-    prob_h='A theatre serves many people. <em>One menu has to fit them all.</em>',
-    prob=['Someone wants a ticket for Friday. An actor is looking for a residency. A teacher needs a school program, and a company wants to sponsor a show. They all arrive at the same menu.',
-          'So we didn’t guess how to sort it. We wrote every item on a card and asked people outside our class to group them in a way that made sense to them.'],
-    built_h='Cards on a table first, <em>screens second.</em>',
-    built='Each of us ran our own sessions and stayed quiet while people sorted. Then we compared the piles, and the patterns became the menu.',
-    cards=[('Listen', 'People grouped 33 cards their own way. No hints, and no wrong answers.'),
-           ('Compare', 'We looked for the piles that kept coming back, like Donate and Support Our Theatre.'),
-           ('Redraw', 'I turned the groups into a site map with three levels and five choices at the top.'),
-           ('Try it', 'I built the menu in Figma, with dropdowns and a trail that shows where you are.')],
-    figs=[sec('sorting', 'The card sort', 'Real index cards on a real table. White cards are the pages, pink titles are the groups people made.',
-              'Learn how visitors would sort the site, not how the theatre would.',
-              'Ran two sessions, took notes on where people paused, and compared my results with the team’s.',
-              'Seven groups that made sense to most people, and a short list of labels that confused them.'),
-          ('shelf', 'My two sessions. Two people, two different ways to sort the same site', [[T('img', f'{NW}/cards-1.webp', 'Handwritten index cards sorted into seven columns on a table', 1199, 747), T('img', f'{NW}/cards-2.webp', 'The same cards sorted another way by a second person', 1199, 747)]], ''),
-          sec('new-menu', 'The new menu', 'The site map and a simple wireframe, in grey on purpose, so the talk stays on the structure.',
-              'Get anyone to the right show without guessing.',
-              'Cut the top level to five choices, put the shows by season under one of them, and added a trail so people can step back.',
-              'A clickable wireframe of the menu, the dropdown and a show page.'),
-          ('dg', dg_nightwood, 'The site map: five choices, then the season, then the show.'),
-          ('win', f'{NW}/wire-menu.webp', 'Wireframe of the home page with the Shows menu open', 1440, 890, 'wireframe · shows menu', 'The Shows menu, open'),
-          ('win', f'{NW}/wire-show.webp', 'Wireframe of a show page', 1440, 902, 'wireframe · show page', 'A show page, with the trail at the top')],
-    strip='CARD SORTING ✳ SITE MAP ✳ DROPDOWNS ✳ WIREFRAMES ✳ FIGMA ✳ ',
-    quote='If people keep putting two cards together, <em>so should the menu.</em>', qcap='The rule I worked by',
-    hard_h='Where people <em>got stuck.</em>', hard='The labels that made people pause were the most useful part:',
-    hcards=[('Support or donate?', '“Support Our Theatre” and “Corporate Donations” sounded like the same thing, so they belong under one label.'),
-            ('Two kinds of accessibility', 'Some people read it as help with tickets and seats. Others read it as a legal page.'),
-            ('Our Team, Our Staff', 'Two names for almost the same page. One clear name is better.'),
-            ('Hard to place', 'Contact Us and Privacy Policy never settled in one pile, so they need a fixed spot people already expect.')],
-    take_h='Ask people to sort it, <em>then draw it.</em>',
-    take=['A menu is a promise about where things are. An hour with a stack of cards tells you more about that promise than a week of moving boxes around on a screen.'],
-    tbtn=('See the UX and web skill', 'skill-ux-web.html', False),
-    tags=['College project', 'UX', 'IA'],
-)
 C['design'] = dict(
     name='Design work', kind='Brand, event and print design', client='Selected design work · 2022 to 2026', thumb='media/thumbs/design.webp',
     h1='Logos, posters and whole event looks, <em>made to be noticed.</em>',
@@ -703,8 +585,6 @@ FILES = [
     fl('Aura Films · Social media and website', 'Managing a photo studio’s posts, reels and posters, and the website they lead to.', 'smallbiz', 'aura-films', 'case-aura-films.html', 'Live client', 'Social media'),
     fl('Bitlane Relocations · Website', 'A seven-page site for a Kingston moving company, with the quote form first and a live service map.', 'smallbiz', 'bitlane', 'case-bitlane.html', 'Client website', 'Web design'),
     fl('City of Kingston · Grants portal', 'A staff focus group, an 11-phase journey map and a 10-screen prototype for a scattered grants process.', 'civic', 'city-of-kingston', 'case-city-of-kingston.html', 'College project', 'UX research'),
-    fl('Kingston Transit · Site map', 'A transit website re-sorted around what riders come to do.', 'civic', 'kingston-transit', 'case-kingston-transit.html', 'College project', 'UX'),
-    fl('Nightwood Theatre · Menu redesign', 'A theatre’s website, sorted by the people who use it, then redrawn as a simpler menu.', 'arts', 'nightwood', 'case-nightwood-theatre.html', 'College project', 'UX'),
     fl('Kasador × Nova Solutions · Marketing plan', 'A plan to turn a Kingston band’s 22,000 TikTok followers into listeners and ticket buyers.', 'arts', 'kasador', 'case-kasador.html', 'College project', 'Strategy'),
     fl('Anoushka Shankar · India Tour 2024', 'A sponsorship proposal for a five-city tour, plus a version tailored to one sponsor.', 'arts', 'anoushka', 'case-alchemist.html#anoushka', 'Agency', 'Sponsorship'),
     fl('Delhi Theatre Festival · Season 4', 'A sponsorship proposal for three days, six plays and eight shows.', 'arts', 'dtf', 'case-alchemist.html#dtf', 'Agency', 'Sponsorship'),
@@ -726,7 +606,7 @@ FILES = [
     fl('Innovate for Impact · Pitch night', 'A registration page, an email and two social posts that all lead to one button.', 'design', 'pitch-night', 'case-design.html#pitch-night', 'College project', 'Campaign'),
     fl('Brew Tour and SLC Health · Posters', 'A black-and-white brewery poster and a friendly campus health poster.', 'design', 'posters', 'case-design.html#posters', 'College project', 'Poster design'),
 ]
-KINDS = [('all', 'All files'), ('smallbiz', 'Small businesses'), ('civic', 'Civic and transit'), ('arts', 'Music and arts'), ('brands', 'Brand pitches'), ('nonprofit', 'Nonprofits'), ('design', 'Design')]
+KINDS = [('all', 'All files'), ('smallbiz', 'Small businesses'), ('civic', 'Civic'), ('arts', 'Music and arts'), ('brands', 'Brand pitches'), ('nonprofit', 'Nonprofits'), ('design', 'Design')]
 
 
 def tagpills(tags):
